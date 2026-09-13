@@ -172,8 +172,32 @@
     return apiCall('/api/styles', 'POST', styleData);
   }
 
+  async function updateStyle(code, styleData) {
+    return apiCall(`/api/styles/${encodeURIComponent(code)}`, 'PUT', styleData);
+  }
+
+  async function deleteStyle(code) {
+    return apiCall(`/api/styles/${encodeURIComponent(code)}`, 'DELETE');
+  }
+
   async function inwardFabricRoll(rollData) {
     return apiCall('/api/fabric/inward', 'POST', rollData);
+  }
+
+  async function updateFabricRoll(id, rollData) {
+    return apiCall(`/api/fabric/${encodeURIComponent(id)}`, 'PUT', rollData);
+  }
+
+  async function deleteFabricRoll(id) {
+    return apiCall(`/api/fabric/${encodeURIComponent(id)}`, 'DELETE');
+  }
+
+  async function updateTrim(code, trimData) {
+    return apiCall(`/api/trims/${encodeURIComponent(code)}`, 'PUT', trimData);
+  }
+
+  async function deleteTrim(code) {
+    return apiCall(`/api/trims/${encodeURIComponent(code)}`, 'DELETE');
   }
 
   async function executeCuttingLay(layData) {
@@ -184,20 +208,52 @@
     return apiCall(`/api/bundles/${encodeURIComponent(bundleId)}/stage`, 'POST', {});
   }
 
+  async function deleteBundle(bundleId) {
+    return apiCall(`/api/bundles/${encodeURIComponent(bundleId)}`, 'DELETE');
+  }
+
   async function setAndonStatus(lineId, andon) {
     return apiCall('/api/sewing/andon', 'POST', { lineId, andon });
+  }
+
+  async function updateSewingLine(lineId, lineData) {
+    return apiCall(`/api/sewing/${encodeURIComponent(lineId)}`, 'PUT', lineData);
+  }
+
+  async function updateJobWork(dcNo, jobData) {
+    return apiCall(`/api/jobwork/${encodeURIComponent(dcNo)}`, 'PUT', jobData);
+  }
+
+  async function deleteJobWork(dcNo) {
+    return apiCall(`/api/jobwork/${encodeURIComponent(dcNo)}`, 'DELETE');
   }
 
   async function packCarton(cartonData) {
     return apiCall('/api/cartons/pack', 'POST', cartonData);
   }
 
+  async function updateCarton(cartonNo, cartonData) {
+    return apiCall(`/api/cartons/${encodeURIComponent(cartonNo)}`, 'PUT', cartonData);
+  }
+
+  async function deleteCarton(cartonNo) {
+    return apiCall(`/api/cartons/${encodeURIComponent(cartonNo)}`, 'DELETE');
+  }
+
   async function recordQCInspection(qcData) {
     return apiCall('/api/qc/inspect', 'POST', qcData);
   }
 
+  async function deleteQCInspection(id) {
+    return apiCall(`/api/qc/${encodeURIComponent(id)}`, 'DELETE');
+  }
+
   async function generateInvoice(invoiceData) {
     return apiCall('/api/dispatch/invoice', 'POST', invoiceData);
+  }
+
+  async function deleteInvoice(invoiceNo) {
+    return apiCall(`/api/dispatch/${encodeURIComponent(invoiceNo)}`, 'DELETE');
   }
 
   async function resetDatabase() {
@@ -251,13 +307,27 @@
     fetchState,
     syncState,
     addStyle,
+    updateStyle,
+    deleteStyle,
     inwardFabricRoll,
+    updateFabricRoll,
+    deleteFabricRoll,
+    updateTrim,
+    deleteTrim,
     executeCuttingLay,
     advanceBundleStage,
+    deleteBundle,
     setAndonStatus,
+    updateSewingLine,
+    updateJobWork,
+    deleteJobWork,
     packCarton,
+    updateCarton,
+    deleteCarton,
     recordQCInspection,
+    deleteQCInspection,
     generateInvoice,
+    deleteInvoice,
     resetDatabase
   };
 

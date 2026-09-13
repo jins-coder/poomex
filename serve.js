@@ -67,6 +67,7 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
+      // ── STYLES CRUD ──
       if (pathname === '/api/styles' && method === 'POST') {
         const body = await readJsonBody(req);
         const state = db.addStyle(body);
@@ -74,7 +75,23 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ success: true, message: 'Style created successfully', state }));
         return;
       }
+      if (pathname.startsWith('/api/styles/') && method === 'PUT') {
+        const code = decodeURIComponent(pathname.split('/')[3]);
+        const body = await readJsonBody(req);
+        const state = db.updateStyle(code, body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Style ${code} updated`, state }));
+        return;
+      }
+      if (pathname.startsWith('/api/styles/') && method === 'DELETE') {
+        const code = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteStyle(code);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Style ${code} deleted`, state }));
+        return;
+      }
 
+      // ── FABRIC ROLLS CRUD ──
       if (pathname === '/api/fabric/inward' && method === 'POST') {
         const body = await readJsonBody(req);
         const state = db.inwardFabricRoll(body);
@@ -82,7 +99,40 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ success: true, message: 'Fabric roll inwarded successfully', state }));
         return;
       }
+      if (pathname.startsWith('/api/fabric/') && method === 'PUT') {
+        const id = decodeURIComponent(pathname.split('/')[3]);
+        const body = await readJsonBody(req);
+        const state = db.updateFabricRoll(id, body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Fabric roll ${id} updated`, state }));
+        return;
+      }
+      if (pathname.startsWith('/api/fabric/') && method === 'DELETE') {
+        const id = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteFabricRoll(id);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Fabric roll ${id} deleted`, state }));
+        return;
+      }
 
+      // ── TRIMS CRUD ──
+      if (pathname.startsWith('/api/trims/') && method === 'PUT') {
+        const code = decodeURIComponent(pathname.split('/')[3]);
+        const body = await readJsonBody(req);
+        const state = db.updateTrim(code, body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Trim item ${code} updated`, state }));
+        return;
+      }
+      if (pathname.startsWith('/api/trims/') && method === 'DELETE') {
+        const code = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteTrim(code);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Trim item ${code} deleted`, state }));
+        return;
+      }
+
+      // ── CUTTING & BUNDLES ──
       if (pathname === '/api/cutting/execute' && method === 'POST') {
         const body = await readJsonBody(req);
         const state = db.executeCuttingLay(body);
@@ -99,7 +149,15 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ success: true, message: `Bundle ${bundleId} stage advanced`, state }));
         return;
       }
+      if (pathname.startsWith('/api/bundles/') && method === 'DELETE') {
+        const id = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteBundle(id);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Bundle ${id} deleted`, state }));
+        return;
+      }
 
+      // ── SEWING LINES ──
       if (pathname === '/api/sewing/andon' && method === 'POST') {
         const body = await readJsonBody(req);
         const state = db.setAndonStatus(body.lineId, body.andon);
@@ -107,7 +165,33 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ success: true, message: 'Andon status updated', state }));
         return;
       }
+      if (pathname.startsWith('/api/sewing/') && method === 'PUT') {
+        const id = decodeURIComponent(pathname.split('/')[3]);
+        const body = await readJsonBody(req);
+        const state = db.updateSewingLine(id, body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Sewing line ${id} updated`, state }));
+        return;
+      }
 
+      // ── JOB WORK ──
+      if (pathname.startsWith('/api/jobwork/') && method === 'PUT') {
+        const dcNo = decodeURIComponent(pathname.split('/')[3]);
+        const body = await readJsonBody(req);
+        const state = db.updateJobWork(dcNo, body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Job work challan ${dcNo} updated`, state }));
+        return;
+      }
+      if (pathname.startsWith('/api/jobwork/') && method === 'DELETE') {
+        const dcNo = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteJobWork(dcNo);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Job work challan ${dcNo} deleted`, state }));
+        return;
+      }
+
+      // ── PACKING CARTONS ──
       if (pathname === '/api/cartons/pack' && method === 'POST') {
         const body = await readJsonBody(req);
         const state = db.packCarton(body);
@@ -115,7 +199,23 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ success: true, message: 'Carton packed and GS1 barcode generated', state }));
         return;
       }
+      if (pathname.startsWith('/api/cartons/') && method === 'PUT') {
+        const cartonNo = decodeURIComponent(pathname.split('/')[3]);
+        const body = await readJsonBody(req);
+        const state = db.updateCarton(cartonNo, body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Carton ${cartonNo} updated`, state }));
+        return;
+      }
+      if (pathname.startsWith('/api/cartons/') && method === 'DELETE') {
+        const cartonNo = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteCarton(cartonNo);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Carton ${cartonNo} deleted`, state }));
+        return;
+      }
 
+      // ── QC INSPECTIONS ──
       if (pathname === '/api/qc/inspect' && method === 'POST') {
         const body = await readJsonBody(req);
         const state = db.recordQCInspection(body);
@@ -123,7 +223,15 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ success: true, message: 'QC inspection report recorded', state }));
         return;
       }
+      if (pathname.startsWith('/api/qc/') && method === 'DELETE') {
+        const id = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteQCInspection(Number(id));
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `QC Inspection ${id} deleted`, state }));
+        return;
+      }
 
+      // ── DISPATCH & INVOICES ──
       if (pathname === '/api/dispatch/invoice' && method === 'POST') {
         const body = await readJsonBody(req);
         const state = db.generateInvoice(body);
@@ -131,7 +239,15 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ success: true, message: 'GST Commercial Invoice and E-Way bill created', state }));
         return;
       }
+      if (pathname.startsWith('/api/dispatch/') && method === 'DELETE') {
+        const invoiceNo = decodeURIComponent(pathname.split('/')[3]);
+        const state = db.deleteInvoice(invoiceNo);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Invoice ${invoiceNo} deleted`, state }));
+        return;
+      }
 
+      // ── RESET SEED ──
       if (pathname === '/api/reset-seed' && method === 'POST') {
         const state = db.resetDatabase();
         res.writeHead(200);

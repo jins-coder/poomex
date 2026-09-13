@@ -496,6 +496,7 @@
                 <th class="p-3.5">SAM (min)</th>
                 <th class="p-3.5">Lead Time</th>
                 <th class="p-3.5 text-center">Status</th>
+                <th class="p-3.5 text-center">Actions</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium whitespace-nowrap">
@@ -512,6 +513,12 @@
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${s.status}
                     </span>
+                  </td>
+                  <td class="p-3.5 text-center">
+                    <div class="flex items-center justify-center gap-1.5">
+                      <button onclick="openEditStyleModal('${s.code}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-edit"></i> Edit</button>
+                      <button onclick="deleteStyleItem('${s.code}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-trash"></i> Delete</button>
+                    </div>
                   </td>
                 </tr>
               `).join('')}
@@ -620,7 +627,11 @@
                   </td>
                   <td class="p-3.5 font-sans text-slate-700 dark:text-slate-300">${r.location}</td>
                   <td class="p-3.5 text-center font-sans">
-                    <button onclick="showRollQr('${r.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all">View Tag</button>
+                    <div class="flex items-center justify-center gap-1.5">
+                      <button onclick="showRollQr('${r.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all" title="View Tag">Tag</button>
+                      <button onclick="openEditRollModal('${r.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all" title="Edit Roll"><i class="ti ti-edit"></i></button>
+                      <button onclick="deleteRollItem('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 font-semibold text-xs transition-all" title="Delete Roll"><i class="ti ti-trash"></i></button>
+                    </div>
                   </td>
                 </tr>
               `).join('')}
@@ -654,6 +665,7 @@
                 <th class="p-3.5 text-right">Allocated</th>
                 <th class="p-3.5 text-right">Available</th>
                 <th class="p-3.5 text-center">Status</th>
+                <th class="p-3.5 text-center">Actions</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
@@ -670,6 +682,12 @@
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                       ${t.status}
                     </span>
+                  </td>
+                  <td class="p-3.5 text-center font-sans">
+                    <div class="flex items-center justify-center gap-1.5">
+                      <button onclick="openEditTrimModal('${t.code}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-edit"></i> Edit</button>
+                      <button onclick="deleteTrimItem('${t.code}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-trash"></i></button>
+                    </div>
                   </td>
                 </tr>
               `).join('')}
@@ -1305,8 +1323,11 @@
                   <div>Defects: <b class="text-emerald-600 dark:text-emerald-400 font-mono font-bold">${q.defectsCritical} Crit / ${q.defectsMajor} Maj / ${q.defectsMinor} Min</b></div>
                 </div>
               </div>
-              <div class="mt-4 p-2 rounded-xl bg-emerald-600 text-white font-bold text-center whitespace-nowrap shadow-sm">
-                ✓ ${q.status}
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="flex-1 p-2 rounded-xl bg-emerald-600 text-white font-bold text-center whitespace-nowrap shadow-sm">
+                  ✓ ${q.status}
+                </div>
+                <button onclick="deleteQCItem(${q.id || (idx + 1)})" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800" title="Delete Inspection"><i class="ti ti-trash"></i></button>
               </div>
             </div>
           `).join('')}
@@ -1340,6 +1361,7 @@
                 <th class="p-3.5">Gross Wt</th>
                 <th class="p-3.5">Warehouse Bin</th>
                 <th class="p-3.5 text-center">Status</th>
+                <th class="p-3.5 text-center">Actions</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
@@ -1355,6 +1377,12 @@
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                       ${c.status}
                     </span>
+                  </td>
+                  <td class="p-3.5 text-center font-sans">
+                    <div class="flex items-center justify-center gap-1.5">
+                      <button onclick="openEditCartonModal('${c.cartonNo}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-edit"></i> Edit</button>
+                      <button onclick="deleteCartonItem('${c.cartonNo}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-trash"></i></button>
+                    </div>
                   </td>
                 </tr>
               `).join('')}
@@ -1417,9 +1445,12 @@
                     <span class="text-xs text-slate-500 dark:text-slate-400 ml-2">• SO-2026-1042</span>
                   </div>
                 </div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 self-start sm:self-auto">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${inv.status}
-                </span>
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 self-start sm:self-auto">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${inv.status}
+                  </span>
+                  <button onclick="deleteInvoiceItem('${inv.invoiceNo}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-xs font-semibold" title="Delete Invoice"><i class="ti ti-trash"></i></button>
+                </div>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
@@ -2230,7 +2261,366 @@
   };
 
   // ════════════════════════════════════════════════════════
-  // 7. REACTIVE EFFECT SUBSCRIPTION & THEME INIT
+  // 7. EDIT & DELETE MODAL CONTROLLERS & WORKFLOW FORMS
+  // ════════════════════════════════════════════════════════
+
+  // Edit Style Modal
+  window.openEditStyleModal = function (code) {
+    const s = store.styleMaster().find(x => x.code === code);
+    if (!s) return;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-edit"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Style Master: ${s.code}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Update style specification in SQLite database</p>
+          </div>
+        </div>
+
+        <form onsubmit="submitEditStyle(event, '${s.code}')" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Style Code</label>
+              <input type="text" value="${s.code}" disabled class="w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-500 font-mono">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Category *</label>
+              <select name="category" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="T-Shirts" ${s.category === 'T-Shirts' ? 'selected' : ''}>T-Shirts</option>
+                <option value="Track Pants" ${s.category === 'Track Pants' ? 'selected' : ''}>Track Pants</option>
+                <option value="Hoodies" ${s.category.includes('Hoodie') ? 'selected' : ''}>Hoodies / Fleece</option>
+                <option value="Polo Shirts" ${s.category === 'Polo Shirts' ? 'selected' : ''}>Polo Shirts</option>
+                <option value="Innerwear" ${s.category === 'Innerwear' ? 'selected' : ''}>Innerwear / Boxers</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Style Description / Name *</label>
+            <input type="text" name="name" required value="${s.name}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+          </div>
+
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Fabric Composition *</label>
+            <input type="text" name="fabric" required value="${s.fabric}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">GSM *</label>
+              <input type="number" name="gsm" required value="${s.gsm}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">SAM (mins) *</label>
+              <input type="number" step="0.1" name="sam" required value="${s.sam}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Lead Time *</label>
+              <input type="text" name="leadTime" required value="${s.leadTime}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Update Style</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitEditStyle = async function (e, code) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.updateStyle(code, {
+        name: form.name.value.trim(),
+        category: form.category.value,
+        fabric: form.fabric.value.trim(),
+        gsm: Number(form.gsm.value),
+        sam: Number(form.sam.value),
+        leadTime: form.leadTime.value.trim()
+      });
+      closeModal();
+      window.showToast("Style Updated", `Style ${code} updated successfully`, "success");
+    } catch (err) {
+      window.showToast("Update Error", err.message, "error");
+    }
+  };
+
+  window.deleteStyleItem = async function (code) {
+    if (!confirm(`Are you sure you want to delete Style ${code}?`)) return;
+    try {
+      await store.deleteStyle(code);
+      window.showToast("Style Deleted", `Style ${code} removed from catalogue`, "info");
+    } catch (err) {
+      window.showToast("Delete Error", err.message, "error");
+    }
+  };
+
+  // Edit Fabric Roll Modal
+  window.openEditRollModal = function (id) {
+    const r = store.fabricRolls().find(x => x.id === id);
+    if (!r) return;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-edit"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Fabric Roll: ${r.id}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Update roll weight, location & QC status</p>
+          </div>
+        </div>
+
+        <form onsubmit="submitEditRoll(event, '${r.id}')" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Fabric Quality *</label>
+              <input type="text" name="fabric" required value="${r.fabric}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Lot / Shade *</label>
+              <input type="text" name="lot" required value="${r.lot}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Colour *</label>
+              <input type="text" name="color" required value="${r.color}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Location Rack *</label>
+              <input type="text" name="location" required value="${r.location}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Weight (kg) *</label>
+              <input type="number" step="0.1" name="weightKg" required value="${r.weightKg}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Length (m) *</label>
+              <input type="number" step="0.1" name="lengthM" required value="${r.lengthM}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">QC Status *</label>
+              <select name="qcStatus" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="Passed" ${r.qcStatus === 'Passed' ? 'selected' : ''}>Passed</option>
+                <option value="Rejected" ${r.qcStatus === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                <option value="Pending" ${r.qcStatus === 'Pending' ? 'selected' : ''}>Pending</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold shadow-md shadow-teal-600/20 transition-all">Update Roll</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitEditRoll = async function (e, id) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.updateFabricRoll(id, {
+        fabric: form.fabric.value.trim(),
+        lot: form.lot.value.trim(),
+        color: form.color.value.trim(),
+        location: form.location.value.trim(),
+        weightKg: Number(form.weightKg.value),
+        lengthM: Number(form.lengthM.value),
+        qcStatus: form.qcStatus.value
+      });
+      closeModal();
+      window.showToast("Roll Updated", `Fabric Roll ${id} updated in database`, "success");
+    } catch (err) {
+      window.showToast("Update Error", err.message, "error");
+    }
+  };
+
+  window.deleteRollItem = async function (id) {
+    if (!confirm(`Are you sure you want to delete Fabric Roll ${id}?`)) return;
+    try {
+      await store.deleteFabricRoll(id);
+      window.showToast("Roll Deleted", `Fabric Roll ${id} removed from inventory`, "info");
+    } catch (err) {
+      window.showToast("Delete Error", err.message, "error");
+    }
+  };
+
+  // Edit Trim Modal
+  window.openEditTrimModal = function (code) {
+    const t = store.trimsInventory().find(x => x.code === code);
+    if (!t) return;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-edit"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Trim: ${t.code}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${t.item}</p>
+          </div>
+        </div>
+
+        <form onsubmit="submitEditTrim(event, '${t.code}')" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">In-Stock Quantity *</label>
+            <input type="number" name="stockQty" required value="${parseInt(String(t.inStock).replace(/,/g,'')) || 0}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+          </div>
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Allocated Quantity *</label>
+            <input type="number" name="allocatedQty" required value="${parseInt(String(t.allocated).replace(/,/g,'')) || 0}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+          </div>
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold shadow-md shadow-amber-600/20 transition-all">Update Trim</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitEditTrim = async function (e, code) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.updateTrim(code, {
+        stockQty: Number(form.stockQty.value),
+        allocatedQty: Number(form.allocatedQty.value)
+      });
+      closeModal();
+      window.showToast("Trim Updated", `Trim item ${code} inventory updated`, "success");
+    } catch (err) {
+      window.showToast("Update Error", err.message, "error");
+    }
+  };
+
+  window.deleteTrimItem = async function (code) {
+    if (!confirm(`Are you sure you want to delete Trim ${code}?`)) return;
+    try {
+      await store.deleteTrim(code);
+      window.showToast("Trim Deleted", `Trim item ${code} removed`, "info");
+    } catch (err) {
+      window.showToast("Delete Error", err.message, "error");
+    }
+  };
+
+  // Edit Carton Modal
+  window.openEditCartonModal = function (cartonNo) {
+    const c = store.packedCartonsList().find(x => x.cartonNo === cartonNo);
+    if (!c) return;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-box"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Carton: ${c.cartonNo}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Update quantity, weight or warehouse bin</p>
+          </div>
+        </div>
+
+        <form onsubmit="submitEditCarton(event, '${c.cartonNo}')" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Pieces Qty *</label>
+              <input type="number" name="qty" required value="${c.qty}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Gross Wt (kg) *</label>
+              <input type="number" step="0.1" name="grossWeightKg" required value="${c.grossWeightKg}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Warehouse Bin *</label>
+            <input type="text" name="bin" required value="${c.bin}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+          </div>
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Update Carton</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitEditCarton = async function (e, cartonNo) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.updateCarton(cartonNo, {
+        qty: Number(form.qty.value),
+        grossWeightKg: Number(form.grossWeightKg.value),
+        bin: form.bin.value.trim()
+      });
+      closeModal();
+      window.showToast("Carton Updated", `Carton ${cartonNo} updated in database`, "success");
+    } catch (err) {
+      window.showToast("Update Error", err.message, "error");
+    }
+  };
+
+  window.deleteCartonItem = async function (cartonNo) {
+    if (!confirm(`Are you sure you want to delete Carton ${cartonNo}?`)) return;
+    try {
+      await store.deleteCarton(cartonNo);
+      window.showToast("Carton Deleted", `Carton ${cartonNo} removed`, "info");
+    } catch (err) {
+      window.showToast("Delete Error", err.message, "error");
+    }
+  };
+
+  window.deleteQCItem = async function (id) {
+    if (!confirm(`Are you sure you want to delete this QC Inspection record?`)) return;
+    try {
+      await store.deleteQCInspection(id);
+      window.showToast("QC Record Deleted", `QC Inspection record removed`, "info");
+    } catch (err) {
+      window.showToast("Delete Error", err.message, "error");
+    }
+  };
+
+  window.deleteInvoiceItem = async function (invoiceNo) {
+    if (!confirm(`Are you sure you want to delete Invoice ${invoiceNo}?`)) return;
+    try {
+      await store.deleteInvoice(invoiceNo);
+      window.showToast("Invoice Deleted", `Invoice ${invoiceNo} removed`, "info");
+    } catch (err) {
+      window.showToast("Delete Error", err.message, "error");
+    }
+  };
+
+  // ════════════════════════════════════════════════════════
+  // 8. REACTIVE EFFECT SUBSCRIPTION & THEME INIT
   // ════════════════════════════════════════════════════════
   applyTheme(store.themeMode(), false);
 

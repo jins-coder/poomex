@@ -845,6 +845,193 @@ function generateInvoice(data) {
   return getFullState();
 }
 
+// ── UPDATE & DELETE CRUD MUTATIONS ──
+
+function updateStyle(code, data) {
+  const database = getDb();
+  database.prepare(`
+    UPDATE styles SET
+      name = COALESCE(?, name),
+      category = COALESCE(?, category),
+      fabric = COALESCE(?, fabric),
+      gsm = COALESCE(?, gsm),
+      sam = COALESCE(?, sam),
+      lead_time = COALESCE(?, lead_time),
+      status = COALESCE(?, status)
+    WHERE code = ?
+  `).run(
+    data.name !== undefined ? data.name : null,
+    data.category !== undefined ? data.category : null,
+    data.fabric !== undefined ? data.fabric : null,
+    data.gsm !== undefined ? Number(data.gsm) : null,
+    data.sam !== undefined ? Number(data.sam) : null,
+    data.leadTime !== undefined ? data.leadTime : (data.lead_time !== undefined ? data.lead_time : null),
+    data.status !== undefined ? data.status : null,
+    code
+  );
+  return getFullState();
+}
+
+function deleteStyle(code) {
+  const database = getDb();
+  database.prepare('DELETE FROM styles WHERE code = ?').run(code);
+  return getFullState();
+}
+
+function updateFabricRoll(id, data) {
+  const database = getDb();
+  database.prepare(`
+    UPDATE fabric_rolls SET
+      fabric = COALESCE(?, fabric),
+      lot = COALESCE(?, lot),
+      color = COALESCE(?, color),
+      weight_kg = COALESCE(?, weight_kg),
+      length_m = COALESCE(?, length_m),
+      width = COALESCE(?, width),
+      location = COALESCE(?, location),
+      qc_status = COALESCE(?, qc_status),
+      qc_points = COALESCE(?, qc_points)
+    WHERE id = ?
+  `).run(
+    data.fabric !== undefined ? data.fabric : null,
+    data.lot !== undefined ? data.lot : null,
+    data.color !== undefined ? data.color : null,
+    data.weightKg !== undefined ? Number(data.weightKg) : (data.weight_kg !== undefined ? Number(data.weight_kg) : null),
+    data.lengthM !== undefined ? Number(data.lengthM) : (data.length_m !== undefined ? Number(data.length_m) : null),
+    data.width !== undefined ? Number(data.width) : (data.widthIn !== undefined ? Number(data.widthIn) : null),
+    data.location !== undefined ? data.location : null,
+    data.qcStatus !== undefined ? data.qcStatus : (data.qc_status !== undefined ? data.qc_status : null),
+    data.qcPoints !== undefined ? Number(data.qcPoints) : (data.pointsPer100SqYd !== undefined ? Number(data.pointsPer100SqYd) : null),
+    id
+  );
+  return getFullState();
+}
+
+function deleteFabricRoll(id) {
+  const database = getDb();
+  database.prepare('DELETE FROM fabric_rolls WHERE id = ?').run(id);
+  return getFullState();
+}
+
+function updateTrim(code, data) {
+  const database = getDb();
+  const current = database.prepare('SELECT * FROM trims_inventory WHERE code = ?').get(code);
+  if (!current) return getFullState();
+
+  const stockNum = data.stockQty !== undefined ? Number(data.stockQty) : parseInt(current.in_stock.replace(/,/g,'')) || 0;
+  const allocNum = data.allocatedQty !== undefined ? Number(data.allocatedQty) : parseInt(current.allocated.replace(/,/g,'')) || 0;
+  const availNum = Math.max(0, stockNum - allocNum);
+
+  database.prepare(`
+    UPDATE trims_inventory SET
+      item = COALESCE(?, item),
+      bin = COALESCE(?, bin),
+      in_stock = ?,
+      allocated = ?,
+      avail = ?,
+      status = ?
+    WHERE code = ?
+  `).run(
+    data.item !== undefined ? data.item : null,
+    data.bin !== undefined ? data.bin : null,
+    `${stockNum.toLocaleString()} pcs`,
+    `${allocNum.toLocaleString()} pcs`,
+    `${availNum.toLocaleString()} pcs`,
+    availNum > 5000 ? 'Stock OK' : availNum > 0 ? 'Low Stock Warning' : 'Stock Depleted',
+    code
+  );
+  return getFullState();
+}
+
+function deleteTrim(code) {
+  const database = getDb();
+  database.prepare('DELETE FROM trims_inventory WHERE code = ?').run(code);
+  return getFullState();
+}
+
+function updateCarton(cartonNo, data) {
+  const database = getDb();
+  database.prepare(`
+    UPDATE packed_cartons SET
+      qty = COALESCE(?, qty),
+      gross_weight_kg = COALESCE(?, gross_weight_kg),
+      bin = COALESCE(?, bin),
+      status = COALESCE(?, status)
+    WHERE carton_no = ?
+  `).run(
+    data.qty !== undefined ? Number(data.qty) : null,
+    data.grossWeightKg !== undefined ? Number(data.grossWeightKg) : (data.gross_weight_kg !== undefined ? Number(data.gross_weight_kg) : null),
+    data.bin !== undefined ? data.bin : null,
+    data.status !== undefined ? data.status : null,
+    cartonNo
+  );
+  return getFullState();
+}
+
+function deleteCarton(cartonNo) {
+  const database = getDb();
+  database.prepare('DELETE FROM packed_cartons WHERE carton_no = ?').run(cartonNo);
+  return getFullState();
+}
+
+function deleteBundle(id) {
+  const database = getDb();
+  database.prepare('DELETE FROM bundle_tickets WHERE id = ?').run(id);
+  return getFullState();
+}
+
+function updateSewingLine(id, data) {
+  const database = getDb();
+  database.prepare(`
+    UPDATE sewing_lines SET
+      operators = COALESCE(?, operators),
+      hourly_target = COALESCE(?, hourly_target),
+      efficiency = COALESCE(?, efficiency),
+      andon = COALESCE(?, andon)
+    WHERE id = ?
+  `).run(
+    data.operators !== undefined ? Number(data.operators) : null,
+    data.hourlyTarget !== undefined ? Number(data.hourlyTarget) : (data.hourly_target !== undefined ? Number(data.hourly_target) : null),
+    data.efficiency !== undefined ? data.efficiency : null,
+    data.andon !== undefined ? data.andon : null,
+    id
+  );
+  return getFullState();
+}
+
+function updateJobWork(dcNo, data) {
+  const database = getDb();
+  database.prepare(`
+    UPDATE job_work SET
+      qty_received = COALESCE(?, qty_received),
+      status = COALESCE(?, status)
+    WHERE dc_no = ?
+  `).run(
+    data.qtyReceived !== undefined ? Number(data.qtyReceived) : (data.qty_received !== undefined ? Number(data.qty_received) : null),
+    data.status !== undefined ? data.status : null,
+    dcNo
+  );
+  return getFullState();
+}
+
+function deleteJobWork(dcNo) {
+  const database = getDb();
+  database.prepare('DELETE FROM job_work WHERE dc_no = ?').run(dcNo);
+  return getFullState();
+}
+
+function deleteQCInspection(id) {
+  const database = getDb();
+  database.prepare('DELETE FROM qc_inspections WHERE id = ?').run(id);
+  return getFullState();
+}
+
+function deleteInvoice(invoiceNo) {
+  const database = getDb();
+  database.prepare('DELETE FROM dispatch_invoices WHERE invoice_no = ?').run(invoiceNo);
+  return getFullState();
+}
+
 function resetDatabase() {
   const database = getDb();
   database.exec(`
@@ -872,12 +1059,26 @@ module.exports = {
   getDb,
   getFullState,
   addStyle,
+  updateStyle,
+  deleteStyle,
   inwardFabricRoll,
+  updateFabricRoll,
+  deleteFabricRoll,
+  updateTrim,
+  deleteTrim,
   executeCuttingLay,
   advanceBundleStage,
+  deleteBundle,
   setAndonStatus,
+  updateSewingLine,
+  updateJobWork,
+  deleteJobWork,
   packCarton,
+  updateCarton,
+  deleteCarton,
   recordQCInspection,
+  deleteQCInspection,
   generateInvoice,
+  deleteInvoice,
   resetDatabase
 };
