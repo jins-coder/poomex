@@ -105,34 +105,55 @@
     function renderHtml() {
       try {
         const store = window.ERPStore || {};
-        const telem = typeof store.plantTelemetry === 'function' ? store.plantTelemetry() : {};
-        const so = typeof store.salesOrder === 'function' ? store.salesOrder() : {};
+        const t = typeof store.plantTelemetry === 'function' ? store.plantTelemetry() : {};
+        const telem = t;
+        const o = typeof store.salesOrder === 'function' ? store.salesOrder() : {};
+        const so = o;
         const styles = typeof store.styleMaster === 'function' ? store.styleMaster() : [];
+        const s = styles;
         const rolls = typeof store.fabricRolls === 'function' ? store.fabricRolls() : [];
+        const f = rolls;
         const trims = typeof store.trimsInventory === 'function' ? store.trimsInventory() : [];
+        const tr = trims;
         const bundles = typeof store.bundleTickets === 'function' ? store.bundleTickets() : [];
+        const b = bundles;
         const lines = typeof store.sewingLines === 'function' ? store.sewingLines() : [];
+        const l = lines;
         const jobs = typeof store.jobWorkDC === 'function' ? store.jobWorkDC() : [];
+        const j = jobs;
+        const jw = (jobs && jobs[0]) || { dcNo: "DC-804", vendor: "Sri Balaji Prints", process: "Screen Printing (Chest Logo)", status: "In Transit", sentPcs: 600, receivedPcs: 600, reworkPcs: 4, vehicle: "TN-38-BZ-4419" };
         const qcs = typeof store.qcInspections === 'function' ? store.qcInspections() : [];
+        const q = qcs;
+        const inspections = qcs;
         const cartons = typeof store.packedCartonsList === 'function' ? store.packedCartonsList() : [];
+        const c = cartons;
         const invoices = typeof store.dispatchInvoices === 'function' ? store.dispatchInvoices() : [];
+        const inv = invoices;
         const mrp = typeof store.mrpRequirements === 'function' ? store.mrpRequirements() : [];
         const bom = typeof store.styleBOM === 'function' ? store.styleBOM() : [];
         const costing = typeof store.costingData === 'function' ? store.costingData() : {};
         const matrix = typeof store.sizeMatrix === 'function' ? store.sizeMatrix() : [];
+        const m = matrix;
+
+        const cutPct = Math.round(((t.cutPcs || 6400) / (t.targetPcs || 10000)) * 100);
+        const sewnPct = Math.round(((t.sewnPcs || 5600) / (t.targetPcs || 10000)) * 100);
+        const packPct = Math.round((((t.packedCartons || (cartons && cartons.length) || 8) * 50) / (t.targetPcs || 10000)) * 100);
+        const formatMoney = store.formatMoney ? store.formatMoney.bind(store) : (v => `₹${v}`);
 
         // Dynamic template execution
         const templateFn = new Function(
-          'store', 'telem', 'so', 'styles', 'rolls', 'trims',
-          'bundles', 'lines', 'jobs', 'qcs', 'cartons', 'invoices',
-          'mrp', 'bom', 'costing', 'matrix', 'Velora', 'context',
+          'store', 't', 'telem', 'o', 'so', 'styles', 's', 'rolls', 'f', 'trims', 'tr',
+          'bundles', 'b', 'lines', 'l', 'jobs', 'j', 'jw', 'qcs', 'q', 'inspections',
+          'cartons', 'c', 'invoices', 'inv', 'mrp', 'bom', 'costing', 'matrix', 'm',
+          'cutPct', 'sewnPct', 'packPct', 'formatMoney', 'Velora', 'context',
           `try { return \`${parsed.template}\`; } catch(err) { console.error('[Velora SFC Error]', err); return '<div class=\"p-4 text-rose-500 font-mono\">Template Error: ' + err.message + '</div>'; }`
         );
 
         let html = templateFn(
-          store, telem, so, styles, rolls, trims,
-          bundles, lines, jobs, qcs, cartons, invoices,
-          mrp, bom, costing, matrix, window.Velora, context
+          store, t, telem, o, so, styles, s, rolls, f, trims, tr,
+          bundles, b, lines, l, jobs, j, jw, qcs, q, inspections,
+          cartons, c, invoices, inv, mrp, bom, costing, matrix, m,
+          cutPct, sewnPct, packPct, formatMoney, window.Velora, context
         );
 
         // Also interpolate {{ expr }} if any remain
