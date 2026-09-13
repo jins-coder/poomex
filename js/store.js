@@ -1,5 +1,6 @@
 /**
- * Texora Garment Manufacturing ERP — Reactive Store
+ * Poomex Garment Manufacturing ERP — Reactive Store
+ * Poomex Clothing Company, Tirupur
  * Powered by vel-engine.min.js (Velora Primitives)
  */
 
@@ -24,10 +25,10 @@
   // 1. AUTHENTICATION & PERSONA STATE
   // ════════════════════════════════════════════════════════
   const PERSONAS = [
-    { id: "gm", name: "Murugan M.", role: "Plant General Manager", email: "murugan.gm@texora.com", badge: "Executive", avatar: "MM", access: "Full System Access" },
-    { id: "supervisor", name: "Rajesh K.", role: "Floor Production Supervisor", email: "rajesh.prod@texora.com", badge: "Shop Floor", avatar: "RK", access: "Cutting, Sewing & Bundles" },
-    { id: "qc", name: "Priya S.", role: "Quality & AQL Manager", email: "priya.qc@texora.com", badge: "Quality Head", avatar: "PS", access: "Fabric & AQL 1.5 Audits" },
-    { id: "warehouse", name: "Suresh R.", role: "Warehouse & Dispatch Lead", email: "suresh.logistics@texora.com", badge: "Logistics", avatar: "SR", access: "Cartons, FG & E-Way Bill" },
+    { id: "gm", name: "Murugan M.", role: "Plant General Manager", email: "murugan.gm@poomex.com", badge: "Executive", avatar: "MM", access: "Full System Access" },
+    { id: "supervisor", name: "Rajesh K.", role: "Floor Production Supervisor", email: "rajesh.prod@poomex.com", badge: "Shop Floor", avatar: "RK", access: "Cutting, Sewing & Bundles" },
+    { id: "qc", name: "Priya S.", role: "Quality & AQL Manager", email: "priya.qc@poomex.com", badge: "Quality Head", avatar: "PS", access: "Fabric & AQL 1.5 Audits" },
+    { id: "warehouse", name: "Suresh R.", role: "Warehouse & Dispatch Lead", email: "suresh.logistics@poomex.com", badge: "Logistics", avatar: "SR", access: "Cartons, FG & E-Way Bill" },
     { id: "buyer", name: "David Miller", role: "Apex Retail India (Buyer)", email: "david.m@apexretail.in", badge: "Buyer Client", avatar: "DM", access: "Order Status & AQL Reports" }
   ];
 

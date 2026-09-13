@@ -185,10 +185,10 @@
         <div class="max-w-md w-full relative z-10">
           <div class="text-center mb-8">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white font-extrabold text-2xl shadow-xl shadow-indigo-500/25 mb-4">
-              TX
+              PX
             </div>
-            <h1 class="text-2xl font-extrabold text-white tracking-tight">Texora Apparel ERP</h1>
-            <p class="text-sm text-slate-400 mt-1">Enterprise Garment Manufacturing Platform</p>
+            <h1 class="text-2xl font-extrabold text-white tracking-tight">Poomex Apparel ERP</h1>
+            <p class="text-sm text-slate-400 mt-1">Poomex Clothing Co. • Enterprise Garment Platform</p>
           </div>
 
           <div class="bg-slate-900/90 border border-slate-800 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl">
