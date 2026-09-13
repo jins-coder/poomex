@@ -6,19 +6,15 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>POOMEX Apparel ERP — Intelligent Garment Manufacturing Cloud</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Poomex Garment ERP System covering Styles, BOM, 40 Fabric Rolls, Cutting Lays, QR Bundles, Live Sewing Lines, AQL QC, Cartons & Dispatch.">
+  <meta name="description" content="Poomex Garment ERP System covering Styles, BOM, 40 Fabric Rolls, Cutting Lays, QR Bundles, Live Sewing Lines, AQL QC, Cartons & Dispatch.">
 
   <!-- Favicon -->
-  <link rel="shortcut icon" type="image/x-icon"
-    href="https://kanakku.dreamstechnologies.com/html/assets/img/favicon.png">
+  <link rel="shortcut icon" type="image/x-icon" href="https://kanakku.dreamstechnologies.com/html/assets/img/favicon.png">
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,17 +29,9 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              300: '#a5b4fc',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
-              950: '#1e1b4b',
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81', 950: '#1e1b4b',
             }
           }
         }
@@ -51,42 +39,19 @@
     }
   </script>
 
-  <!-- Tabler Icons CSS -->
+  <!-- Tabler Icons CSS & FontAwesome 6 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <!-- FontAwesome 6 CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
     /* High density scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+    .dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 3px;
-    }
-
-    .dark ::-webkit-scrollbar-thumb {
-      background: #334155;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #64748b;
-    }
-
-    .dark ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* Seamless, flicker-free viewport transition */
     #erp-viewport {
@@ -94,70 +59,23 @@
       will-change: opacity;
     }
 
-    /* ── Multi-Theme Custom Palette Overrides ── */
-    /* Light Theme (Studio Clean) */
-    html:not(.dark) {
-      color-scheme: light;
-    }
-
-    html:not(.dark) body {
-      background-color: #f8fafc !important;
-      color: #0f172a !important;
-    }
-
-    /* Grey / Industrial Slate Theme Mode */
-    html.theme-grey {
-      color-scheme: dark;
-    }
-
-    html.theme-grey body,
-    html.theme-grey main,
-    html.theme-grey #auth-view {
-      background-color: #0f172a !important;
-      color: #f8fafc !important;
-    }
-
-    html.theme-grey header,
-    html.theme-grey aside,
-    html.theme-grey #notif-dropdown-menu,
-    html.theme-grey #profile-dropdown-menu {
-      background-color: #1e293b !important;
-      border-color: #334155 !important;
-    }
-
-    html.theme-grey .bg-white.dark\:bg-slate-900,
-    html.theme-grey .dark\:bg-slate-900,
-    html.theme-grey .dark\:bg-slate-900\/90 {
-      background-color: #1e293b !important;
-      border-color: #334155 !important;
-    }
-
-    html.theme-grey thead.bg-slate-50.dark\:bg-slate-800,
-    html.theme-grey thead.dark\:bg-slate-800,
-    html.theme-grey thead.dark\:bg-slate-800\/80 {
-      background-color: #0f172a !important;
-      border-color: #334155 !important;
-    }
-
-    html.theme-grey .bg-slate-50.dark\:bg-slate-800\/50,
-    html.theme-grey .bg-slate-50\/50.dark\:bg-slate-800\/30,
-    html.theme-grey .bg-slate-50\/70.dark\:bg-slate-800\/40,
-    html.theme-grey .dark\:bg-slate-800\/40 {
-      background-color: rgba(15, 23, 42, 0.75) !important;
-      border-color: #334155 !important;
-    }
+    /* Multi-Theme Palette Overrides */
+    html:not(.dark) { color-scheme: light; }
+    html:not(.dark) body { background-color: #f8fafc !important; color: #0f172a !important; }
+    html.theme-grey { color-scheme: dark; }
+    html.theme-grey body, html.theme-grey main, html.theme-grey #auth-view { background-color: #0f172a !important; color: #f8fafc !important; }
+    html.theme-grey header, html.theme-grey aside, html.theme-grey #notif-dropdown-menu, html.theme-grey #profile-dropdown-menu { background-color: #1e293b !important; border-color: #334155 !important; }
   </style>
 </head>
 
-<body
-  class="h-full font-sans antialiased bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-brand-500 selection:text-white overflow-hidden">
+<body class="h-full font-sans antialiased bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-brand-500 selection:text-white overflow-hidden">
 
   <!-- ═══════════════════════════════════════════════════
-       1. AUTHENTICATION CONTAINER (LOGIN / LOGOUT SCREEN)
+       1. AUTHENTICATION CONTAINER (LOGIN / LOGOUT)
        ═══════════════════════════════════════════════════ -->
   <div id="auth-view" class="fixed inset-0 z-50 bg-slate-900 dark:bg-slate-950 overflow-y-auto">
     <div id="auth-container" class="min-h-full flex items-center justify-center p-4">
-      <!-- Injected reactively by js/app.js renderLoginScreen() -->
+      <!-- Hydrated reactively by renderLoginScreen() -->
     </div>
   </div>
 
@@ -166,36 +84,29 @@
        ═══════════════════════════════════════════════════ -->
   <div id="app-shell" class="h-full flex flex-col hidden">
 
-    <!-- Fixed Top Navigation Bar (Streamlined & Multi-Theme Compatible) -->
-    <header
-      class="h-14 flex-none bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 flex items-center justify-between z-30 select-none shadow-sm dark:shadow-none">
+    <!-- Top Navigation Bar -->
+    <header class="h-14 flex-none bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 flex items-center justify-between z-30 select-none shadow-sm dark:shadow-none">
 
       <!-- Left: Mobile Toggle & Brand & Active Order -->
       <div class="flex items-center gap-3">
-        <button id="sidebar-toggle-btn" onclick="toggleSidebar()"
-          class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 lg:hidden">
+        <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 lg:hidden">
           <i class="ti ti-menu-2 text-base"></i>
         </button>
 
         <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('dashboard')">
-          <div
-            class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center font-extrabold text-white text-xs shadow-md">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center font-extrabold text-white text-xs shadow-md">
             PX
           </div>
           <div>
             <div class="text-xs font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-1.5">
-              POOMEX <span
-                class="text-[9px] px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-600 dark:text-brand-300 font-mono">ERP
-                4.8</span>
+              POOMEX <span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-600 dark:text-brand-300 font-mono">ERP 4.8</span>
             </div>
           </div>
         </div>
 
-        <!-- Compact Active Order Pill -->
-        <div
-          class="hidden sm:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200 dark:border-slate-800 text-xs">
-          <span
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 font-mono text-slate-700 dark:text-slate-200">
+        <!-- Active Order Pill -->
+        <div class="hidden sm:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200 dark:border-slate-800 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 font-mono text-slate-700 dark:text-slate-200">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <span id="header-order-no" class="text-slate-500 dark:text-slate-400">SO-2026-1042</span>
             <span id="header-order-desc" class="hidden md:inline text-slate-500 dark:text-slate-400 font-sans">• 10K T-Shirts</span>
@@ -205,160 +116,81 @@
 
       <!-- Center: Key Telemetry Status Pills -->
       <div class="hidden md:flex items-center gap-2">
-        <span
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px] font-mono">
           <i class="ti ti-activity text-brand-500 dark:text-brand-400"></i>
           <span class="text-slate-500 dark:text-slate-400">OEE:</span>
           <span id="header-oee-val" class="font-bold text-emerald-600 dark:text-emerald-400">88.4%</span>
         </span>
-        <span
-          class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px]">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px]">
           <i class="ti ti-shield-check text-emerald-600 dark:text-emerald-400"></i>
           <span id="header-aql-val" class="text-slate-700 dark:text-slate-300 font-medium">AQL 1.5 Pass</span>
         </span>
       </div>
 
-      <!-- Right: Currency, Inward Button, Theme Toggle, Notifications & Profile -->
+      <!-- Right: Currency, Inward Button, Theme, Notifications & Profile -->
       <div class="flex items-center gap-2">
-
-        <!-- Currency Selector -->
-        <select id="currency-select" onchange="switchCurrency(this.value)"
-          class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:border-brand-500 cursor-pointer">
+        <select id="currency-select" onchange="switchCurrency(this.value)" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:border-brand-500 cursor-pointer">
           <option value="INR">₹ INR</option>
           <option value="USD">$ USD</option>
           <option value="EUR">€ EUR</option>
           <option value="GBP">£ GBP</option>
         </select>
 
-        <!-- Quick Inward Roll Action -->
-        <button onclick="openInwardModal()"
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow-sm shadow-brand-600/20 transition-all">
-          <i class="ti ti-plus text-xs"></i>
-          <span>Inward</span>
+        <button onclick="openInwardModal()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow-sm shadow-brand-600/20 transition-all">
+          <i class="ti ti-plus text-xs"></i><span>Inward</span>
         </button>
 
-        <!-- Multi-Theme Switcher (Dark -> Light -> Grey -> Dark) -->
-        <button id="theme-toggle-btn" onclick="cycleTheme()"
-          class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all focus:outline-none"
-          title="Theme Switcher (Dark / Light / Grey)">
+        <button id="theme-toggle-btn" onclick="cycleTheme()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition-all focus:outline-none" title="Theme Switcher">
           <i id="theme-icon" class="ti ti-moon text-base text-indigo-400"></i>
         </button>
 
-        <!-- Telemetry Notification Dropdown -->
+        <!-- Notification Dropdown -->
         <div class="relative">
-          <button id="notif-dropdown-btn" onclick="toggleNotificationDropdown(event)"
-            class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white relative focus:outline-none"
-            title="Plant Telemetry & Alerts">
+          <button id="notif-dropdown-btn" onclick="toggleNotificationDropdown(event)" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 relative focus:outline-none">
             <i class="ti ti-bell text-base"></i>
             <span class="absolute top-1 right-1 w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
           </button>
 
-          <!-- Notification Dropdown Flyout -->
-          <div id="notif-dropdown-menu"
-            class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-4 hidden z-50">
+          <div id="notif-dropdown-menu" class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-4 hidden z-50">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div class="flex items-center gap-2">
                 <i class="ti ti-activity text-brand-500 dark:text-brand-400"></i>
-                <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono">Plant
-                  Telemetry</h4>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono">Plant Telemetry</h4>
               </div>
-              <span id="notif-count-badge"
-                class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">4
-                Live Events</span>
+              <span id="notif-count-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">4 Live Events</span>
             </div>
-
-            <div id="notif-events-container" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-72 overflow-y-auto my-2 text-xs">
-              <!-- Dynamically populated from store telemetry & state -->
-            </div>
-
-            <div
-              class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
-              <button
-                onclick="showToast('Telemetry', 'All notifications marked as read', 'info'); closeNotificationDropdown();"
-                class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                Mark all as read
-              </button>
-              <button onclick="navigateTo('qc'); closeNotificationDropdown();"
-                class="text-brand-600 dark:text-brand-400 hover:underline font-semibold transition-colors">
-                View QC Log →
-              </button>
+            <div id="notif-events-container" class="divide-y divide-slate-100 dark:divide-slate-800/60 max-h-72 overflow-y-auto my-2 text-xs"></div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+              <button onclick="showToast('Telemetry', 'All notifications marked as read', 'info'); closeNotificationDropdown();" class="text-slate-500 dark:text-slate-400 hover:underline">Mark all read</button>
+              <button onclick="navigateTo('qc'); closeNotificationDropdown();" class="text-brand-600 dark:text-brand-400 hover:underline font-semibold">View QC Log →</button>
             </div>
           </div>
         </div>
 
-        <!-- Profile Button & Interactive Dropdown -->
+        <!-- Profile Button & Menu -->
         <div class="relative">
-          <button id="profile-dropdown-btn" onclick="toggleProfileDropdown(event)"
-            class="flex items-center gap-2 p-1 pl-1.5 pr-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700/80 transition-all focus:outline-none">
-            <div id="header-user-avatar"
-              class="w-6 h-6 rounded-lg bg-brand-600 text-white font-bold text-[11px] flex items-center justify-center uppercase">
-              GM
-            </div>
-            <div class="hidden sm:block text-left text-xs">
-              <div id="header-user-name" class="font-bold text-slate-900 dark:text-white leading-tight">Rajesh S.</div>
-            </div>
+          <button id="profile-dropdown-btn" onclick="toggleProfileDropdown(event)" class="flex items-center gap-2 p-1 pl-1.5 pr-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700/80 transition-all focus:outline-none">
+            <div id="header-user-avatar" class="w-6 h-6 rounded-lg bg-brand-600 text-white font-bold text-[11px] flex items-center justify-center uppercase">GM</div>
+            <div class="hidden sm:block text-left text-xs"><div id="header-user-name" class="font-bold text-slate-900 dark:text-white leading-tight">Murugan M.</div></div>
             <i class="ti ti-chevron-down text-xs text-slate-500 dark:text-slate-400"></i>
           </button>
 
-          <!-- Dropdown Menu -->
-          <div id="profile-dropdown-menu"
-            class="absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-3 space-y-3 hidden z-50">
-            <!-- User Info Header -->
+          <div id="profile-dropdown-menu" class="absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-3 space-y-3 hidden z-50">
             <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <div id="dropdown-user-avatar"
-                class="w-10 h-10 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center uppercase">
-                GM
-              </div>
+              <div id="dropdown-user-avatar" class="w-10 h-10 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center uppercase">GM</div>
               <div class="overflow-hidden">
-                <div id="dropdown-user-name" class="text-xs font-bold text-slate-900 dark:text-white truncate">Rajesh
-                  Sharma</div>
-                <div id="dropdown-user-role" class="text-[11px] text-brand-600 dark:text-brand-300 truncate">Plant
-                  General Manager</div>
+                <div id="dropdown-user-name" class="text-xs font-bold text-slate-900 dark:text-white truncate">Murugan M.</div>
+                <div id="dropdown-user-role" class="text-[11px] text-brand-600 dark:text-brand-300 truncate">Plant General Manager</div>
                 <div class="text-[10px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">Tirupur Plant Unit 04</div>
               </div>
             </div>
-
-            <!-- Switch Persona Quick Picker -->
             <div>
-              <div
-                class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
-                Switch Persona
-              </div>
-              <div class="space-y-1">
-                <button onclick="handlePersonaLogin('gm'); closeProfileDropdown();"
-                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white flex items-center justify-between">
-                  <span>Rajesh Sharma</span>
-                  <span class="text-[10px] text-brand-600 dark:text-brand-400 font-mono">GM</span>
-                </button>
-                <button onclick="handlePersonaLogin('supervisor'); closeProfileDropdown();"
-                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white flex items-center justify-between">
-                  <span>Arumugam V.</span>
-                  <span class="text-[10px] text-amber-600 dark:text-amber-400 font-mono">Supervisor</span>
-                </button>
-                <button onclick="handlePersonaLogin('qc'); closeProfileDropdown();"
-                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white flex items-center justify-between">
-                  <span>Priyadharshini</span>
-                  <span class="text-[10px] text-teal-600 dark:text-teal-400 font-mono">QC</span>
-                </button>
-                <button onclick="handlePersonaLogin('warehouse'); closeProfileDropdown();"
-                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white flex items-center justify-between">
-                  <span>Murugan S.</span>
-                  <span class="text-[10px] text-cyan-600 dark:text-cyan-400 font-mono">Warehouse</span>
-                </button>
-                <button onclick="handlePersonaLogin('buyer'); closeProfileDropdown();"
-                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white flex items-center justify-between">
-                  <span>David Miller</span>
-                  <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono">Buyer</span>
-                </button>
-              </div>
+              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">Switch Persona</div>
+              <div id="persona-picker-container" class="space-y-1"></div>
             </div>
-
-            <!-- Sign Out Action -->
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
-              <button onclick="handleLogout()"
-                class="w-full py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 text-xs font-bold flex items-center justify-center gap-2 transition-all">
-                <i class="ti ti-logout text-base"></i>
-                <span>Sign Out / Logout</span>
+              <button onclick="handleLogout()" class="w-full py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                <i class="ti ti-logout text-base"></i><span>Sign Out / Logout</span>
               </button>
             </div>
           </div>
@@ -369,161 +201,14 @@
 
     <!-- App Body (Sidebar + Content Viewport) -->
     <div class="flex-1 flex overflow-hidden relative">
+      <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 top-14 bg-slate-950/70 backdrop-blur-sm z-30 hidden lg:hidden"></div>
 
-      <!-- Mobile Backdrop Overlay -->
-      <div id="sidebar-backdrop" onclick="toggleSidebar()"
-        class="fixed inset-0 top-14 bg-slate-950/70 backdrop-blur-sm z-30 hidden lg:hidden"></div>
-
-      <!-- ═══════════════════════════════════════════════════
-           SIDEBAR NAVIGATION (20 MODULES IN 4 CATEGORIES)
-           ═══════════════════════════════════════════════════ -->
-      <aside id="sidebar-menu"
-        class="fixed lg:static inset-y-14 lg:inset-y-0 left-0 z-40 w-72 flex-none bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto hidden lg:flex shadow-2xl lg:shadow-none transition-all">
-        <div class="p-3 space-y-6">
-
-          <!-- 1. Executive MIS & Orders -->
-          <div>
-            <div
-              class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Core MIS & Orders
-            </div>
-            <div class="space-y-1">
-              <button onclick="navigateTo('dashboard')" data-module="dashboard"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-brand-500/10 dark:bg-brand-600/20 text-brand-600 dark:text-brand-300 border border-brand-500/30 dark:border-brand-500/40 shadow-sm transition-all whitespace-nowrap text-left">
-                <i class="ti ti-layout-dashboard text-base text-brand-500 dark:text-brand-400"></i>
-                <span>Executive Dashboard</span>
-              </button>
-              <button onclick="navigateTo('orders')" data-module="orders"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-shopping-cart text-base text-sky-500 dark:text-sky-400"></i>
-                <span>Sales / Buyer Orders</span>
-              </button>
-              <button onclick="navigateTo('styles')" data-module="styles"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-shirt text-base text-indigo-500 dark:text-indigo-400"></i>
-                <span>Product / Style Master</span>
-              </button>
-              <button onclick="navigateTo('matrix')" data-module="matrix"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-grid-dots text-base text-purple-500 dark:text-purple-400"></i>
-                <span>Size & Colour Matrix</span>
-              </button>
-              <button onclick="navigateTo('bom')" data-module="bom"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-file-spreadsheet text-base text-pink-500 dark:text-pink-400"></i>
-                <span>BOM — Bill of Materials</span>
-              </button>
-              <button onclick="navigateTo('costing')" data-module="costing"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-calculator text-base text-emerald-500 dark:text-emerald-400"></i>
-                <span>Pre-Costing & Margins</span>
-              </button>
-              <button onclick="navigateTo('mrp')" data-module="mrp"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-cpu text-base text-amber-500 dark:text-amber-400"></i>
-                <span>MRP — Material Planning</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 2. Materials & Mill -->
-          <div>
-            <div
-              class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Materials & Mill
-            </div>
-            <div class="space-y-1">
-              <button onclick="navigateTo('fabric')" data-module="fabric"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-layers-intersect text-base text-teal-500 dark:text-teal-400"></i>
-                <span>Fabric Roll Inventory (40)</span>
-              </button>
-              <button onclick="navigateTo('trims')" data-module="trims"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-paperclip text-base text-cyan-500 dark:text-cyan-400"></i>
-                <span>Accessories & Trims</span>
-              </button>
-              <button onclick="navigateTo('purchase')" data-module="purchase"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-truck-delivery text-base text-blue-500 dark:text-blue-400"></i>
-                <span>Mill Purchase & GRN</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. Plant & Production -->
-          <div>
-            <div
-              class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Plant & Production
-            </div>
-            <div class="space-y-1">
-              <button onclick="navigateTo('planning')" data-module="planning"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-calendar-stats text-base text-orange-500 dark:text-orange-400"></i>
-                <span>Production Planning</span>
-              </button>
-              <button onclick="navigateTo('cutting')" data-module="cutting"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-scissors text-base text-amber-500 dark:text-amber-400"></i>
-                <span>Cutting & CAD Lay</span>
-              </button>
-              <button onclick="navigateTo('bundles')" data-module="bundles"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-qrcode text-base text-lime-500 dark:text-lime-400"></i>
-                <span>Bundle QR Tracking</span>
-              </button>
-              <button onclick="navigateTo('sewing')" data-module="sewing"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-needle-thread text-base text-emerald-500 dark:text-emerald-400"></i>
-                <span>Sewing Lines & Andon</span>
-              </button>
-              <button onclick="navigateTo('jobwork')" data-module="jobwork"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-building-factory text-base text-violet-500 dark:text-violet-400"></i>
-                <span>Job Work / Subcontract</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 4. Quality & Fulfillment -->
-          <div>
-            <div
-              class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Quality & Fulfillment
-            </div>
-            <div class="space-y-1">
-              <button onclick="navigateTo('finishing')" data-module="finishing"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-ironing-3 text-base text-fuchsia-500 dark:text-fuchsia-400"></i>
-                <span>Finishing & Pressing</span>
-              </button>
-              <button onclick="navigateTo('qc')" data-module="qc"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-shield-check text-base text-teal-500 dark:text-teal-400"></i>
-                <span>Quality Control (AQL 1.5)</span>
-              </button>
-              <button onclick="navigateTo('packing')" data-module="packing"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-box-seam text-base text-amber-500 dark:text-amber-400"></i>
-                <span>Carton Packing & Labels</span>
-              </button>
-              <button onclick="navigateTo('warehouse')" data-module="warehouse"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-building-warehouse text-base text-sky-500 dark:text-sky-400"></i>
-                <span>Finished Goods Warehouse</span>
-              </button>
-              <button onclick="navigateTo('dispatch')" data-module="dispatch"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
-                <i class="ti ti-truck text-base text-indigo-500 dark:text-indigo-400"></i>
-                <span>Dispatch & E-Way Bill</span>
-              </button>
-            </div>
-          </div>
-
+      <!-- Reactive Sidebar Navigation -->
+      <aside id="sidebar-menu" class="fixed lg:static inset-y-14 lg:inset-y-0 left-0 z-40 w-72 flex-none bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto hidden lg:flex shadow-2xl lg:shadow-none transition-all">
+        <div id="sidebar-nav-container" class="p-3 space-y-6">
+          <!-- Hydrated dynamically from MODULES registry via renderSidebar() -->
         </div>
 
-        <!-- Sidebar Footer -->
         <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
           <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
             <span>Plant Gateway</span>
@@ -534,31 +219,18 @@
         </div>
       </aside>
 
-      <!-- ═══════════════════════════════════════════════════
-           MAIN ERP VIEWPORT (MODULE HEADER + DYNAMIC CONTAINER)
-           ═══════════════════════════════════════════════════ -->
+      <!-- Main ERP Viewport -->
       <main class="flex-1 bg-slate-50 dark:bg-slate-950 overflow-y-auto p-4 md:p-6 flex flex-col gap-6">
-
-        <!-- Module Heading -->
-        <div
-          class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800/80">
           <div>
-            <h1 id="page-title"
-              class="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Executive MIS & Production Dashboard
-            </h1>
-            <p id="page-subtitle" class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Real-time plant throughput, OEE, active orders & telemetry
-            </p>
+            <h1 id="page-title" class="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Executive MIS & Production Dashboard</h1>
+            <p id="page-subtitle" class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">Real-time plant throughput, OEE, active orders & telemetry</p>
           </div>
-
           <div class="flex items-center gap-2">
-            <span
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
               <i class="ti ti-calendar text-brand-500"></i> <span id="header-live-date">15-Oct-2026</span>
             </span>
-            <span
-              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
               <i class="ti ti-circle-check"></i> Live Run
             </span>
           </div>
@@ -566,71 +238,56 @@
 
         <!-- Dynamic Module Render Target -->
         <div id="erp-viewport">
-          <!-- Injected reactively by js/app.js -->
+          <!-- Dynamically mounted from modules/*.vel via Velora.mountVel -->
         </div>
       </main>
 
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════════════
-       MODAL DIALOG CONTAINER (Interactive Workflows)
-       ═══════════════════════════════════════════════════ -->
-  <div id="erp-modal-container"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm hidden overflow-y-auto">
-    <!-- Injected dynamically by js/app.js openModal functions -->
-  </div>
+  <!-- Modal Dialog Container -->
+  <div id="erp-modal-container" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm hidden overflow-y-auto"></div>
 
-  <!-- ═══════════════════════════════════════════════════
-       TOAST NOTIFICATION CONTAINER (Modern Non-blocking Notifications)
-       ═══════════════════════════════════════════════════ -->
-  <div id="toast-container"
-    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
-    <!-- Toasts injected dynamically by window.showToast() -->
-  </div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
 
-  <!-- Mobile & Dropdown Script Helpers -->
+  <!-- Mobile & Dropdown Helpers -->
   <script>
     function toggleSidebar() {
-      const sidebar = document.getElementById("sidebar-menu");
-      const backdrop = document.getElementById("sidebar-backdrop");
-      if (sidebar) {
-        sidebar.classList.toggle("hidden");
-      }
-      if (backdrop) {
-        backdrop.classList.toggle("hidden");
-      }
+      const s = document.getElementById("sidebar-menu"), b = document.getElementById("sidebar-backdrop");
+      if (s) s.classList.toggle("hidden");
+      if (b) b.classList.toggle("hidden");
     }
-
     function toggleNotificationDropdown(e) {
       if (e) e.stopPropagation();
-      const notifMenu = document.getElementById("notif-dropdown-menu");
-      const profileMenu = document.getElementById("profile-dropdown-menu");
-      if (profileMenu) profileMenu.classList.add("hidden");
-      if (notifMenu) notifMenu.classList.toggle("hidden");
+      const p = document.getElementById("profile-dropdown-menu"), n = document.getElementById("notif-dropdown-menu");
+      if (p) p.classList.add("hidden");
+      if (n) n.classList.toggle("hidden");
     }
-
     function closeNotificationDropdown() {
-      const notifMenu = document.getElementById("notif-dropdown-menu");
-      if (notifMenu) notifMenu.classList.add("hidden");
+      const n = document.getElementById("notif-dropdown-menu");
+      if (n) n.classList.add("hidden");
     }
+    function toggleProfileDropdown(e) {
+      if (e) e.stopPropagation();
+      const n = document.getElementById("notif-dropdown-menu"), p = document.getElementById("profile-dropdown-menu");
+      if (n) n.classList.add("hidden");
+      if (p) p.classList.toggle("hidden");
+    }
+    function closeProfileDropdown() {
+      const p = document.getElementById("profile-dropdown-menu");
+      if (p) p.classList.add("hidden");
+    }
+    document.addEventListener("click", () => { closeNotificationDropdown(); closeProfileDropdown(); });
   </script>
 
   <!-- ═══════════════════════════════════════════════════
-       JAVASCRIPT SCRIPTS
+       CORE REACTIVE SYSTEM & MODULAR SCRIPTS
        ═══════════════════════════════════════════════════ -->
-  <!-- 1. Velora Reactive Signal Engine -->
   <script src="vel-engine.min.js" data-debug="false"></script>
-
-  <!-- 2. Velora Client-Side .vel SFC Component Loader & Compiler -->
   <script src="js/vel-loader.js?t=auto"></script>
-
-  <!-- 3. ERP State Store & Business Logic -->
   <script src="js/store.js?t=auto"></script>
-
-  <!-- 4. ERP UI Components, Router & Interactivity -->
   <script src="js/app.js?t=auto"></script>
 
 </body>
-
 </html>
