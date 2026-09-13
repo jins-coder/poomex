@@ -150,11 +150,79 @@
           <span>Inward</span>
         </button>
 
-        <!-- Telemetry Notification Alert -->
-        <button onclick="alert('System Telemetry Summary:\n• Fabric Batch LOT-A3: 40 Rolls inwarded (100% Cotton 180 GSM)\n• Sewing Lines 01-04: Running at 88.4% Target Efficiency\n• Screen Printing DC-804: Sri Balaji Prints partial delivery received\n• Multi-Stage QC: 1.1% Defect Rate (Within AQL 1.5 Limit)')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white relative" title="Telemetry Alert">
-          <i class="ti ti-bell text-base"></i>
-          <span class="absolute top-1 right-1 w-1.5 h-1.5 bg-brand-400 rounded-full"></span>
-        </button>
+        <!-- Telemetry Notification Dropdown -->
+        <div class="relative">
+          <button id="notif-dropdown-btn" onclick="toggleNotificationDropdown(event)" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white relative focus:outline-none" title="Plant Telemetry & Alerts">
+            <i class="ti ti-bell text-base"></i>
+            <span class="absolute top-1 right-1 w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+          </button>
+
+          <!-- Notification Dropdown Flyout -->
+          <div id="notif-dropdown-menu" class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-4 hidden z-50">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <i class="ti ti-activity text-brand-400"></i>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Plant Telemetry</h4>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">4 Live Events</span>
+            </div>
+
+            <div class="divide-y divide-slate-800/60 max-h-72 overflow-y-auto my-2 text-xs">
+              <div class="py-2.5 flex items-start gap-3 hover:bg-slate-800/40 p-2 rounded-xl transition-colors">
+                <div class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i class="ti ti-layers-intersect text-sm"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold text-slate-200">Fabric Batch Inwarded</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">40 Rolls Single Jersey (LOT-A3) inwarded & passed 4-Point QC.</div>
+                  <div class="text-[10px] text-slate-500 font-mono mt-1">10 mins ago • Mill Bay A</div>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex items-start gap-3 hover:bg-slate-800/40 p-2 rounded-xl transition-colors">
+                <div class="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i class="ti ti-needle-thread text-sm"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold text-slate-200">Sewing Line 02 Peak Target</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Line 02 reached 94.6% target efficiency (142 pcs/hr).</div>
+                  <div class="text-[10px] text-slate-500 font-mono mt-1">25 mins ago • Floor Supervisor</div>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex items-start gap-3 hover:bg-slate-800/40 p-2 rounded-xl transition-colors">
+                <div class="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i class="ti ti-truck text-sm"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold text-slate-200">Screen Print DC-804 Partial Return</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Sri Balaji Prints delivered 600 printed panels with 0.6% rework.</div>
+                  <div class="text-[10px] text-slate-500 font-mono mt-1">1 hr ago • Subcontract Gate</div>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex items-start gap-3 hover:bg-slate-800/40 p-2 rounded-xl transition-colors">
+                <div class="w-7 h-7 rounded-lg bg-teal-500/10 text-teal-400 border border-teal-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <i class="ti ti-shield-check text-sm"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold text-slate-200">Final AQL 1.5 Inspection Passed</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">315 sample garments inspected (4 minor, 0 critical defects).</div>
+                  <div class="text-[10px] text-slate-500 font-mono mt-1">2 hrs ago • QA Lead</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
+              <button onclick="showToast('Telemetry', 'All notifications marked as read', 'info'); closeNotificationDropdown();" class="text-slate-400 hover:text-white transition-colors">
+                Mark all as read
+              </button>
+              <button onclick="navigateTo('qc'); closeNotificationDropdown();" class="text-brand-400 hover:text-brand-300 font-semibold transition-colors">
+                View QC Log →
+              </button>
+            </div>
+          </div>
+        </div>
 
         <!-- Profile Button & Interactive Dropdown -->
         <div class="relative">
@@ -397,13 +465,33 @@
     </div>
   </div>
 
-  <!-- Mobile Sidebar Toggle Script Helper -->
+  <!-- ═══════════════════════════════════════════════════
+       TOAST NOTIFICATION CONTAINER (Modern Non-blocking Notifications)
+       ═══════════════════════════════════════════════════ -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+    <!-- Toasts injected dynamically by window.showToast() -->
+  </div>
+
+  <!-- Mobile & Dropdown Script Helpers -->
   <script>
     function toggleSidebar() {
       const sidebar = document.getElementById("sidebar-menu");
       if (sidebar) {
         sidebar.classList.toggle("hidden");
       }
+    }
+
+    function toggleNotificationDropdown(e) {
+      if (e) e.stopPropagation();
+      const notifMenu = document.getElementById("notif-dropdown-menu");
+      const profileMenu = document.getElementById("profile-dropdown-menu");
+      if (profileMenu) profileMenu.classList.add("hidden");
+      if (notifMenu) notifMenu.classList.toggle("hidden");
+    }
+
+    function closeNotificationDropdown() {
+      const notifMenu = document.getElementById("notif-dropdown-menu");
+      if (notifMenu) notifMenu.classList.add("hidden");
     }
   </script>
 

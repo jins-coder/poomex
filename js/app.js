@@ -432,7 +432,7 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-base font-bold text-slate-900 dark:text-white">Style Catalogue Master</h3>
-          <button onclick="alert('Style revision locked for SO-2026-1042')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Add New Style</button>
+          <button onclick="showToast('Style Master', 'Style revision TS-CREW-1042 is locked for active production order SO-2026-1042', 'info')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Add New Style</button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
@@ -889,7 +889,7 @@
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Active QR Bundle Tickets</h3>
             <p class="text-xs text-slate-500">50 pcs/bundle linked to fabric roll and lay lot</p>
           </div>
-          <button onclick="alert('Printing thermal QR tickets on Zebra ZT411...')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+          <button onclick="showToast('Thermal Printer', 'Printing 200 QR bundle tickets to Zebra ZT411...', 'success')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
             Print Bundle Sheets
           </button>
         </div>
@@ -1118,7 +1118,7 @@
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Commercial GST Invoice & E-Way Bill</h3>
             <p class="text-xs text-slate-500">Invoice: <b>INV-2026-904</b> | GSTIN: 33AAAAA0000A1Z5</p>
           </div>
-          <button onclick="alert('Generating Commercial GST Invoice INV-2026-904 PDF and E-Way Bill receipt...')" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">
+          <button onclick="showToast('Commercial Invoicing', 'Generating GST Invoice INV-2026-904 PDF and E-Way Bill receipt...', 'success')" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">
             Print Invoice & E-Way Bill
           </button>
         </div>
@@ -1161,15 +1161,73 @@
   };
 
   document.addEventListener("click", (e) => {
-    const btn = document.getElementById("profile-dropdown-btn");
-    const menu = document.getElementById("profile-dropdown-menu");
-    if (menu && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
-      menu.classList.add("hidden");
+    const profBtn = document.getElementById("profile-dropdown-btn");
+    const profMenu = document.getElementById("profile-dropdown-menu");
+    if (profMenu && !profMenu.contains(e.target) && profBtn && !profBtn.contains(e.target)) {
+      profMenu.classList.add("hidden");
+    }
+    const notifBtn = document.getElementById("notif-dropdown-btn");
+    const notifMenu = document.getElementById("notif-dropdown-menu");
+    if (notifMenu && !notifMenu.contains(e.target) && notifBtn && !notifBtn.contains(e.target)) {
+      notifMenu.classList.add("hidden");
     }
   });
 
+  // ════════════════════════════════════════════════════════
+  // 5. TOAST NOTIFICATION SYSTEM (Non-blocking & Modern)
+  // ════════════════════════════════════════════════════════
+  window.showToast = function (title, message, type = 'success') {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+
+    const id = 'toast-' + Date.now();
+    const icons = {
+      success: '<i class="ti ti-circle-check text-emerald-400 text-lg"></i>',
+      info: '<i class="ti ti-info-circle text-sky-400 text-lg"></i>',
+      warning: '<i class="ti ti-alert-triangle text-amber-400 text-lg"></i>',
+      error: '<i class="ti ti-alert-circle text-rose-400 text-lg"></i>'
+    };
+    const borders = {
+      success: 'border-emerald-500/30',
+      info: 'border-sky-500/30',
+      warning: 'border-amber-500/30',
+      error: 'border-rose-500/30'
+    };
+
+    const toast = document.createElement("div");
+    toast.id = id;
+    toast.className = `pointer-events-auto p-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl border ${borders[type] || 'border-slate-800'} shadow-2xl flex items-start gap-3 transform transition-all duration-300 translate-y-4 opacity-0`;
+    toast.innerHTML = `
+      <div class="flex-shrink-0 mt-0.5">${icons[type] || icons.info}</div>
+      <div class="flex-1 overflow-hidden">
+        <div class="text-xs font-bold text-white tracking-wide">${title}</div>
+        <div class="text-[11px] text-slate-300 mt-0.5 leading-snug">${message}</div>
+      </div>
+      <button onclick="document.getElementById('${id}').remove()" class="text-slate-500 hover:text-white text-sm -mr-1">
+        <i class="ti ti-x"></i>
+      </button>
+    `;
+
+    container.appendChild(toast);
+
+    // Animate in
+    requestAnimationFrame(() => {
+      toast.classList.remove("translate-y-4", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+    });
+
+    // Auto dismiss after 4 seconds
+    setTimeout(() => {
+      if (toast.parentElement) {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }
+    }, 4000);
+  };
+
   window.switchCurrency = function (c) {
     store.currency.set(c);
+    window.showToast("Currency Updated", `Display currency switched to ${c}`, "info");
   };
 
   window.toggleDarkMode = function () {
@@ -1189,11 +1247,12 @@
         wastageKg: +(t.wastageKg + 3.2).toFixed(1)
       }));
     });
-    alert("Lay Cutting Executed: +400 garments cut on Table 01. 8 Bundle QR tickets generated!");
+    window.showToast("Cutting Executed", "+400 garments cut on Table 01. 8 Bundle QR tickets generated!", "success");
   };
 
   window.setAndon = function (lineId, status) {
     store.sewingLines.update(lines => lines.map(l => l.id === lineId ? { ...l, andon: status } : l));
+    window.showToast("Andon Status Changed", `Line ${lineId} status updated to ${status.toUpperCase()}`, status === 'green' ? 'success' : status === 'yellow' ? 'warning' : 'error');
   };
 
   window.packNextCarton = function () {
@@ -1215,13 +1274,13 @@
       store.packedCartonsList.update(l => [newCtn, ...l]);
       store.plantTelemetry.update(t => ({ ...t, packedCartons: t.packedCartons + 1 }));
     });
-    alert(`Carton ${newCtn.cartonNo} sealed with GS1 Barcode ${newCtn.barcode}!`);
+    window.showToast("Carton Packed & Sealed", `Carton ${newCtn.cartonNo} sealed with GS1 Barcode ${newCtn.barcode}`, "success");
   };
 
   window.showRollQr = function (rollId) {
     const roll = store.fabricRolls().find(r => r.id === rollId);
     if (!roll) return;
-    alert(`[Roll QR Code Tag]\nRoll ID: ${roll.id}\nFabric: ${roll.fabric}\nLot: ${roll.lot}\nWeight: ${roll.weightKg} kg / ${roll.lengthM} m\nQC: ${roll.qcStatus} (${roll.qcPoints} pts)\nLocation: ${roll.location}`);
+    window.showToast(`Roll Tag: ${roll.id}`, `${roll.fabric} • Lot ${roll.lot} • ${roll.weightKg} kg / ${roll.lengthM}m • QC: ${roll.qcStatus} (${roll.location})`, "info");
   };
 
   window.openInwardModal = function () {
@@ -1243,7 +1302,7 @@
     };
 
     store.fabricRolls.update(list => [newRoll, ...list]);
-    alert(`Inward Success: Fabric Roll ${nextId} barcoded and stocked in ${newRoll.location}!`);
+    window.showToast("Fabric Inward GRN Success", `Roll ${nextId} barcoded and stocked in ${newRoll.location}`, "success");
   };
 
   // ════════════════════════════════════════════════════════
