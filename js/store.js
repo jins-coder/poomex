@@ -78,14 +78,7 @@
   const styleMaster = signal([]);
   const styleBOM = signal([]);
   const costingData = signal({});
-  const mrpRequirements = signal([
-    { material: "Single Jersey 180 GSM (Black)", needed: "960 kg", inStock: "1,120 kg", shortage: "0 kg", status: "Stock OK" },
-    { material: "Single Jersey 180 GSM (White)", needed: "720 kg", inStock: "760 kg", shortage: "0 kg", status: "Stock OK" },
-    { material: "Single Jersey 180 GSM (Navy)", needed: "720 kg", inStock: "760 kg", shortage: "0 kg", status: "Stock OK" },
-    { material: "Spandex 1x1 Rib (Assorted)", needed: "220 kg", inStock: "240 kg", shortage: "0 kg", status: "Stock OK" },
-    { material: "Damask Brand Labels", needed: "10,200 pcs", inStock: "12,500 pcs", shortage: "0 pcs", status: "Stock OK" },
-    { material: "Master Shipper Cartons", needed: "200 ctns", inStock: "250 ctns", shortage: "0 ctns", status: "Stock OK" }
-  ]);
+  const mrpRequirements = signal([]);
 
   const plantTelemetry = signal({
     targetPcs: 10000,
@@ -130,7 +123,12 @@
       if (data.packedCartonsList) packedCartonsList.set(data.packedCartonsList);
       if (data.dispatchInvoices) dispatchInvoices.set(data.dispatchInvoices);
       if (data.plantTelemetry) plantTelemetry.set(data.plantTelemetry);
+      if (data.mrpRequirements) mrpRequirements.set(data.mrpRequirements);
     });
+    // Invalidate vel-loader compiled cache so modules re-render with fresh data
+    if (typeof window !== 'undefined' && window.Velora && window.Velora._compiledCache) {
+      window.Velora._compiledCache.clear();
+    }
     if (typeof window !== 'undefined' && typeof window.renderApp === 'function') {
       window.renderApp();
     }
@@ -184,15 +182,36 @@
   }
 
   async function inwardFabricRoll(rollData) {
+    // Auto-generate roll ID if not provided
+    if (!rollData.id) {
+      const existing = fabricRolls() || [];
+      const nextNum = existing.length + 1;
+      const pad = nextNum < 10 ? '0' + nextNum : '' + nextNum;
+      rollData.id = `ROLL-FR-2026-40${pad}`;
+    }
+    // Map netKg => weightKg, compute lengthM
+    if (rollData.netKg && !rollData.weightKg) {
+      rollData.weightKg = rollData.netKg;
+      rollData.lengthM = +(rollData.netKg * 3.32).toFixed(1);
+    }
     return apiCall('/api/fabric/inward', 'POST', rollData);
   }
 
   async function updateFabricRoll(id, rollData) {
+    // Map netKg => weightKg if used
+    if (rollData.netKg && !rollData.weightKg) {
+      rollData.weightKg = rollData.netKg;
+      rollData.lengthM = +(rollData.netKg * 3.32).toFixed(1);
+    }
     return apiCall(`/api/fabric/${encodeURIComponent(id)}`, 'PUT', rollData);
   }
 
   async function deleteFabricRoll(id) {
     return apiCall(`/api/fabric/${encodeURIComponent(id)}`, 'DELETE');
+  }
+
+  async function addTrim(trimData) {
+    return apiCall('/api/trims', 'POST', trimData);
   }
 
   async function updateTrim(code, trimData) {
@@ -315,6 +334,7 @@
     inwardFabricRoll,
     updateFabricRoll,
     deleteFabricRoll,
+    addTrim,
     updateTrim,
     deleteTrim,
     executeCuttingLay,
@@ -333,9 +353,6 @@
     deleteInvoice,
     resetDatabase
   };
-
-  // Automatically fetch state from SQLite API on startup
-  fetchState();
 
 })(window);
 

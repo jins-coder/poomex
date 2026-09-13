@@ -117,6 +117,13 @@ const server = http.createServer(async (req, res) => {
       }
 
       // ── TRIMS CRUD ──
+      if (pathname === '/api/trims' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.addTrim(body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'Trim item created successfully', state }));
+        return;
+      }
       if (pathname.startsWith('/api/trims/') && method === 'PUT') {
         const code = decodeURIComponent(pathname.split('/')[3]);
         const body = await readJsonBody(req);

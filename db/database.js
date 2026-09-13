@@ -501,6 +501,37 @@ function getFullState() {
     }))
   } : {};
 
+  // Build MRP requirements from fabric rolls and trims
+  const mrpItems = [];
+  // Fabric by color
+  const colorGroups = {};
+  fabricRolls.forEach(r => {
+    if (!colorGroups[r.color]) colorGroups[r.color] = 0;
+    colorGroups[r.color] += r.weight_kg;
+  });
+  const fabricNeeded = { 'Jet Black': 960, 'Optic White': 720, 'Navy Blue': 720 };
+  Object.entries(fabricNeeded).forEach(([color, needed]) => {
+    const inStock = colorGroups[color] || 0;
+    const shortage = Math.max(0, needed - inStock);
+    mrpItems.push({
+      material: `Single Jersey 180 GSM (${color})`,
+      needed: `${needed} kg`,
+      inStock: `${Math.round(inStock).toLocaleString()} kg`,
+      shortage: `${shortage} kg`,
+      status: shortage > 0 ? 'Shortage' : 'Stock OK'
+    });
+  });
+  // Trims
+  trims.forEach(t => {
+    mrpItems.push({
+      material: t.item,
+      needed: t.req_qty,
+      inStock: t.in_stock,
+      shortage: t.avail,
+      status: t.status
+    });
+  });
+
   return {
     styles: styles.map(s => ({
       code: s.code,
@@ -633,7 +664,8 @@ function getFullState() {
       totalAmountINR: i.total_amount_inr,
       status: i.status
     })),
-    plantTelemetry: telemetry
+    plantTelemetry: telemetry,
+    mrpRequirements: mrpItems
   };
 }
 
@@ -913,6 +945,28 @@ function deleteFabricRoll(id) {
   return getFullState();
 }
 
+function addTrim(data) {
+  const database = getDb();
+  const stmt = database.prepare(`
+    INSERT INTO trims_inventory (code, item, bin, req_qty, in_stock, allocated, avail, status)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const stockQty = Number(data.stockQty) || 0;
+  const allocQty = Number(data.allocatedQty) || 0;
+  const availQty = Math.max(0, stockQty - allocQty);
+  stmt.run(
+    data.code,
+    data.item || 'New Trim Item',
+    data.bin || 'BIN-A01',
+    data.reqQty || `${stockQty.toLocaleString()} Pcs`,
+    `${stockQty.toLocaleString()} Pcs`,
+    `${allocQty.toLocaleString()} Pcs`,
+    `${availQty.toLocaleString()} Pcs`,
+    availQty > 5000 ? 'Sufficient' : availQty > 0 ? 'Low Stock' : 'Stock Depleted'
+  );
+  return getFullState();
+}
+
 function updateTrim(code, data) {
   const database = getDb();
   const current = database.prepare('SELECT * FROM trims_inventory WHERE code = ?').get(code);
@@ -984,14 +1038,18 @@ function updateSewingLine(id, data) {
   const database = getDb();
   database.prepare(`
     UPDATE sewing_lines SET
-      operators = COALESCE(?, operators),
-      hourly_target = COALESCE(?, hourly_target),
+      supervisor = COALESCE(?, supervisor),
+      sam = COALESCE(?, sam),
+      target_per_hour = COALESCE(?, target_per_hour),
+      current_per_hour = COALESCE(?, current_per_hour),
       efficiency = COALESCE(?, efficiency),
       andon = COALESCE(?, andon)
     WHERE id = ?
   `).run(
-    data.operators !== undefined ? Number(data.operators) : null,
-    data.hourlyTarget !== undefined ? Number(data.hourlyTarget) : (data.hourly_target !== undefined ? Number(data.hourly_target) : null),
+    data.supervisor !== undefined ? data.supervisor : null,
+    data.sam !== undefined ? Number(data.sam) : null,
+    data.targetPerHour !== undefined ? Number(data.targetPerHour) : (data.target_per_hour !== undefined ? Number(data.target_per_hour) : null),
+    data.currentPerHour !== undefined ? Number(data.currentPerHour) : (data.current_per_hour !== undefined ? Number(data.current_per_hour) : null),
     data.efficiency !== undefined ? data.efficiency : null,
     data.andon !== undefined ? data.andon : null,
     id
@@ -1003,11 +1061,15 @@ function updateJobWork(dcNo, data) {
   const database = getDb();
   database.prepare(`
     UPDATE job_work SET
-      qty_received = COALESCE(?, qty_received),
+      received_qty = COALESCE(?, received_qty),
+      pending_qty = COALESCE(?, pending_qty),
+      rejected_qty = COALESCE(?, rejected_qty),
       status = COALESCE(?, status)
     WHERE dc_no = ?
   `).run(
-    data.qtyReceived !== undefined ? Number(data.qtyReceived) : (data.qty_received !== undefined ? Number(data.qty_received) : null),
+    data.receivedQty !== undefined ? Number(data.receivedQty) : (data.received_qty !== undefined ? Number(data.received_qty) : null),
+    data.pendingQty !== undefined ? Number(data.pendingQty) : (data.pending_qty !== undefined ? Number(data.pending_qty) : null),
+    data.rejectedQty !== undefined ? Number(data.rejectedQty) : (data.rejected_qty !== undefined ? Number(data.rejected_qty) : null),
     data.status !== undefined ? data.status : null,
     dcNo
   );
@@ -1064,6 +1126,7 @@ module.exports = {
   inwardFabricRoll,
   updateFabricRoll,
   deleteFabricRoll,
+  addTrim,
   updateTrim,
   deleteTrim,
   executeCuttingLay,

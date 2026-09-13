@@ -296,7 +296,7 @@
   };
 
   window.handlePersonaLogin = function (personaId) {
-    store.setPersona(personaId);
+    store.loginAsPersona(personaId);
     showToast("Session Authenticated", `Logged in as ${store.currentUser().name} (${store.currentUser().role})`, "success");
   };
 

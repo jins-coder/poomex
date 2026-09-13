@@ -12,6 +12,8 @@
 
   const componentCache = new Map();
   const compiledCache = new Map();
+  // Expose compiled cache for external invalidation (store.syncState clears this)
+  Velora._compiledCache = compiledCache;
   let currentMountedUrl = null;
   let activeEffectDisposer = null;
 
@@ -124,7 +126,7 @@
         const l = lines;
         const jobs = typeof store.jobWorkDC === 'function' ? store.jobWorkDC() : [];
         const j = jobs;
-        const jw = (jobs && jobs[0]) || { dcNo: "DC-804", vendor: "Sri Balaji Prints", process: "Screen Printing (Chest Logo)", status: "In Transit", sentPcs: 600, receivedPcs: 600, reworkPcs: 4, vehicle: "TN-38-BZ-4419" };
+        const jw = (jobs && jobs[0]) || {};
         const qcs = typeof store.qcInspections === 'function' ? store.qcInspections() : [];
         const q = qcs;
         const inspections = qcs;
@@ -269,13 +271,8 @@
       activeEffectDisposer = null;
     }
 
-    if (compiledCache.has(url)) {
-      const comp = compiledCache.get(url);
-      currentMountedUrl = url;
-      activeEffectDisposer = comp.mount(container);
-      return comp;
-    }
-
+    // Always recompile from source text to read fresh signal values.
+    // The componentCache stores raw .vel text; compiledCache is cleared by syncState.
     if (componentCache.has(url)) {
       const cachedContent = componentCache.get(url);
       const name = url.split('/').pop().replace(/\.vel$/i, '');
