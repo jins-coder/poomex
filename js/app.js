@@ -2242,62 +2242,9 @@
     applyTheme(store.themeMode(), false);
     renderApp();
 
-    // ════════════════════════════════════════════════════════
-    // VELORA INBUILT DEBUGGER & FLIGHT RECORDER TELEMETRY
-    // ════════════════════════════════════════════════════════
     if (typeof Velora !== 'undefined') {
-      // 1. Turn on global signal telemetry, warnings, and timeline logging
-      if (typeof Velora.enableDebugger === 'function') {
-        Velora.enableDebugger();
-      }
-
-      // 2. Mount floating HUD badge in bottom-right corner
-      if (typeof Velora.mountDebugger === 'function') {
-        Velora.mountDebugger({
-          position: 'bottom-right',
-          hotkey: 'Alt+D'
-        });
-      }
-
-      // 3. Expose DevTools helpers on window for direct access
-      window.enableDebugger = () => {
-        Velora.enableDebugger();
-        window.showToast("Debugger", "Velora global telemetry and warnings enabled", "info");
-      };
-
-      window.unmountDebugger = () => {
-        if (typeof Velora.unmountDebugger === 'function') {
-          Velora.unmountDebugger();
-          window.showToast("Debugger", "Velora Debug HUD unmounted from DOM", "info");
-        }
-      };
-
-      window.dumpLogs = (limit = 25) => {
-        if (Velora.flightRecorder && typeof Velora.flightRecorder.dumpLog === 'function') {
-          const logs = Velora.flightRecorder.dumpLog({ limit });
-          console.group(`⚡ Velora Flight Recorder Logs (Last ${logs.length} entries)`);
-          console.table(logs);
-          console.groupEnd();
-          return logs;
-        }
-      };
-
-      window.getFlamegraph = () => {
-        if (Velora.flightRecorder && typeof Velora.flightRecorder.getFlamegraph === 'function') {
-          const graph = Velora.flightRecorder.getFlamegraph();
-          console.group("⚡ Velora Reactive Signal Flamegraph");
-          console.table(graph);
-          console.groupEnd();
-          return graph;
-        }
-      };
-
-      // Console shortcut banner
-      console.log(
-        "%c⚡ Velora DevTools & Flight Recorder Active%c\n• Alt+D or click bottom-right badge to open HUD\n• dumpLogs() -> console table of signal mutations\n• getFlamegraph() -> signal duration & change frequency\n• unmountDebugger() / enableDebugger()",
-        "color:#38bdf8;font-weight:bold;font-size:12px;",
-        "color:#94a3b8;font-size:11px;"
-      );
+      if (typeof Velora.unmountDebugger === 'function') Velora.unmountDebugger();
+      if (typeof Velora.disableDebugger === 'function') Velora.disableDebugger();
     }
   });
 
