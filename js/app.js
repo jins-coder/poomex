@@ -1424,10 +1424,15 @@
 
   window.toggleDarkMode = function () {
     store.darkMode.update(d => !d);
+    const icon = document.getElementById("theme-icon");
     if (store.darkMode()) {
       document.documentElement.classList.add('dark');
+      if (icon) icon.className = "ti ti-sun text-base text-amber-400";
+      window.showToast("Theme Mode", "Dark mode activated", "info");
     } else {
       document.documentElement.classList.remove('dark');
+      if (icon) icon.className = "ti ti-moon text-base text-indigo-400";
+      window.showToast("Theme Mode", "Light mode activated", "info");
     }
   };
 
