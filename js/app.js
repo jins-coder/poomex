@@ -1,0 +1,1260 @@
+/**
+ * Texora Garment Manufacturing ERP — Tailwind Component Renderers & Interactions
+ * Powered by vel-engine.min.js (Velora Primitives)
+ */
+
+(function (window) {
+  'use strict';
+
+  const { effect, batch } = window.Velora || {
+    effect: (fn) => fn(),
+    batch: (fn) => fn()
+  };
+
+  const store = window.ERPStore;
+
+  // ════════════════════════════════════════════════════════
+  // 1. MAIN APPLICATION RENDER CONTROLLER
+  // ════════════════════════════════════════════════════════
+  function renderApp() {
+    const authOverlay = document.getElementById("auth-view");
+    const appShell = document.getElementById("app-shell");
+    const container = document.getElementById("erp-viewport");
+    const pageTitle = document.getElementById("page-title");
+    const pageSubtitle = document.getElementById("page-subtitle");
+
+    if (!store.isAuthenticated()) {
+      if (authOverlay) authOverlay.classList.remove("hidden");
+      if (appShell) appShell.classList.add("hidden");
+      renderLoginScreen();
+      return;
+    }
+
+    if (authOverlay) authOverlay.classList.add("hidden");
+    if (appShell) appShell.classList.remove("hidden");
+
+    // Update User Profile in Header & Dropdown
+    const user = store.currentUser();
+    const userNameEl = document.getElementById("header-user-name");
+    const userRoleEl = document.getElementById("header-user-role");
+    const userAvatarEl = document.getElementById("header-user-avatar");
+    if (userNameEl) userNameEl.textContent = user.name.split(' ')[0] + ' ' + (user.name.split(' ')[1] ? user.name.split(' ')[1][0] + '.' : '');
+    if (userRoleEl) userRoleEl.textContent = user.role;
+    if (userAvatarEl) userAvatarEl.textContent = user.avatar;
+
+    const dropNameEl = document.getElementById("dropdown-user-name");
+    const dropRoleEl = document.getElementById("dropdown-user-role");
+    const dropAvatarEl = document.getElementById("dropdown-user-avatar");
+    if (dropNameEl) dropNameEl.textContent = user.name;
+    if (dropRoleEl) dropRoleEl.textContent = user.role;
+    if (dropAvatarEl) dropAvatarEl.textContent = user.avatar;
+
+    // Update active state in sidebar nav items
+    const mod = store.currentModule();
+    document.querySelectorAll(".sidebar-link").forEach(btn => {
+      const target = btn.getAttribute("data-module");
+      if (target === mod) {
+        btn.className = "sidebar-link active flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600/20 text-brand-300 border border-brand-500/40 shadow-sm transition-all whitespace-nowrap";
+      } else {
+        btn.className = "sidebar-link flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:bg-slate-800/80 hover:text-slate-100 transition-all whitespace-nowrap";
+      }
+    });
+
+    if (!container) return;
+
+    // Route to module
+    switch (mod) {
+      case "dashboard":
+        if (pageTitle) pageTitle.textContent = "Executive MIS & Production Dashboard";
+        if (pageSubtitle) pageSubtitle.textContent = "Real-time plant throughput, OEE, active orders & telemetry";
+        container.innerHTML = getDashboardModule();
+        break;
+      case "styles":
+        if (pageTitle) pageTitle.textContent = "Product / Style Master";
+        if (pageSubtitle) pageSubtitle.textContent = "Apparel styles catalogue, yarn count, fabric composition & SAM";
+        container.innerHTML = getStylesModule();
+        break;
+      case "matrix":
+        if (pageTitle) pageTitle.textContent = "Size & Colour Matrix Breakdown";
+        if (pageSubtitle) pageSubtitle.textContent = "CAD ratio 1:2:2:2:1 (S, M, L, XL, XXL) across colourways";
+        container.innerHTML = getMatrixModule();
+        break;
+      case "fabric":
+        if (pageTitle) pageTitle.textContent = "Roll-wise Fabric Master & Stock Ledger";
+        if (pageSubtitle) pageSubtitle.textContent = "40 Barcoded fabric rolls with lot/shade, GSM, shrinkage % & 4-Point QC";
+        container.innerHTML = getFabricModule();
+        break;
+      case "trims":
+        if (pageTitle) pageTitle.textContent = "Trims & Accessories Inventory";
+        if (pageSubtitle) pageSubtitle.textContent = "Sewing threads, satin wash labels, brand tags, polybags & master cartons";
+        container.innerHTML = getTrimsModule();
+        break;
+      case "purchase":
+        if (pageTitle) pageTitle.textContent = "Purchase Orders & Mill Inward (GRN)";
+        if (pageSubtitle) pageSubtitle.textContent = "PO-2026-881 to Loyal Textile Mills with electronic weight validation";
+        container.innerHTML = getPurchaseModule();
+        break;
+      case "bom":
+        if (pageTitle) pageTitle.textContent = "BOM — Bill of Materials";
+        if (pageSubtitle) pageSubtitle.textContent = "Consumption sheet per unit for single jersey, neck rib, threads & labels";
+        container.innerHTML = getBOMModule();
+        break;
+      case "costing":
+        if (pageTitle) pageTitle.textContent = "Pre-Costing & Profitability Sheet";
+        if (pageSubtitle) pageSubtitle.textContent = "FOB Cost breakdown per garment & 13.23% net margin analysis";
+        container.innerHTML = getCostingModule();
+        break;
+      case "orders":
+        if (pageTitle) pageTitle.textContent = "Sales / Buyer Order (SO-2026-1042)";
+        if (pageSubtitle) pageSubtitle.textContent = "Apex Retail India • 10,000 Pcs Crew-Neck T-Shirts @ ₹325/pc";
+        container.innerHTML = getOrdersModule();
+        break;
+      case "mrp":
+        if (pageTitle) pageTitle.textContent = "MRP — Material Requirement Planning";
+        if (pageSubtitle) pageSubtitle.textContent = "Calculated raw materials demand vs on-hand stock and shortage detection";
+        container.innerHTML = getMRPModule();
+        break;
+      case "planning":
+        if (pageTitle) pageTitle.textContent = "Production Planning & Scheduling";
+        if (pageSubtitle) pageSubtitle.textContent = "Machine allocation, shift scheduling & line assignment for SO-1042";
+        container.innerHTML = getPlanningModule();
+        break;
+      case "cutting":
+        if (pageTitle) pageTitle.textContent = "Cutting Department & CAD Lay Planning";
+        if (pageSubtitle) pageSubtitle.textContent = "Marker MK-TS-01 (86.4% Eff), Table 01 Spreader & Plies simulation";
+        container.innerHTML = getCuttingModule();
+        break;
+      case "bundles":
+        if (pageTitle) pageTitle.textContent = "Bundle Management & QR Tracking";
+        if (pageSubtitle) pageSubtitle.textContent = "50 pcs/bundle tickets with scannable QR codes for sewing floor feeding";
+        container.innerHTML = getBundlesModule();
+        break;
+      case "sewing":
+        if (pageTitle) pageTitle.textContent = "Stitching / Sewing Floor Live Monitor";
+        if (pageSubtitle) pageSubtitle.textContent = "4 active assembly lines, hourly throughput, operator efficiency & Andon alerts";
+        container.innerHTML = getSewingModule();
+        break;
+      case "jobwork":
+        if (pageTitle) pageTitle.textContent = "Job Work & External Subcontracting";
+        if (pageSubtitle) pageSubtitle.textContent = "Screen printing DC-804 to Sri Balaji Prints (Sent/Received verification)";
+        container.innerHTML = getJobWorkModule();
+        break;
+      case "finishing":
+        if (pageTitle) pageTitle.textContent = "Finishing, Steam Ironing & Tagging";
+        if (pageSubtitle) pageSubtitle.textContent = "Thread suction trimming, steam pressing, hangtag attachment & folding";
+        container.innerHTML = getFinishingModule();
+        break;
+      case "qc":
+        if (pageTitle) pageTitle.textContent = "Multi-Stage Quality Control & AQL 1.5";
+        if (pageSubtitle) pageSubtitle.textContent = "4-Point Fabric inspection, In-line roving audit & Final AQL 1.5 inspection";
+        container.innerHTML = getQCModule();
+        break;
+      case "packing":
+        if (pageTitle) pageTitle.textContent = "Packing Management & Barcodes";
+        if (pageSubtitle) pageSubtitle.textContent = "50 garments/carton with GS1-128 compliant shipping marks";
+        container.innerHTML = getPackingModule();
+        break;
+      case "warehouse":
+        if (pageTitle) pageTitle.textContent = "Finished Goods (FG) Warehouse Stock";
+        if (pageSubtitle) pageSubtitle.textContent = "Pallet rack occupancy in Bay FG-W1 (Racks A01 to C04)";
+        container.innerHTML = getWarehouseModule();
+        break;
+      case "dispatch":
+        if (pageTitle) pageTitle.textContent = "Dispatch, Invoicing & E-Way Bill";
+        if (pageSubtitle) pageSubtitle.textContent = "Commercial GST Invoice INV-2026-904 & E-Way Bill 4410-2948-1023";
+        container.innerHTML = getDispatchModule();
+        break;
+      default:
+        container.innerHTML = getDashboardModule();
+    }
+  }
+
+  // ════════════════════════════════════════════════════════
+  // 2. LOGIN / AUTHENTICATION SCREEN
+  // ════════════════════════════════════════════════════════
+  function renderLoginScreen() {
+    const authContainer = document.getElementById("auth-container");
+    if (!authContainer) return;
+
+    authContainer.innerHTML = `
+      <div class="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-12 relative overflow-hidden">
+        <!-- Ambient background glows -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-cyan-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-md w-full relative z-10">
+          <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white font-extrabold text-2xl shadow-xl shadow-indigo-500/25 mb-4">
+              TX
+            </div>
+            <h1 class="text-2xl font-extrabold text-white tracking-tight">Texora Apparel ERP</h1>
+            <p class="text-sm text-slate-400 mt-1">Enterprise Garment Manufacturing Platform</p>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <h2 class="text-base font-bold text-slate-200 mb-1">Select Persona to Login</h2>
+            <p class="text-xs text-slate-400 mb-5">Choose a role to test role-based workflows and permissions.</p>
+
+            <div class="space-y-2.5 mb-6">
+              ${store.PERSONAS.map(p => `
+                <button onclick="handlePersonaLogin('${p.id}')" class="w-full text-left p-3.5 rounded-2xl bg-slate-800/60 hover:bg-indigo-950/60 border border-slate-700/60 hover:border-indigo-500/50 transition-all flex items-center justify-between group">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-700 group-hover:bg-indigo-600 text-white font-bold text-sm flex items-center justify-center transition-colors">
+                      ${p.avatar}
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">${p.name}</div>
+                      <div class="text-xs text-slate-400">${p.role}</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-700/80 text-slate-300 group-hover:bg-indigo-500/20 group-hover:text-indigo-300 transition-colors">
+                    ${p.badge}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 text-center">
+              <span class="text-xs text-slate-500">Tirupur Plant Unit 04 • Reactive Engine Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ════════════════════════════════════════════════════════
+  // 3. MODULE RENDERERS (20 MODULES)
+  // ════════════════════════════════════════════════════════
+
+  // Module 1: Executive MIS Dashboard
+  function getDashboardModule() {
+    const t = store.plantTelemetry();
+    const o = store.salesOrder();
+    const cutPct = Math.round((t.cutPcs / t.targetPcs) * 100);
+    const sewnPct = Math.round((t.sewnPcs / t.targetPcs) * 100);
+    const packPct = Math.round(((t.packedCartons * 50) / t.targetPcs) * 100);
+
+    return `
+      <!-- 4 Top KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Active Order</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">Running</span>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white font-mono">${o.orderNo}</div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+            <span>${o.buyer}</span>
+            <span class="font-bold text-slate-900 dark:text-white">${store.formatMoney(o.totalValueINR)}</span>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Fabric Stock</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Passed QC</span>
+          </div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">${store.fabricRolls().length} Rolls</div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+            <span>Single Jersey 180 GSM</span>
+            <span class="font-bold text-slate-900 dark:text-white">2,640 kg</span>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sewing Production</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400 border border-blue-200 dark:border-blue-800">${sewnPct}% Achieved</span>
+          </div>
+          <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">${t.sewnPcs.toLocaleString()} Pcs</div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+            <span>4 Lines Active</span>
+            <span class="font-bold text-emerald-600">OEE: ${t.oeePercent}%</span>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Carton Packing</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-400 border border-amber-200 dark:border-amber-800">${t.packedCartons}/200 Ctns</span>
+          </div>
+          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">${(t.packedCartons * 50).toLocaleString()} Pcs</div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+            <span>50 pcs/carton</span>
+            <span class="font-bold text-slate-900 dark:text-white">Bay FG-W1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-Stage Garment Manufacturing Pipeline -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Garment Manufacturing Flow Pipeline</h3>
+            <p class="text-xs text-slate-500">End-to-end tracking for 10,000 Crew Neck T-Shirts (SO-2026-1042)</p>
+          </div>
+          <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white">Delivery: 15-Oct-2026</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2.5">
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-center">
+            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">✓</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">1. Fabric Inward</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">40 Rolls (Pass)</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-center">
+            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">✓</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">2. CAD Lay</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">86.4% Efficiency</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-700 text-center shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">3</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">3. Cutting</div>
+            <div class="text-[11px] text-indigo-600 font-semibold mt-0.5">${t.cutPcs} Pcs (64%)</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-700 text-center shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">4</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">4. Job Work</div>
+            <div class="text-[11px] text-indigo-600 font-semibold mt-0.5">${t.printedPcs} Pcs</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-700 text-center shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">5</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">5. Sewing</div>
+            <div class="text-[11px] text-indigo-600 font-semibold mt-0.5">${t.sewnPcs} Pcs (56%)</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-center">
+            <div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center mx-auto mb-2">6</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">6. Finishing</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${t.finishedPcs} Pcs</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-center">
+            <div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center mx-auto mb-2">7</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">7. Packing</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${t.packedCartons} Ctns</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-center">
+            <div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs flex items-center justify-center mx-auto mb-2">8</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">8. Dispatch</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">FG Gate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Sewing Floor Summary & Actions -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Live Sewing Lines Status</h3>
+            <button onclick="navigateTo('sewing')" class="text-xs font-bold text-indigo-600 hover:text-indigo-700">Open Sewing Floor →</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase font-bold text-[11px]">
+                <tr>
+                  <th class="p-3 rounded-l-xl">Line</th>
+                  <th class="p-3">Supervisor</th>
+                  <th class="p-3">Target</th>
+                  <th class="p-3">Actual</th>
+                  <th class="p-3">Efficiency</th>
+                  <th class="p-3 rounded-r-xl">Andon</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+                ${store.sewingLines().map(l => `
+                  <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                    <td class="p-3 font-bold text-slate-900 dark:text-white">${l.id}: ${l.name}</td>
+                    <td class="p-3 text-slate-500">${l.supervisor}</td>
+                    <td class="p-3 font-mono">${l.targetPerHour} /hr</td>
+                    <td class="p-3 font-bold font-mono text-slate-900 dark:text-white">${l.currentPerHour} /hr</td>
+                    <td class="p-3 text-emerald-600 font-bold font-mono">${l.efficiency}</td>
+                    <td class="p-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${l.andon === 'green' ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/60' : l.andon === 'yellow' ? 'bg-amber-950/60 text-amber-400 border border-amber-800/60' : 'bg-rose-950/60 text-rose-400 border border-rose-800/60'}">
+                        <span class="w-2 h-2 rounded-full ${l.andon === 'green' ? 'bg-emerald-400' : l.andon === 'yellow' ? 'bg-amber-400 animate-pulse' : 'bg-rose-400 animate-ping'}"></span>
+                        ${l.andon.toUpperCase()}
+                      </span>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Quick Factory Actions</h3>
+          <div class="space-y-2.5">
+            <button onclick="navigateTo('cutting')" class="w-full p-3 rounded-xl bg-slate-950/40 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-400 transition-colors">Execute Lay Cutting</div>
+                <div class="text-[11px] text-slate-500">Marker MK-TS-01 • Table 01</div>
+              </div>
+              <span class="text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <button onclick="openInwardModal()" class="w-full p-3 rounded-xl bg-slate-950/40 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-400 transition-colors">Inward Fabric Roll GRN</div>
+                <div class="text-[11px] text-slate-500">Loyal Mills • 4-Point QC Check</div>
+              </div>
+              <span class="text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <button onclick="packNextCarton()" class="w-full p-3 rounded-xl bg-slate-950/40 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-400 transition-colors">Pack & Barcode Next Carton</div>
+                <div class="text-[11px] text-slate-500">GS1 Shipping Label (50 pcs)</div>
+              </div>
+              <span class="text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <button onclick="navigateTo('dispatch')" class="w-full p-3 rounded-xl bg-slate-950/40 border border-slate-200 dark:border-slate-800 hover:border-brand-500 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-400 transition-colors">Commercial Invoice & E-Way Bill</div>
+                <div class="text-[11px] text-slate-500">INV-2026-904 • Dispatch Truck</div>
+              </div>
+              <span class="text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 2: Style Master
+  function getStylesModule() {
+    const styles = store.styleMaster();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Style Catalogue Master</h3>
+          <button onclick="alert('Style revision locked for SO-2026-1042')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Add New Style</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Style Code</th>
+                <th class="p-3">Style Name</th>
+                <th class="p-3">Category</th>
+                <th class="p-3">Fabric Composition</th>
+                <th class="p-3">GSM</th>
+                <th class="p-3">SAM (min)</th>
+                <th class="p-3">Lead Time</th>
+                <th class="p-3 rounded-r-xl">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              ${styles.map(s => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-bold font-mono text-indigo-600">${s.code}</td>
+                  <td class="p-3 font-bold text-slate-900 dark:text-white">${s.name}</td>
+                  <td class="p-3 text-slate-500">${s.category}</td>
+                  <td class="p-3 text-slate-700 dark:text-slate-300">${s.fabric}</td>
+                  <td class="p-3 font-mono">${s.gsm}</td>
+                  <td class="p-3 font-bold font-mono">${s.sam}</td>
+                  <td class="p-3 text-slate-500">${s.leadTime}</td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${s.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 3: Size & Colour Matrix
+  function getMatrixModule() {
+    const matrix = store.sizeMatrix();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Cutting Matrix Ratio (1 : 2 : 2 : 2 : 1)</h3>
+        <p class="text-xs text-slate-500 mb-4">Total Order Qty: 10,000 Pcs across Jet Black (4,000), Optic White (3,000), Navy Blue (3,000)</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-center text-xs border border-slate-200 dark:border-slate-800 rounded-xl">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Size</th>
+                <th class="p-3 border-r border-slate-200 dark:border-slate-800">CAD Ratio</th>
+                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Jet Black (4,000)</th>
+                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Optic White (3,000)</th>
+                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Navy Blue (3,000)</th>
+                <th class="p-3">Total Required</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              ${matrix.map(m => `
+                <tr>
+                  <td class="p-3 font-bold text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/30 border-r border-slate-200 dark:border-slate-800">${m.size}</td>
+                  <td class="p-3 border-r border-slate-200 dark:border-slate-800 font-bold">${m.ratio}</td>
+                  <td class="p-3 border-r border-slate-200 dark:border-slate-800">${m.black.toLocaleString()}</td>
+                  <td class="p-3 border-r border-slate-200 dark:border-slate-800">${m.white.toLocaleString()}</td>
+                  <td class="p-3 border-r border-slate-200 dark:border-slate-800">${m.navy.toLocaleString()}</td>
+                  <td class="p-3 font-bold text-indigo-600 bg-indigo-50/30 dark:bg-indigo-950/20">${m.total.toLocaleString()} Pcs</td>
+                </tr>
+              `).join('')}
+              <tr class="bg-slate-100 dark:bg-slate-800 font-bold text-slate-900 dark:text-white">
+                <td class="p-3 border-r border-slate-200 dark:border-slate-700" colspan="2">TOTAL RUN</td>
+                <td class="p-3 border-r border-slate-200 dark:border-slate-700">4,000</td>
+                <td class="p-3 border-r border-slate-200 dark:border-slate-700">3,000</td>
+                <td class="p-3 border-r border-slate-200 dark:border-slate-700">3,000</td>
+                <td class="p-3 text-indigo-600 font-extrabold text-sm">10,000 Pcs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 4: Fabric Inventory
+  function getFabricModule() {
+    const rolls = store.fabricRolls();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Roll-wise Fabric Master & Stock Ledger</h3>
+            <p class="text-xs text-slate-500">Lot tracking, GSM, width, shrinkage & 4-Point QC Scoring</p>
+          </div>
+          <button onclick="openInwardModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 flex items-center gap-1.5 self-start">
+            + Inward Fabric Roll GRN
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Roll ID</th>
+                <th class="p-3">Fabric Quality</th>
+                <th class="p-3">Lot / Shade</th>
+                <th class="p-3">Colour</th>
+                <th class="p-3">GSM & Width</th>
+                <th class="p-3">Weight</th>
+                <th class="p-3">Length</th>
+                <th class="p-3">Shrinkage</th>
+                <th class="p-3">4-Point QC</th>
+                <th class="p-3">Location</th>
+                <th class="p-3 rounded-r-xl">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              ${rolls.map(r => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-bold font-mono text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <button onclick="showRollQr('${r.id}')" class="text-indigo-600 hover:text-indigo-700">QR</button>
+                    ${r.id} ${r.allocated ? '<span class="text-[10px] px-1 rounded bg-indigo-100 text-indigo-700 font-sans">Issued</span>' : ''}
+                  </td>
+                  <td class="p-3">${r.fabric}</td>
+                  <td class="p-3 font-mono font-bold">${r.lot}</td>
+                  <td class="p-3">${r.color}</td>
+                  <td class="p-3 font-mono">${r.gsm} GSM • ${r.width}"</td>
+                  <td class="p-3 font-mono font-bold">${r.weightKg} kg</td>
+                  <td class="p-3 font-mono">${r.lengthM} m</td>
+                  <td class="p-3 font-mono text-slate-500">${r.shrinkage}</td>
+                  <td class="p-3">
+                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${r.qcStatus === 'Passed' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                      ${r.qcStatus} (${r.qcPoints} pts)
+                    </span>
+                  </td>
+                  <td class="p-3 text-slate-500">${r.location}</td>
+                  <td class="p-3">
+                    <button onclick="showRollQr('${r.id}')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">View Tag</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 5: Trims Inventory
+  function getTrimsModule() {
+    const trims = store.trimsInventory();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Trims & Accessories Bin Stock Ledger</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Trim Code</th>
+                <th class="p-3">Item Description</th>
+                <th class="p-3">Bin Location</th>
+                <th class="p-3">Required</th>
+                <th class="p-3">In Stock</th>
+                <th class="p-3">Allocated</th>
+                <th class="p-3">Available</th>
+                <th class="p-3 rounded-r-xl">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              ${trims.map(t => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-bold text-indigo-600">${t.code}</td>
+                  <td class="p-3 font-sans font-bold text-slate-900 dark:text-white">${t.item}</td>
+                  <td class="p-3 font-sans text-slate-500">${t.bin}</td>
+                  <td class="p-3">${t.reqQty}</td>
+                  <td class="p-3 font-bold">${t.inStock}</td>
+                  <td class="p-3 text-slate-500">${t.allocated}</td>
+                  <td class="p-3 font-bold text-emerald-600">${t.avail}</td>
+                  <td class="p-3 font-sans"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${t.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 6: Purchase & GRN
+  function getPurchaseModule() {
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Purchase Order PO-2026-881 (Loyal Textile Mills Ltd)</h3>
+            <p class="text-xs text-slate-500">Knitted Fabric Supply & Electronic Goods Receipt Note</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">GRN Approved</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 mb-4 text-xs font-medium">
+          <div><span class="text-slate-500 block">Invoice #</span><b class="text-slate-900 dark:text-white font-mono">LTM-INV-9942</b></div>
+          <div><span class="text-slate-500 block">Mill Weight</span><b class="text-slate-900 dark:text-white font-mono">2,510.5 kg</b></div>
+          <div><span class="text-slate-500 block">Actual Inward Weight</span><b class="text-emerald-600 font-mono">2,504.8 kg (-0.2% tolerance)</b></div>
+          <div><span class="text-slate-500 block">Payment Terms</span><b class="text-slate-900 dark:text-white">LC 60 Days</b></div>
+        </div>
+        <p class="text-xs text-slate-500">40 individual rolls received, barcoded, inspected, and allocated to warehouse bays A, B, and C.</p>
+      </div>
+    `;
+  }
+
+  // Module 7: BOM (Bill of Materials)
+  function getBOMModule() {
+    const bom = store.styleBOM();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">TS-101 Bill of Materials & Consumption</h3>
+        <p class="text-xs text-slate-500 mb-4">Standard consumption per garment and total 10,000 unit run</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Category</th>
+                <th class="p-3">Item Specification</th>
+                <th class="p-3">GSM</th>
+                <th class="p-3">Consumption</th>
+                <th class="p-3">Total Req (10k pcs)</th>
+                <th class="p-3">Unit Rate</th>
+                <th class="p-3 rounded-r-xl">Cost / Pc</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              ${bom.map(b => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">${b.category}</span></td>
+                  <td class="p-3 font-bold text-slate-900 dark:text-white">${b.item}</td>
+                  <td class="p-3 font-mono">${b.gsm}</td>
+                  <td class="p-3 font-mono font-bold">${b.cons}</td>
+                  <td class="p-3 font-mono font-bold text-indigo-600">${b.reqQty}</td>
+                  <td class="p-3 font-mono">${store.formatMoney(b.rateINR)}</td>
+                  <td class="p-3 font-mono font-bold text-slate-900 dark:text-white">${store.formatMoney(b.costPerPcINR)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 8: Costing
+  function getCostingModule() {
+    const c = store.costingData();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Pre-Costing & Profitability Sheet</h3>
+            <p class="text-xs text-slate-500">Per garment breakdown vs buyer FOB price</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Net Margin: ${c.marginPercent} (${store.formatMoney(c.netMarginINR)}/pc)
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Cost Component</th>
+                <th class="p-3">Details</th>
+                <th class="p-3 font-mono">Cost / Pc</th>
+                <th class="p-3 rounded-r-xl">% of Total</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Raw Material (Fabric + Rib)</td><td class="p-3 text-slate-500">Single Jersey 180 GSM + 1x1 Rib</td><td class="p-3 font-mono font-bold">${store.formatMoney(c.rawMaterialsINR)}</td><td class="p-3 font-mono">45.8%</td></tr>
+              <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Dyeing & Biowash</td><td class="p-3 text-slate-500">Reactive Soft Flow</td><td class="p-3 font-mono font-bold">${store.formatMoney(c.dyeingBiowashINR)}</td><td class="p-3 font-mono">11.5%</td></tr>
+              <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Cut & Make (CM Labor)</td><td class="p-3 text-slate-500">Lines 1 to 4 (SAM 14.5 min)</td><td class="p-3 font-mono font-bold">${store.formatMoney(c.cutAndMakeINR)}</td><td class="p-3 font-mono">23.0%</td></tr>
+              <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Screen Printing</td><td class="p-3 text-slate-500">Chest Print (Plastisol 3-Color)</td><td class="p-3 font-mono font-bold">${store.formatMoney(c.screenPrintingINR)}</td><td class="p-3 font-mono">6.4%</td></tr>
+              <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Washing & Finishing</td><td class="p-3 text-slate-500">Steam Ironing + Polybag Tagging</td><td class="p-3 font-mono font-bold">${store.formatMoney(c.washingIroningINR)}</td><td class="p-3 font-mono">5.1%</td></tr>
+              <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Plant Overheads & Testing</td><td class="p-3 text-slate-500">AQL Lab + Electricity + Admin</td><td class="p-3 font-mono font-bold">${store.formatMoney(c.plantOverheadsINR + c.testingComplianceINR)}</td><td class="p-3 font-mono">8.2%</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/80 font-bold"><td class="p-3 text-slate-900 dark:text-white" colspan="2">TOTAL MANUFACTURING COST</td><td class="p-3 font-mono text-rose-600">${store.formatMoney(c.totalCostINR)}</td><td class="p-3 font-mono">100.0%</td></tr>
+              <tr class="bg-emerald-50/80 dark:bg-emerald-950/40 font-extrabold text-emerald-900 dark:text-emerald-300"><td class="p-3" colspan="2">BUYER SELLING PRICE (FOB)</td><td class="p-3 font-mono">${store.formatMoney(c.sellingPriceINR)}</td><td class="p-3 font-mono">NET MARGIN: +${store.formatMoney(c.netMarginINR)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 9: Orders
+  function getOrdersModule() {
+    const o = store.salesOrder();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">${o.orderNo} — ${o.styleName}</h3>
+            <p class="text-xs text-slate-500">Buyer: <b>${o.buyer}</b> | Incoterm: ${o.incoterm}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">${o.status}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 mb-6 text-xs font-medium">
+          <div><span class="text-slate-500 block">Total Quantity</span><b class="text-slate-900 dark:text-white font-mono text-base">${o.orderQty.toLocaleString()} Pcs</b></div>
+          <div><span class="text-slate-500 block">Unit Price (FOB)</span><b class="text-slate-900 dark:text-white font-mono text-base">${store.formatMoney(o.unitPriceINR)}</b></div>
+          <div><span class="text-slate-500 block">Total Value</span><b class="text-indigo-600 font-mono text-base">${store.formatMoney(o.totalValueINR)}</b></div>
+          <div><span class="text-slate-500 block">Target Delivery</span><b class="text-rose-600 font-mono text-base">${o.deliveryDate}</b></div>
+        </div>
+
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Colour Breakdown & Completion Status</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Colour</th>
+                <th class="p-3">Order Qty</th>
+                <th class="p-3">Cut Pcs</th>
+                <th class="p-3">Sewn Pcs</th>
+                <th class="p-3">Packed Cartons</th>
+                <th class="p-3 rounded-r-xl">Progress</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              ${o.colorBreakdown.map(c => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-sans font-bold flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full border border-slate-300" style="background:${c.hex};"></span>
+                    ${c.color}
+                  </td>
+                  <td class="p-3 font-bold">${c.qty.toLocaleString()}</td>
+                  <td class="p-3">${c.cutQty.toLocaleString()}</td>
+                  <td class="p-3">${c.sewnQty.toLocaleString()}</td>
+                  <td class="p-3">${c.packedQty.toLocaleString()}</td>
+                  <td class="p-3 font-sans">
+                    <div class="flex items-center gap-2">
+                      <div class="w-24 h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div class="h-full bg-indigo-600" style="width:${Math.round((c.packedQty/c.qty)*100)}%;"></div>
+                      </div>
+                      <span class="font-mono text-xs font-bold">${Math.round((c.packedQty/c.qty)*100)}%</span>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 10: MRP
+  function getMRPModule() {
+    const mrp = store.mrpRequirements();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">MRP — Material Requirement Planning Engine</h3>
+        <p class="text-xs text-slate-500 mb-4">Automatic shortage identification based on TS-101 BOM and production orders</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Material</th>
+                <th class="p-3">Required</th>
+                <th class="p-3">Stock in Hand</th>
+                <th class="p-3">Shortage</th>
+                <th class="p-3 rounded-r-xl">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              ${mrp.map(m => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-sans font-bold text-slate-900 dark:text-white">${m.material}</td>
+                  <td class="p-3">${m.needed}</td>
+                  <td class="p-3 font-bold text-emerald-600">${m.inStock}</td>
+                  <td class="p-3 text-slate-500">${m.shortage}</td>
+                  <td class="p-3 font-sans"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${m.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 11: Planning
+  function getPlanningModule() {
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Production Planning & Line Scheduling</h3>
+        <p class="text-xs text-slate-500 mb-4">Shift 1 (08:00 - 16:30) & Shift 2 (16:30 - 01:00) allocation</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+            <h4 class="font-bold text-slate-900 dark:text-white mb-2">Shift 1 Schedule</h4>
+            <div>Line 1: Front & Back Assembly (18 Operators)</div>
+            <div>Line 2: Sleeve Attach & Flatlock (16 Operators)</div>
+            <div>Line 3: Rib Collar Neck (16 Operators)</div>
+            <div>Line 4: Hemming & Overlock (14 Operators)</div>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+            <h4 class="font-bold text-slate-900 dark:text-white mb-2">Target Throughput</h4>
+            <div class="font-mono">Daily Target: 2,600 Pcs (650 pcs / line)</div>
+            <div class="font-mono">Takt Time: 42.5 seconds / garment</div>
+            <div class="text-emerald-600 font-bold mt-1">Status: On Track for 15-Oct Delivery</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 12: Cutting Management
+  function getCuttingModule() {
+    const t = store.plantTelemetry();
+    return `
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">CAD Lay Planning & Marker Execution</h3>
+          <p class="text-xs text-slate-500 mb-4">Marker MK-TS-01 • Lay Table 01 (30m Auto Spreader)</p>
+          <div class="space-y-3 text-xs mb-4">
+            <div class="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800">
+              <span class="text-slate-500">Marker Efficiency:</span><b class="font-mono text-emerald-600">86.4%</b>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800">
+              <span class="text-slate-500">Marker Length:</span><b class="font-mono">5.80 meters</b>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800">
+              <span class="text-slate-500">Plies per Lay:</span><b class="font-mono">50 Plies (8 pcs/ply = 400 pcs)</b>
+            </div>
+          </div>
+          <button onclick="executeCut()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg shadow-indigo-600/20">
+            ✂️ Execute Cut & Generate 8 Bundle Tickets (+400 Pcs)
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Cutting Room Telemetry</h3>
+          <p class="text-xs text-slate-500 mb-4">Progress toward SO-2026-1042 target (10,000 pcs)</p>
+          <div class="text-3xl font-extrabold font-mono text-indigo-600 mb-2">${t.cutPcs.toLocaleString()} / 10,000 Pcs</div>
+          <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-4">
+            <div class="h-full bg-indigo-600" style="width:${Math.round((t.cutPcs/10000)*100)}%;"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-mono">
+              <span class="text-slate-500 block font-sans">Fabric Issued</span><b>1,620 kg</b>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-mono">
+              <span class="text-slate-500 block font-sans">Recorded Wastage</span><b class="text-amber-600">${t.wastageKg} kg (2.6%)</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 13: Bundles
+  function getBundlesModule() {
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Active QR Bundle Tickets</h3>
+            <p class="text-xs text-slate-500">50 pcs/bundle linked to fabric roll and lay lot</p>
+          </div>
+          <button onclick="alert('Printing thermal QR tickets on Zebra ZT411...')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50">
+            Print Bundle Sheets
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          ${[1,2,3,4,5,6,7,8].map(i => `
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 text-xs">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-mono font-bold text-indigo-600">BDL-TS-00${i}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-bold text-[10px]">Size ${i%2===0 ? 'L' : 'M'}</span>
+              </div>
+              <div class="py-2 my-2 border-y border-slate-200 dark:border-slate-700 flex items-center justify-between font-mono">
+                <span>Qty: <b>50 Pcs</b></span>
+                <span>Lot: <b>LOT-A1</b></span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500">
+                <span>Lay 01</span>
+                <span class="text-emerald-600 font-bold">✓ Ready for Sewing</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 14: Sewing Floor
+  function getSewingModule() {
+    const lines = store.sewingLines();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Sewing Lines Live Monitor & Andon Alerts</h3>
+        <p class="text-xs text-slate-500 mb-4">Click an Andon status button to test real-time shop-floor alert signaling</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Line</th>
+                <th class="p-3">Assembly Operation</th>
+                <th class="p-3">Supervisor</th>
+                <th class="p-3">SAM</th>
+                <th class="p-3">Target</th>
+                <th class="p-3">Actual Output</th>
+                <th class="p-3">Efficiency</th>
+                <th class="p-3 rounded-r-xl">Andon Control</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              ${lines.map(l => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-bold text-slate-900 dark:text-white">${l.id}</td>
+                  <td class="p-3 font-bold">${l.name}</td>
+                  <td class="p-3 text-slate-500">${l.supervisor}</td>
+                  <td class="p-3 font-mono">${l.sam} min</td>
+                  <td class="p-3 font-mono">${l.targetPerHour} pcs</td>
+                  <td class="p-3 font-mono font-bold">${l.currentPerHour} pcs</td>
+                  <td class="p-3 font-mono font-bold text-emerald-600">${l.efficiency}</td>
+                  <td class="p-3">
+                    <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-[11px]">
+                      <button onclick="setAndon('${l.id}', 'green')" class="px-2.5 py-1 ${l.andon==='green' ? 'bg-emerald-600 text-white font-bold' : 'bg-white dark:bg-slate-800 text-slate-600'}">Normal</button>
+                      <button onclick="setAndon('${l.id}', 'yellow')" class="px-2.5 py-1 ${l.andon==='yellow' ? 'bg-amber-500 text-white font-bold' : 'bg-white dark:bg-slate-800 text-slate-600'}">Delay</button>
+                      <button onclick="setAndon('${l.id}', 'red')" class="px-2.5 py-1 ${l.andon==='red' ? 'bg-rose-600 text-white font-bold' : 'bg-white dark:bg-slate-800 text-slate-600'}">Halt</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 15: Job Work
+  function getJobWorkModule() {
+    const jw = store.jobWorkDC()[0];
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">${jw.dcNo} — ${jw.vendor}</h3>
+            <p class="text-xs text-slate-500">Process: <b>${jw.process}</b></p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">${jw.status}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 mb-4 text-xs font-mono font-medium">
+          <div><span class="text-slate-500 font-sans block">Sent Qty</span><b class="text-base">${jw.sentQty.toLocaleString()} Pcs</b></div>
+          <div><span class="text-slate-500 font-sans block">Received Back</span><b class="text-base text-emerald-600">${jw.receivedQty.toLocaleString()} Pcs</b></div>
+          <div><span class="text-slate-500 font-sans block">Pending at Vendor</span><b class="text-base text-amber-600">${jw.pendingQty.toLocaleString()} Pcs</b></div>
+          <div><span class="text-slate-500 font-sans block">Rejections</span><b class="text-base text-rose-600">${jw.rejectedQty} Pcs</b></div>
+        </div>
+        <div class="text-xs text-slate-500">Vehicle Ref: <b>${jw.vehicle}</b> • Print rub fastness grade: 4.5/5.0 Passed.</div>
+      </div>
+    `;
+  }
+
+  // Module 16: Finishing
+  function getFinishingModule() {
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Finishing, Steam Pressing & Tagging</h3>
+        <p class="text-xs text-slate-500 mb-4">Suction thread trimming, steam pressing, hangtag attachment & polybag sealing</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center font-mono text-xs">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800"><span class="font-sans text-slate-500 block">Thread Trim</span><b class="text-lg">5,800 Pcs</b></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800"><span class="font-sans text-slate-500 block">Steam Press</span><b class="text-lg">5,400 Pcs</b></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800"><span class="font-sans text-slate-500 block">Hangtagging</span><b class="text-lg">5,200 Pcs</b></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 text-emerald-700"><span class="font-sans block">Polybag Sealed</span><b class="text-lg">5,200 Pcs</b></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 17: QC
+  function getQCModule() {
+    return `
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm text-xs">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2">1. Fabric 4-Point Check</h4>
+          <div class="space-y-1.5 text-slate-600 dark:text-slate-300">
+            <div>Threshold: <b>&lt; 28 pts / 100 sq.yd</b></div>
+            <div>Lot Pass Rate: <b class="text-emerald-600">97.5% (39/40 rolls)</b></div>
+            <div>Quarantined: <b>1 roll (Slub defect)</b></div>
+          </div>
+          <div class="mt-4 p-2 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-center">Stage Passed</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm text-xs">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. In-Line Sewing Audit</h4>
+          <div class="space-y-1.5 text-slate-600 dark:text-slate-300">
+            <div>Audit: <b>7 Garments / Hour / Line</b></div>
+            <div>DHU: <b class="text-emerald-600">1.8%</b></div>
+            <div>Needle skip rework: <b>Corrected</b></div>
+          </div>
+          <div class="mt-4 p-2 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-center">Stage Passed</div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm text-xs">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2">3. Final AQL 1.5 Inspection</h4>
+          <div class="space-y-1.5 text-slate-600 dark:text-slate-300">
+            <div>Standard: <b>ISO 2859-1 Level II</b></div>
+            <div>Sample Size: <b>315 Pcs Inspected</b></div>
+            <div>Defects: <b class="text-emerald-600">0 Crit / 2 Maj / 4 Min</b></div>
+          </div>
+          <div class="mt-4 p-2 rounded-lg bg-emerald-600 text-white font-bold text-center">AQL 1.5 Certificate Issued</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 18: Packing
+  function getPackingModule() {
+    const cartons = store.packedCartonsList();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Carton Packing & GS1 Barcodes</h3>
+            <p class="text-xs text-slate-500">50 pcs/carton (Total 200 Cartons)</p>
+          </div>
+          <button onclick="packNextCarton()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">
+            + Pack & Seal Next Carton
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px] font-sans">
+              <tr>
+                <th class="p-3 rounded-l-xl">Carton #</th>
+                <th class="p-3">GS1 Barcode</th>
+                <th class="p-3">Size & Colour</th>
+                <th class="p-3">Qty</th>
+                <th class="p-3">Gross Wt</th>
+                <th class="p-3">Bin</th>
+                <th class="p-3 rounded-r-xl">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              ${cartons.map(c => `
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                  <td class="p-3 font-bold text-slate-900 dark:text-white">${c.cartonNo}</td>
+                  <td class="p-3 text-indigo-600">${c.barcode}</td>
+                  <td class="p-3 font-sans">${c.color} • Size <b>${c.size}</b></td>
+                  <td class="p-3 font-bold">${c.qty} Pcs</td>
+                  <td class="p-3">${c.grossWeightKg} kg</td>
+                  <td class="p-3 text-slate-500">${c.bin}</td>
+                  <td class="p-3 font-sans"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${c.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 19: Warehouse
+  function getWarehouseModule() {
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Finished Goods Warehouse (Bay FG-W1)</h3>
+        <p class="text-xs text-slate-500 mb-6">Pallet Racks A01 to C04 Storage Occupancy</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="flex justify-between font-bold mb-2"><span>Rack A: Jet Black</span><span>40 / 80 Cartons</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-slate-900" style="width:50%;"></div></div>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="flex justify-between font-bold mb-2"><span>Rack B: Optic White</span><span>32 / 60 Cartons</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-cyan-500" style="width:53%;"></div></div>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div class="flex justify-between font-bold mb-2"><span>Rack C: Navy Blue</span><span>24 / 60 Cartons</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-indigo-600" style="width:40%;"></div></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Module 20: Dispatch & E-Way Bill
+  function getDispatchModule() {
+    const o = store.salesOrder();
+    return `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Commercial GST Invoice & E-Way Bill</h3>
+            <p class="text-xs text-slate-500">Invoice: <b>INV-2026-904</b> | GSTIN: 33AAAAA0000A1Z5</p>
+          </div>
+          <button onclick="alert('Generating Commercial GST Invoice INV-2026-904 PDF and E-Way Bill receipt...')" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">
+            Print Invoice & E-Way Bill
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs font-medium">
+          <div><span class="text-slate-500 block">Buyer Consignee</span><b class="text-slate-900 dark:text-white">${o.buyer}</b></div>
+          <div><span class="text-slate-500 block">E-Way Bill #</span><b class="font-mono text-indigo-600">4410-2948-1023</b></div>
+          <div><span class="text-slate-500 block">Vehicle #</span><b class="font-mono">KA-01-E-9942 (Driver: Suresh)</b></div>
+          <div><span class="text-slate-500 block">Total Invoice</span><b class="font-mono text-emerald-600 text-base">₹34,12,500 (Incl 5% GST)</b></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ════════════════════════════════════════════════════════
+  // 4. EVENT HANDLERS & VELORA STATE MUTATIONS
+  // ════════════════════════════════════════════════════════
+  window.navigateTo = function (modName) {
+    store.currentModule.set(modName);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.handlePersonaLogin = function (personaId) {
+    store.loginAsPersona(personaId);
+  };
+
+  window.handleLogout = function () {
+    window.closeProfileDropdown();
+    store.logout();
+  };
+
+  window.toggleProfileDropdown = function (e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById("profile-dropdown-menu");
+    if (menu) menu.classList.toggle("hidden");
+  };
+
+  window.closeProfileDropdown = function () {
+    const menu = document.getElementById("profile-dropdown-menu");
+    if (menu) menu.classList.add("hidden");
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = document.getElementById("profile-dropdown-btn");
+    const menu = document.getElementById("profile-dropdown-menu");
+    if (menu && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+      menu.classList.add("hidden");
+    }
+  });
+
+  window.switchCurrency = function (c) {
+    store.currency.set(c);
+  };
+
+  window.toggleDarkMode = function () {
+    store.darkMode.update(d => !d);
+    if (store.darkMode()) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  };
+
+  window.executeCut = function () {
+    batch(() => {
+      store.plantTelemetry.update(t => ({
+        ...t,
+        cutPcs: Math.min(10000, t.cutPcs + 400),
+        wastageKg: +(t.wastageKg + 3.2).toFixed(1)
+      }));
+    });
+    alert("Lay Cutting Executed: +400 garments cut on Table 01. 8 Bundle QR tickets generated!");
+  };
+
+  window.setAndon = function (lineId, status) {
+    store.sewingLines.update(lines => lines.map(l => l.id === lineId ? { ...l, andon: status } : l));
+  };
+
+  window.packNextCarton = function () {
+    const list = store.packedCartonsList();
+    const nextNum = list.length + 1;
+    const newCtn = {
+      cartonNo: `CTN-SO1042-0${nextNum < 10 ? '0' + nextNum : nextNum}`,
+      size: nextNum % 3 === 0 ? "M" : nextNum % 3 === 1 ? "L" : "XL",
+      color: nextNum % 2 === 0 ? "Black" : "White",
+      qty: 50,
+      grossWeightKg: 12.9,
+      dimensions: "60 × 40 × 30 cm",
+      status: "Packed & Sealed",
+      barcode: `8901234001${nextNum < 10 ? '0' + nextNum : nextNum}`,
+      bin: `FG-W1-A0${(nextNum % 4) + 1}`
+    };
+
+    batch(() => {
+      store.packedCartonsList.update(l => [newCtn, ...l]);
+      store.plantTelemetry.update(t => ({ ...t, packedCartons: t.packedCartons + 1 }));
+    });
+    alert(`Carton ${newCtn.cartonNo} sealed with GS1 Barcode ${newCtn.barcode}!`);
+  };
+
+  window.showRollQr = function (rollId) {
+    const roll = store.fabricRolls().find(r => r.id === rollId);
+    if (!roll) return;
+    alert(`[Roll QR Code Tag]\nRoll ID: ${roll.id}\nFabric: ${roll.fabric}\nLot: ${roll.lot}\nWeight: ${roll.weightKg} kg / ${roll.lengthM} m\nQC: ${roll.qcStatus} (${roll.qcPoints} pts)\nLocation: ${roll.location}`);
+  };
+
+  window.openInwardModal = function () {
+    const nextId = `ROLL-${4020 + store.fabricRolls().length}`;
+    const newRoll = {
+      id: nextId,
+      fabric: "100% Cotton Single Jersey",
+      color: "Black",
+      lot: "LOT-A3",
+      gsm: 180,
+      width: 72,
+      weightKg: 25.0,
+      lengthM: 83.0,
+      shrinkage: "-2.0% × -1.8%",
+      qcPoints: 12,
+      qcStatus: "Passed",
+      location: `Bay A-0${(store.fabricRolls().length % 8) + 1}`,
+      allocated: false
+    };
+
+    store.fabricRolls.update(list => [newRoll, ...list]);
+    alert(`Inward Success: Fabric Roll ${nextId} barcoded and stocked in ${newRoll.location}!`);
+  };
+
+  // ════════════════════════════════════════════════════════
+  // 5. REACTIVE EFFECT SUBSCRIPTION
+  // ════════════════════════════════════════════════════════
+  effect(() => {
+    renderApp();
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderApp();
+  });
+
+})(window);

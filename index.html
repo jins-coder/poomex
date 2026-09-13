@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>TEXORA Apparel ERP — Intelligent Garment Manufacturing Cloud</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Next-Gen Garment ERP System covering Styles, BOM, 40 Fabric Rolls, Cutting Lays, QR Bundles, Live Sewing Lines, AQL QC, Cartons & Dispatch.">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="https://kanakku.dreamstechnologies.com/html/assets/img/favicon.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Tabler Icons CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- FontAwesome 6 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* High density scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #273549;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3e516d;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+
+<body class="h-full font-sans antialiased bg-slate-950 text-slate-100 selection:bg-brand-500 selection:text-white overflow-hidden">
+
+  <!-- ═══════════════════════════════════════════════════
+       1. AUTHENTICATION CONTAINER (LOGIN / LOGOUT SCREEN)
+       ═══════════════════════════════════════════════════ -->
+  <div id="auth-view" class="fixed inset-0 z-50 bg-slate-950 overflow-y-auto">
+    <div id="auth-container" class="min-h-full flex items-center justify-center p-4">
+      <!-- Injected reactively by js/app.js renderLoginScreen() -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       2. MAIN APPLICATION SHELL
+       ═══════════════════════════════════════════════════ -->
+  <div id="app-shell" class="h-full flex flex-col hidden">
+
+    <!-- Fixed Top Navigation Bar (Streamlined & Compact) -->
+    <header class="h-14 flex-none bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between z-30 select-none">
+      
+      <!-- Left: Mobile Toggle & Brand & Active Order -->
+      <div class="flex items-center gap-3">
+        <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 lg:hidden">
+          <i class="ti ti-menu-2 text-base"></i>
+        </button>
+
+        <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('dashboard')">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center font-extrabold text-white text-xs shadow-md">
+            TX
+          </div>
+          <div>
+            <div class="text-xs font-bold text-white tracking-tight flex items-center gap-1.5">
+              TEXORA <span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-300 font-mono">ERP 4.8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Active Order Pill -->
+        <div class="hidden sm:flex items-center gap-2 ml-2 pl-3 border-l border-slate-800 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 font-mono text-slate-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-400">SO-2026-1042</span>
+            <span class="hidden md:inline text-slate-400 font-sans">• 10K T-Shirts</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Center: Key Telemetry Status Pills -->
+      <div class="hidden md:flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/60 border border-slate-800 text-[11px] font-mono">
+          <i class="ti ti-activity text-brand-400"></i>
+          <span class="text-slate-400">OEE:</span>
+          <span class="font-bold text-emerald-400">88.4%</span>
+        </span>
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/60 border border-slate-800 text-[11px]">
+          <i class="ti ti-shield-check text-emerald-400"></i>
+          <span class="text-slate-300 font-medium">AQL 1.5 Pass</span>
+        </span>
+      </div>
+
+      <!-- Right: Currency, Inward Button, Notifications & Profile Dropdown -->
+      <div class="flex items-center gap-2">
+        
+        <!-- Currency Selector -->
+        <select id="currency-select" onchange="switchCurrency(this.value)" class="bg-slate-800 border border-slate-700 text-xs font-mono font-bold text-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:border-brand-500 cursor-pointer">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+        </select>
+
+        <!-- Quick Inward Roll Action -->
+        <button onclick="openInwardModal()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow-sm shadow-brand-600/20 transition-all">
+          <i class="ti ti-plus text-xs"></i>
+          <span>Inward</span>
+        </button>
+
+        <!-- Telemetry Notification Alert -->
+        <button onclick="alert('System Telemetry Summary:\n• Fabric Batch LOT-A3: 40 Rolls inwarded (100% Cotton 180 GSM)\n• Sewing Lines 01-04: Running at 88.4% Target Efficiency\n• Screen Printing DC-804: Sri Balaji Prints partial delivery received\n• Multi-Stage QC: 1.1% Defect Rate (Within AQL 1.5 Limit)')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white relative" title="Telemetry Alert">
+          <i class="ti ti-bell text-base"></i>
+          <span class="absolute top-1 right-1 w-1.5 h-1.5 bg-brand-400 rounded-full"></span>
+        </button>
+
+        <!-- Profile Button & Interactive Dropdown -->
+        <div class="relative">
+          <button id="profile-dropdown-btn" onclick="toggleProfileDropdown(event)" class="flex items-center gap-2 p-1 pl-1.5 pr-2 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700/80 transition-all focus:outline-none">
+            <div id="header-user-avatar" class="w-6 h-6 rounded-lg bg-brand-600 text-white font-bold text-[11px] flex items-center justify-center uppercase">
+              GM
+            </div>
+            <div class="hidden sm:block text-left text-xs">
+              <div id="header-user-name" class="font-bold text-white leading-tight">Rajesh S.</div>
+            </div>
+            <i class="ti ti-chevron-down text-xs text-slate-400"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="profile-dropdown-menu" class="absolute right-0 mt-2 w-64 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-3 space-y-3 hidden z-50">
+            <!-- User Info Header -->
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+              <div id="dropdown-user-avatar" class="w-10 h-10 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center uppercase">
+                GM
+              </div>
+              <div class="overflow-hidden">
+                <div id="dropdown-user-name" class="text-xs font-bold text-white truncate">Rajesh Sharma</div>
+                <div id="dropdown-user-role" class="text-[11px] text-brand-300 truncate">Plant General Manager</div>
+                <div class="text-[10px] text-slate-500 font-mono mt-0.5">Tirupur Plant Unit 04</div>
+              </div>
+            </div>
+
+            <!-- Switch Persona Quick Picker -->
+            <div>
+              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Switch Persona
+              </div>
+              <div class="space-y-1">
+                <button onclick="handlePersonaLogin('gm'); closeProfileDropdown();" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-between">
+                  <span>Rajesh Sharma</span>
+                  <span class="text-[10px] text-brand-400 font-mono">GM</span>
+                </button>
+                <button onclick="handlePersonaLogin('supervisor'); closeProfileDropdown();" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-between">
+                  <span>Arumugam V.</span>
+                  <span class="text-[10px] text-amber-400 font-mono">Supervisor</span>
+                </button>
+                <button onclick="handlePersonaLogin('qc'); closeProfileDropdown();" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-between">
+                  <span>Priyadharshini</span>
+                  <span class="text-[10px] text-teal-400 font-mono">QC</span>
+                </button>
+                <button onclick="handlePersonaLogin('warehouse'); closeProfileDropdown();" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-between">
+                  <span>Murugan S.</span>
+                  <span class="text-[10px] text-cyan-400 font-mono">Warehouse</span>
+                </button>
+                <button onclick="handlePersonaLogin('buyer'); closeProfileDropdown();" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-between">
+                  <span>David Miller</span>
+                  <span class="text-[10px] text-indigo-400 font-mono">Buyer</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sign Out Action -->
+            <div class="pt-2 border-t border-slate-800">
+              <button onclick="handleLogout()" class="w-full py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 hover:text-rose-300 text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                <i class="ti ti-logout text-base"></i>
+                <span>Sign Out / Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- App Body (Sidebar + Content Viewport) -->
+    <div class="flex-1 flex overflow-hidden">
+      
+      <!-- ═══════════════════════════════════════════════════
+           SIDEBAR NAVIGATION (20 MODULES IN 4 CATEGORIES)
+           ═══════════════════════════════════════════════════ -->
+      <aside id="sidebar-menu" class="w-72 flex-none bg-slate-900 border-r border-slate-800 flex flex-col justify-between overflow-y-auto z-20">
+        <div class="p-3 space-y-6">
+
+          <!-- 1. Executive MIS & Orders -->
+          <div>
+            <div class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+              Core MIS & Orders
+            </div>
+            <div class="space-y-1">
+              <button onclick="navigateTo('dashboard')" data-module="dashboard" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-brand-600/20 text-brand-300 border border-brand-500/40 shadow-sm transition-all whitespace-nowrap text-left">
+                <i class="ti ti-layout-dashboard text-base text-brand-400"></i>
+                <span>Executive Dashboard</span>
+              </button>
+              <button onclick="navigateTo('orders')" data-module="orders" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-shopping-cart text-base text-sky-400"></i>
+                <span>Sales / Buyer Orders</span>
+              </button>
+              <button onclick="navigateTo('styles')" data-module="styles" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-shirt text-base text-indigo-400"></i>
+                <span>Product / Style Master</span>
+              </button>
+              <button onclick="navigateTo('matrix')" data-module="matrix" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-grid-dots text-base text-purple-400"></i>
+                <span>Size & Colour Matrix</span>
+              </button>
+              <button onclick="navigateTo('bom')" data-module="bom" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-file-spreadsheet text-base text-pink-400"></i>
+                <span>BOM — Bill of Materials</span>
+              </button>
+              <button onclick="navigateTo('costing')" data-module="costing" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-calculator text-base text-emerald-400"></i>
+                <span>Pre-Costing & Margins</span>
+              </button>
+              <button onclick="navigateTo('mrp')" data-module="mrp" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-cpu text-base text-amber-400"></i>
+                <span>MRP — Material Planning</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Materials & Mill -->
+          <div>
+            <div class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+              Materials & Mill
+            </div>
+            <div class="space-y-1">
+              <button onclick="navigateTo('fabric')" data-module="fabric" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-layers-intersect text-base text-teal-400"></i>
+                <span>Fabric Roll Inventory (40)</span>
+              </button>
+              <button onclick="navigateTo('trims')" data-module="trims" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-paperclip text-base text-cyan-400"></i>
+                <span>Accessories & Trims</span>
+              </button>
+              <button onclick="navigateTo('purchase')" data-module="purchase" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-truck-delivery text-base text-blue-400"></i>
+                <span>Mill Purchase & GRN</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Plant & Production -->
+          <div>
+            <div class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+              Plant & Production
+            </div>
+            <div class="space-y-1">
+              <button onclick="navigateTo('planning')" data-module="planning" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-calendar-stats text-base text-orange-400"></i>
+                <span>Production Planning</span>
+              </button>
+              <button onclick="navigateTo('cutting')" data-module="cutting" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-scissors text-base text-amber-400"></i>
+                <span>Cutting & CAD Lay</span>
+              </button>
+              <button onclick="navigateTo('bundles')" data-module="bundles" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-qrcode text-base text-lime-400"></i>
+                <span>Bundle QR Tracking</span>
+              </button>
+              <button onclick="navigateTo('sewing')" data-module="sewing" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-needle-thread text-base text-emerald-400"></i>
+                <span>Sewing Lines & Andon</span>
+              </button>
+              <button onclick="navigateTo('jobwork')" data-module="jobwork" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-building-factory text-base text-violet-400"></i>
+                <span>Job Work / Subcontract</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Quality & Fulfillment -->
+          <div>
+            <div class="px-3 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+              Quality & Fulfillment
+            </div>
+            <div class="space-y-1">
+              <button onclick="navigateTo('finishing')" data-module="finishing" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-ironing-3 text-base text-fuchsia-400"></i>
+                <span>Finishing & Pressing</span>
+              </button>
+              <button onclick="navigateTo('qc')" data-module="qc" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-shield-check text-base text-teal-400"></i>
+                <span>Quality Control (AQL 1.5)</span>
+              </button>
+              <button onclick="navigateTo('packing')" data-module="packing" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-box-seam text-base text-amber-400"></i>
+                <span>Carton Packing & Labels</span>
+              </button>
+              <button onclick="navigateTo('warehouse')" data-module="warehouse" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-building-warehouse text-base text-sky-400"></i>
+                <span>Finished Goods Warehouse</span>
+              </button>
+              <button onclick="navigateTo('dispatch')" data-module="dispatch" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all whitespace-nowrap text-left">
+                <i class="ti ti-truck text-base text-indigo-400"></i>
+                <span>Dispatch & E-Way Bill</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-t border-slate-800 bg-slate-950/60">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+            <span>Plant Gateway</span>
+            <span class="text-emerald-400 font-bold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ═══════════════════════════════════════════════════
+           MAIN ERP VIEWPORT (MODULE HEADER + DYNAMIC CONTAINER)
+           ═══════════════════════════════════════════════════ -->
+      <main class="flex-1 bg-slate-950 overflow-y-auto p-4 md:p-6 flex flex-col gap-6">
+        
+        <!-- Module Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+          <div>
+            <h1 id="page-title" class="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+              Executive MIS & Production Dashboard
+            </h1>
+            <p id="page-subtitle" class="text-xs md:text-sm text-slate-400 mt-1">
+              Real-time plant throughput, OEE, active orders & telemetry
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-slate-900 border border-slate-800 text-slate-300">
+              <i class="ti ti-calendar text-brand-400"></i> 15-Oct-2026
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+              <i class="ti ti-circle-check"></i> Live Run
+            </span>
+          </div>
+        </div>
+
+        <!-- Dynamic Module Render Target -->
+        <div id="erp-viewport">
+          <!-- Injected reactively by js/app.js -->
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Toggle Script Helper -->
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar-menu");
+      if (sidebar) {
+        sidebar.classList.toggle("hidden");
+      }
+    }
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════
+       JAVASCRIPT SCRIPTS
+       ═══════════════════════════════════════════════════ -->
+  <!-- 1. Velora Reactive Signal Engine -->
+  <script src="vel-engine.min.js"></script>
+
+  <!-- 2. ERP State Store & Business Logic -->
+  <script src="js/store.js"></script>
+
+  <!-- 3. ERP UI Components, Router & Interactivity -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
