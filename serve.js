@@ -168,13 +168,25 @@ const server = http.createServer(async (req, res) => {
         res.end('Server Error: ' + err.code);
       }
     } else {
+      let finalContent = content;
+      if (reqPath === '/index.html') {
+        // Automatically inject fresh epoch timestamp on every page request
+        const timestamp = Date.now();
+        let htmlStr = content.toString('utf8');
+        htmlStr = htmlStr.replace(/(\.js\?v=[^"'>]+|\.js\?t=[^"'>]+|\.js)(["'>])/g, (m, p1, p2) => {
+          const basePath = p1.split('?')[0];
+          return `${basePath}?t=${timestamp}${p2}`;
+        });
+        finalContent = Buffer.from(htmlStr, 'utf8');
+      }
+
       res.writeHead(200, { 
         'Content-Type': contentType,
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         'Pragma': 'no-cache',
         'Expires': '0'
       });
-      res.end(content);
+      res.end(finalContent);
     }
   });
 });
