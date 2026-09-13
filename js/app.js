@@ -733,4 +733,6 @@
     }
   });
 
+  window.renderApp = renderApp;
+
 })(window);

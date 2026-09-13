@@ -1,6 +1,6 @@
 /**
  * Velora Client-Side Single File Component (.vel) Loader & Compiler
- * Optimized for High-Performance, Flicker-Free, Silent Smooth Transitions
+ * Optimized for Instant Dynamic Updates, Zero-Flicker & Reactive Signal Hydration
  * Poomex Garment Manufacturing ERP
  */
 
@@ -13,6 +13,7 @@
   const componentCache = new Map();
   const compiledCache = new Map();
   let currentMountedUrl = null;
+  let activeEffectDisposer = null;
 
   /**
    * Parse a .vel Single File Component string into Template, Script, and Style parts
@@ -190,24 +191,24 @@
       id: parsed.id,
       context,
       renderHtml,
-      mount(target, isSmooth = true) {
+      mount(target) {
         const container = typeof target === 'string' ? document.querySelector(target) : target;
-        if (!container) return;
+        if (!container) return () => {};
 
-        const newHtml = renderHtml();
-        if (container.innerHTML !== newHtml) {
-          if (isSmooth) {
-            container.style.opacity = '0.92';
-            requestAnimationFrame(() => {
-              container.innerHTML = newHtml;
-              bindDynamicEvents(container, context);
-              container.style.opacity = '1';
-            });
-          } else {
-            container.innerHTML = newHtml;
-            bindDynamicEvents(container, context);
-          }
+        const updateView = () => {
+          const newHtml = renderHtml();
+          container.innerHTML = newHtml;
+          bindDynamicEvents(container, context);
+        };
+
+        // Render immediately
+        updateView();
+
+        // Subscribe to signal updates reactively
+        if (typeof Velora.effect === 'function') {
+          return Velora.effect(updateView);
         }
+        return () => {};
       }
     };
   };
@@ -227,7 +228,7 @@
   }
 
   /**
-   * Fetches and compiles a .vel Single File Component with persistent in-memory caching
+   * Fetches and compiles a .vel Single File Component with in-memory caching
    */
   Velora.loadComponent = async function (url, props = {}) {
     if (compiledCache.has(url)) {
@@ -257,24 +258,21 @@
   };
 
   /**
-   * Synchronous check if component is cached
-   */
-  Velora.hasCached = function (url) {
-    return compiledCache.has(url) || componentCache.has(url);
-  };
-
-  /**
-   * Mounts a .vel file instantly with silent, smooth transition
+   * Mounts a .vel file instantly and reactively
    */
   Velora.mountVel = function (url, target, props = {}) {
     const container = typeof target === 'string' ? document.querySelector(target) : target;
     if (!container) return;
 
-    // Fast synchronous path if already in memory
+    if (typeof activeEffectDisposer === 'function') {
+      activeEffectDisposer();
+      activeEffectDisposer = null;
+    }
+
     if (compiledCache.has(url)) {
       const comp = compiledCache.get(url);
       currentMountedUrl = url;
-      comp.mount(container, true);
+      activeEffectDisposer = comp.mount(container);
       return comp;
     }
 
@@ -284,14 +282,14 @@
       const comp = Velora.compileVelSFC(cachedContent, props, name);
       compiledCache.set(url, comp);
       currentMountedUrl = url;
-      comp.mount(container, true);
+      activeEffectDisposer = comp.mount(container);
       return comp;
     }
 
-    // Asynchronous initial fetch
     Velora.loadComponent(url, props).then(comp => {
       currentMountedUrl = url;
-      comp.mount(container, true);
+      if (typeof activeEffectDisposer === 'function') activeEffectDisposer();
+      activeEffectDisposer = comp.mount(container);
     }).catch(err => {
       console.error(`[Velora] mountVel error for "${url}":`, err);
       if (container) {
@@ -301,7 +299,7 @@
   };
 
   /**
-   * Preloads all modules into memory in background for zero-latency, flicker-free navigation
+   * Preloads all modules into memory in background for instant navigation
    */
   Velora.preloadModules = async function (moduleNames = []) {
     const promises = moduleNames.map(name => {
@@ -319,7 +317,7 @@
         if (!src) return;
         try {
           const comp = await Velora.loadComponent(src, {});
-          comp.mount(this, false);
+          comp.mount(this);
         } catch (e) {
           this.innerHTML = `<div class="p-2 text-xs text-rose-500 font-mono">Error loading ${src}: ${e.message}</div>`;
         }
@@ -328,6 +326,6 @@
     customElements.define('vel-component', VelComponentElement);
   }
 
-  console.log('[Velora] High-Performance Flicker-Free .vel Module System Initialized.');
+  console.log('[Velora] Reactive .vel Module System Initialized.');
 
 })(window);

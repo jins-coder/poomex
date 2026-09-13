@@ -131,6 +131,9 @@
       if (data.dispatchInvoices) dispatchInvoices.set(data.dispatchInvoices);
       if (data.plantTelemetry) plantTelemetry.set(data.plantTelemetry);
     });
+    if (typeof window !== 'undefined' && typeof window.renderApp === 'function') {
+      window.renderApp();
+    }
   }
 
   async function fetchState() {
