@@ -330,11 +330,11 @@
       </div>
 
       <!-- 8-Stage Garment Manufacturing Pipeline -->
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm mb-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm mb-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Garment Manufacturing Flow Pipeline</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">End-to-end tracking for 10,000 Crew Neck T-Shirts (SO-2026-1042)</p>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Garment Manufacturing Flow Pipeline</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">End-to-end tracking for 10,000 Crew Neck T-Shirts (SO-2026-1042)</p>
           </div>
           <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-brand-600 text-white shadow-sm">Delivery: 15-Oct-2026</span>
         </div>
@@ -392,34 +392,37 @@
 
       <!-- Live Sewing Floor Summary & Actions -->
       <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Live Sewing Lines Status</h3>
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Live Sewing Lines Status</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">4 conveyor lines real-time output & andon alerts</p>
+            </div>
             <button onclick="navigateTo('sewing')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">Open Sewing Floor →</button>
           </div>
           <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table class="w-full text-left text-xs whitespace-nowrap">
               <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
                 <tr>
-                  <th class="p-3">Line</th>
-                  <th class="p-3">Supervisor</th>
-                  <th class="p-3">Target</th>
-                  <th class="p-3">Actual</th>
-                  <th class="p-3">Efficiency</th>
-                  <th class="p-3 text-center">Andon Status</th>
+                  <th class="p-3.5">Line</th>
+                  <th class="p-3.5">Supervisor</th>
+                  <th class="p-3.5">Target</th>
+                  <th class="p-3.5">Actual</th>
+                  <th class="p-3.5">Efficiency</th>
+                  <th class="p-3.5 text-center">Andon Status</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
                 ${store.sewingLines().map(l => `
                   <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                    <td class="p-3 font-bold text-slate-900 dark:text-white">${l.id}: ${l.name}</td>
-                    <td class="p-3 text-slate-700 dark:text-slate-300">${l.supervisor}</td>
-                    <td class="p-3 font-mono text-slate-700 dark:text-slate-300">${l.targetPerHour} /hr</td>
-                    <td class="p-3 font-bold font-mono text-slate-900 dark:text-white">${l.currentPerHour} /hr</td>
-                    <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold font-mono">${l.efficiency}</td>
-                    <td class="p-3 text-center">
+                    <td class="p-3.5 font-bold text-slate-900 dark:text-white">${l.id}: ${l.name}</td>
+                    <td class="p-3.5 text-slate-700 dark:text-slate-300">${l.supervisor}</td>
+                    <td class="p-3.5 font-mono text-slate-700 dark:text-slate-300">${l.targetPerHour} /hr</td>
+                    <td class="p-3.5 font-bold font-mono text-slate-900 dark:text-white">${l.currentPerHour} /hr</td>
+                    <td class="p-3.5 text-emerald-600 dark:text-emerald-400 font-bold font-mono">${l.efficiency}</td>
+                    <td class="p-3.5 text-center">
                       <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold whitespace-nowrap ${l.andon === 'green' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : l.andon === 'yellow' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'}">
-                        <span class="w-2 h-2 rounded-full ${l.andon === 'green' ? 'bg-emerald-500' : l.andon === 'yellow' ? 'bg-amber-500 animate-pulse' : 'bg-rose-500 animate-ping'}"></span>
+                        <span class="w-1.5 h-1.5 rounded-full ${l.andon === 'green' ? 'bg-emerald-500' : l.andon === 'yellow' ? 'bg-amber-500 animate-pulse' : 'bg-rose-500 animate-ping'}"></span>
                         ${l.andon === 'green' ? 'Running' : l.andon === 'yellow' ? 'Slow' : 'Halted'}
                       </span>
                     </td>
@@ -430,31 +433,31 @@
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Quick Factory Actions</h3>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">Quick Factory Actions</h3>
           <div class="space-y-2.5">
-            <button onclick="navigateTo('cutting')" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+            <button onclick="navigateTo('cutting')" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
               <div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Execute Lay Cutting</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400">Marker MK-TS-01 • Table 01</div>
               </div>
               <span class="text-brand-600 dark:text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
             </button>
-            <button onclick="openInwardModal()" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+            <button onclick="openInwardModal()" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
               <div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Inward Fabric Roll GRN</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400">Loyal Mills • 4-Point QC Check</div>
               </div>
               <span class="text-brand-600 dark:text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
             </button>
-            <button onclick="packNextCarton()" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+            <button onclick="openPackCartonModal()" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
               <div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Pack & Barcode Next Carton</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400">GS1 Shipping Label (50 pcs)</div>
               </div>
               <span class="text-brand-600 dark:text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
             </button>
-            <button onclick="navigateTo('dispatch')" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+            <button onclick="navigateTo('dispatch')" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
               <div>
                 <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Commercial Invoice & E-Way Bill</div>
                 <div class="text-[11px] text-slate-500 dark:text-slate-400">INV-2026-904 • Dispatch Truck</div>
@@ -475,9 +478,11 @@
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Style Catalogue Master</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Garment styles catalogue, yarn count, fabric composition & SAM</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Garment styles catalogue, yarn count, fabric composition & SAM (Persistent SQLite)</p>
           </div>
-          <button onclick="showToast('Style Master', 'Style revision TS-CREW-1042 is locked for active production order SO-2026-1042', 'info')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-sm transition-all">Add New Style</button>
+          <button onclick="openNewStyleModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-sm transition-all flex items-center gap-1.5">
+            <i class="ti ti-plus text-xs"></i> Add New Style
+          </button>
         </div>
         <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
           <table class="w-full text-left text-xs">
@@ -504,7 +509,7 @@
                   <td class="p-3.5 font-mono font-bold text-slate-900 dark:text-white">${s.sam}</td>
                   <td class="p-3.5 text-slate-700 dark:text-slate-300">${s.leadTime}</td>
                   <td class="p-3.5 text-center">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${s.status}
                     </span>
                   </td>
@@ -528,31 +533,31 @@
           <table class="w-full text-center text-xs whitespace-nowrap">
             <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
               <tr>
-                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Size</th>
-                <th class="p-3 border-r border-slate-200 dark:border-slate-800">CAD Ratio</th>
-                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Jet Black (4,000)</th>
-                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Optic White (3,000)</th>
-                <th class="p-3 border-r border-slate-200 dark:border-slate-800">Navy Blue (3,000)</th>
-                <th class="p-3">Total Required</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Size</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">CAD Ratio</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Jet Black (4,000)</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Optic White (3,000)</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Navy Blue (3,000)</th>
+                <th class="p-3.5">Total Required</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
               ${matrix.map(m => `
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                  <td class="p-3 font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40 border-r border-slate-200 dark:border-slate-800">${m.size}</td>
-                  <td class="p-3 border-r border-slate-200 dark:border-slate-800 font-bold text-slate-800 dark:text-slate-200">${m.ratio}</td>
-                  <td class="p-3 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.black.toLocaleString()}</td>
-                  <td class="p-3 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.white.toLocaleString()}</td>
-                  <td class="p-3 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.navy.toLocaleString()}</td>
-                  <td class="p-3 font-extrabold text-brand-600 dark:text-brand-400 bg-brand-500/5 dark:bg-brand-950/20">${m.total.toLocaleString()} Pcs</td>
+                  <td class="p-3.5 font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40 border-r border-slate-200 dark:border-slate-800">${m.size}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 font-bold text-slate-800 dark:text-slate-200">${m.ratio}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.black.toLocaleString()}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.white.toLocaleString()}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.navy.toLocaleString()}</td>
+                  <td class="p-3.5 font-extrabold text-brand-600 dark:text-brand-400 bg-brand-500/5 dark:bg-brand-950/20">${m.total.toLocaleString()} Pcs</td>
                 </tr>
               `).join('')}
               <tr class="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700">
-                <td class="p-3 border-r border-slate-200 dark:border-slate-700 font-sans" colspan="2">TOTAL ORDER RUN</td>
-                <td class="p-3 border-r border-slate-200 dark:border-slate-700">4,000</td>
-                <td class="p-3 border-r border-slate-200 dark:border-slate-700">3,000</td>
-                <td class="p-3 border-r border-slate-200 dark:border-slate-700">3,000</td>
-                <td class="p-3 text-brand-600 dark:text-brand-400 font-extrabold text-sm">10,000 Pcs</td>
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700 font-sans" colspan="2">TOTAL ORDER RUN</td>
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700">4,000</td>
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700">3,000</td>
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700">3,000</td>
+                <td class="p-3.5 text-brand-600 dark:text-brand-400 font-extrabold text-sm">10,000 Pcs</td>
               </tr>
             </tbody>
           </table>
@@ -569,7 +574,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Roll-wise Fabric Master & Stock Ledger</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Lot tracking, GSM, width, shrinkage & 4-Point QC Scoring</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Lot tracking, GSM, width, shrinkage & 4-Point QC Scoring</p>
           </div>
           <button onclick="openInwardModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-sm flex items-center gap-1.5 self-start whitespace-nowrap transition-all">
             + Inward Fabric Roll GRN
@@ -579,42 +584,43 @@
           <table class="w-full text-left text-xs whitespace-nowrap">
             <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
               <tr>
-                <th class="p-3">Roll ID</th>
-                <th class="p-3">Fabric Quality</th>
-                <th class="p-3">Lot / Shade</th>
-                <th class="p-3">Colour</th>
-                <th class="p-3">GSM & Width</th>
-                <th class="p-3">Weight</th>
-                <th class="p-3">Length</th>
-                <th class="p-3">Shrinkage</th>
-                <th class="p-3">4-Point QC</th>
-                <th class="p-3">Location</th>
-                <th class="p-3 text-center">Action</th>
+                <th class="p-3.5">Roll ID</th>
+                <th class="p-3.5">Fabric Quality</th>
+                <th class="p-3.5">Lot / Shade</th>
+                <th class="p-3.5">Colour</th>
+                <th class="p-3.5">GSM & Width</th>
+                <th class="p-3.5">Weight</th>
+                <th class="p-3.5">Length</th>
+                <th class="p-3.5">Shrinkage</th>
+                <th class="p-3.5">4-Point QC</th>
+                <th class="p-3.5">Location</th>
+                <th class="p-3.5 text-center">Action</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
               ${rolls.map(r => `
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                  <td class="p-3 font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <td class="p-3.5 font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <button onclick="showRollQr('${r.id}')" class="text-brand-600 dark:text-brand-400 hover:text-brand-500"><i class="ti ti-qrcode text-sm"></i></button>
                     <span>${r.id}</span>
-                    ${r.allocated ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-500/10 text-brand-600 dark:text-brand-300 font-sans border border-brand-500/20">Issued</span>' : ''}
+                    ${r.allocated ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-300 font-mono font-bold border border-brand-500/20">Issued</span>' : ''}
                   </td>
-                  <td class="p-3 font-sans font-medium text-slate-700 dark:text-slate-300">${r.fabric}</td>
-                  <td class="p-3 font-bold text-slate-900 dark:text-white">${r.lot}</td>
-                  <td class="p-3 font-sans text-slate-700 dark:text-slate-300">${r.color}</td>
-                  <td class="p-3 text-slate-900 dark:text-white">${r.gsm} GSM • ${r.width}"</td>
-                  <td class="p-3 font-bold text-slate-900 dark:text-white">${r.weightKg} kg</td>
-                  <td class="p-3 text-slate-900 dark:text-white">${r.lengthM} m</td>
-                  <td class="p-3 text-slate-600 dark:text-slate-400">${r.shrinkage}</td>
-                  <td class="p-3 font-sans">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${r.qcStatus === 'Passed' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'} whitespace-nowrap">
+                  <td class="p-3.5 font-sans font-medium text-slate-700 dark:text-slate-300">${r.fabric}</td>
+                  <td class="p-3.5 font-bold text-slate-900 dark:text-white">${r.lot}</td>
+                  <td class="p-3.5 font-sans text-slate-700 dark:text-slate-300">${r.color}</td>
+                  <td class="p-3.5 text-slate-900 dark:text-white">${r.gsm} GSM • ${r.width}"</td>
+                  <td class="p-3.5 font-bold text-slate-900 dark:text-white">${r.weightKg} kg</td>
+                  <td class="p-3.5 text-slate-900 dark:text-white">${r.lengthM} m</td>
+                  <td class="p-3.5 text-slate-600 dark:text-slate-400">${r.shrinkage}</td>
+                  <td class="p-3.5 font-sans">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold ${r.qcStatus === 'Passed' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'} whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full ${r.qcStatus === 'Passed' ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
                       ${r.qcStatus} (${r.qcPoints} pts)
                     </span>
                   </td>
-                  <td class="p-3 font-sans text-slate-700 dark:text-slate-300">${r.location}</td>
-                  <td class="p-3 text-center">
-                    <button onclick="showRollQr('${r.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-[11px] font-sans transition-all">View Tag</button>
+                  <td class="p-3.5 font-sans text-slate-700 dark:text-slate-300">${r.location}</td>
+                  <td class="p-3.5 text-center font-sans">
+                    <button onclick="showRollQr('${r.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all">View Tag</button>
                   </td>
                 </tr>
               `).join('')}
@@ -1114,24 +1120,29 @@
               <span class="text-slate-600 dark:text-slate-400">Plies per Lay:</span><b class="font-mono font-bold text-slate-900 dark:text-white">50 Plies (8 pcs/ply = 400 pcs)</b>
             </div>
           </div>
-          <button onclick="executeCut()" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs shadow-md shadow-brand-600/20 transition-all">
-            ✂️ Execute Cut & Generate 8 Bundle Tickets (+400 Pcs)
-          </button>
+          <div class="flex gap-2">
+            <button onclick="openExecuteCutModal()" class="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs shadow-md shadow-brand-600/20 transition-all flex items-center justify-center gap-2">
+              <i class="ti ti-scissors text-base"></i> Execute Cut Lay & Generate Bundles
+            </button>
+            <button onclick="executeCutQuick()" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-all" title="Quick 400 pcs Cut">
+              Quick +400
+            </button>
+          </div>
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
           <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Cutting Room Telemetry</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Progress toward SO-2026-1042 target (10,000 pcs)</p>
-          <div class="text-3xl font-extrabold font-mono text-brand-600 dark:text-brand-400 mb-2">${t.cutPcs.toLocaleString()} / 10,000 Pcs</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Live SQLite progress toward SO-2026-1042 target (10,000 pcs)</p>
+          <div class="text-3xl font-extrabold font-mono text-brand-600 dark:text-brand-400 mb-2">${(t.cutPcs || 6400).toLocaleString()} / 10,000 Pcs</div>
           <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-4">
-            <div class="h-full bg-brand-600" style="width:${Math.round((t.cutPcs/10000)*100)}%;"></div>
+            <div class="h-full bg-brand-600" style="width:${Math.min(100, Math.round(((t.cutPcs || 6400)/10000)*100))}%;"></div>
           </div>
           <div class="grid grid-cols-2 gap-3 text-xs">
             <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-center font-mono">
-              <span class="text-slate-500 dark:text-slate-400 block font-sans">Fabric Issued</span><b class="text-slate-900 dark:text-white font-bold">1,620 kg</b>
+              <span class="text-slate-500 dark:text-slate-400 block font-sans">Fabric Issued</span><b class="text-slate-900 dark:text-white font-bold">${t.fabricIssuedKg || 1620.0} kg</b>
             </div>
             <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-center font-mono">
-              <span class="text-slate-500 dark:text-slate-400 block font-sans">Recorded Wastage</span><b class="text-amber-600 dark:text-amber-400 font-bold">${t.wastageKg} kg (2.6%)</b>
+              <span class="text-slate-500 dark:text-slate-400 block font-sans">Recorded Wastage</span><b class="text-amber-600 dark:text-amber-400 font-bold">${t.wastageKg || 42.5} kg</b>
             </div>
           </div>
         </div>
@@ -1141,31 +1152,35 @@
 
   // Module 13: Bundles
   function getBundlesModule() {
+    const bundles = store.bundleTickets();
     return `
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Active QR Bundle Tickets</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">50 pcs/bundle linked to fabric roll and lay lot</p>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Active QR Bundle Tickets (${bundles.length} Tickets)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">50 pcs/bundle linked to fabric roll and lay lot • Click any ticket to advance stage</p>
           </div>
-          <button onclick="showToast('Thermal Printer', 'Printing 200 QR bundle tickets to Zebra ZT411...', 'success')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
-            Print Bundle Sheets
+          <button onclick="showToast('Thermal Printer', 'Printing ${bundles.length} QR bundle tickets to Zebra ZT411...', 'success')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <i class="ti ti-printer text-xs"></i> Print Bundle Sheets
           </button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-          ${[1,2,3,4,5,6,7,8].map(i => `
-            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 max-h-[600px] overflow-y-auto p-1">
+          ${bundles.map(b => `
+            <div onclick="openAdvanceBundleModal('${b.id}')" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-brand-500/50 hover:bg-brand-500/5 transition-all cursor-pointer text-xs group">
               <div class="flex justify-between items-center mb-2">
-                <span class="font-mono font-bold text-brand-600 dark:text-brand-400">BDL-TS-00${i}</span>
-                <span class="px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 font-bold font-mono text-[10px]">Size ${i%2===0 ? 'L' : 'M'}</span>
+                <span class="font-mono font-bold text-brand-600 dark:text-brand-400 group-hover:text-brand-500">${b.id}</span>
+                <span class="px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 font-bold font-mono text-[10px]">Size ${b.size}</span>
               </div>
               <div class="py-2 my-2 border-y border-slate-200 dark:border-slate-700 flex items-center justify-between font-mono">
-                <span class="text-slate-600 dark:text-slate-400">Qty: <b class="text-slate-900 dark:text-white font-bold">50 Pcs</b></span>
-                <span class="text-slate-600 dark:text-slate-400">Lot: <b class="text-slate-900 dark:text-white font-bold">LOT-A1</b></span>
+                <span class="text-slate-600 dark:text-slate-400">Qty: <b class="text-slate-900 dark:text-white font-bold">${b.qty} Pcs</b></span>
+                <span class="text-slate-600 dark:text-slate-400">Color: <b class="text-slate-900 dark:text-white font-bold">${b.color}</b></span>
               </div>
-              <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span>Lay 01</span>
-                <span class="text-emerald-600 dark:text-emerald-400 font-bold">✓ Ready for Sewing</span>
+              <div class="flex justify-between items-center text-[11px] text-slate-500 dark:text-slate-400">
+                <span class="truncate max-w-[110px] font-mono">${b.stage}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                  <span>${b.status}</span>
+                  <i class="ti ti-chevron-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+                </span>
               </div>
             </div>
           `).join('')}
@@ -1180,7 +1195,7 @@
     return `
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
         <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Sewing Lines Live Monitor & Andon Alerts</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click an Andon status button to test real-time shop-floor alert signaling</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click an Andon status button to trigger persistent SQLite andon status updates</p>
         <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
           <table class="w-full text-left text-xs whitespace-nowrap">
             <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
@@ -1223,7 +1238,8 @@
 
   // Module 15: Job Work
   function getJobWorkModule() {
-    const jw = store.jobWorkDC()[0];
+    const list = store.jobWorkDC();
+    const jw = list[0] || { dcNo: "DC-804", vendor: "Sri Balaji Screen Prints", process: "Plastisol 3-Color Chest Print", sentQty: 6400, receivedQty: 6100, pendingQty: 300, rejectedQty: 12, vehicle: "TN-39-BK-4012", status: "95.3% Returned" };
     return `
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
         <div class="flex items-center justify-between mb-4">
@@ -1262,36 +1278,38 @@
 
   // Module 17: QC
   function getQCModule() {
+    const inspections = store.qcInspections();
     return `
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm text-xs">
-          <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">1. Fabric 4-Point Check</h4>
-          <div class="space-y-1.5 text-slate-700 dark:text-slate-300">
-            <div>Threshold: <b class="text-slate-900 dark:text-white font-mono">&lt; 28 pts / 100 sq.yd</b></div>
-            <div>Lot Pass Rate: <b class="text-emerald-600 dark:text-emerald-400 font-mono font-bold">97.5% (39/40 rolls)</b></div>
-            <div>Quarantined: <b class="text-rose-600 dark:text-rose-400 font-mono font-bold">1 roll (Slub defect)</b></div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Multi-Stage Quality Control & AQL 1.5 Inspections</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">4-Point fabric inspection, In-line roving audit & Final AQL 1.5 audit</p>
           </div>
-          <div class="mt-4 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-center whitespace-nowrap">✓ Stage Passed</div>
+          <button onclick="openQCModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-md shadow-brand-600/20 transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <i class="ti ti-plus text-xs"></i> Record AQL 1.5 Inspection
+          </button>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm text-xs">
-          <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">2. In-Line Sewing Audit</h4>
-          <div class="space-y-1.5 text-slate-700 dark:text-slate-300">
-            <div>Audit: <b class="text-slate-900 dark:text-white font-mono">7 Garments / Hour / Line</b></div>
-            <div>DHU: <b class="text-emerald-600 dark:text-emerald-400 font-mono font-bold">1.8%</b></div>
-            <div>Needle skip rework: <b class="text-slate-900 dark:text-white">Corrected</b></div>
-          </div>
-          <div class="mt-4 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-center whitespace-nowrap">✓ Stage Passed</div>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm text-xs">
-          <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">3. Final AQL 1.5 Inspection</h4>
-          <div class="space-y-1.5 text-slate-700 dark:text-slate-300">
-            <div>Standard: <b class="text-slate-900 dark:text-white font-mono">ISO 2859-1 Level II</b></div>
-            <div>Sample Size: <b class="text-slate-900 dark:text-white font-mono">315 Pcs Inspected</b></div>
-            <div>Defects: <b class="text-emerald-600 dark:text-emerald-400 font-mono font-bold">0 Crit / 2 Maj / 4 Min</b></div>
-          </div>
-          <div class="mt-4 p-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center whitespace-nowrap shadow-md shadow-emerald-600/20 transition-all cursor-pointer" onclick="showToast('AQL Certificate', 'ISO 2859-1 Certificate downloaded for SO-2026-1042', 'success')">AQL 1.5 Certificate Issued</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          ${inspections.map((q, idx) => `
+            <div class="bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm text-xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-slate-900 dark:text-white text-sm">${q.stage}</h4>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold">${q.passRate || '98%'}</span>
+                </div>
+                <div class="space-y-1.5 text-slate-700 dark:text-slate-300">
+                  <div>Standard: <b class="text-slate-900 dark:text-white font-mono">${q.standard}</b></div>
+                  <div>Sample Size: <b class="text-slate-900 dark:text-white font-mono">${q.sampleSize} Pcs</b></div>
+                  <div>Defects: <b class="text-emerald-600 dark:text-emerald-400 font-mono font-bold">${q.defectsCritical} Crit / ${q.defectsMajor} Maj / ${q.defectsMinor} Min</b></div>
+                </div>
+              </div>
+              <div class="mt-4 p-2 rounded-xl bg-emerald-600 text-white font-bold text-center whitespace-nowrap shadow-sm">
+                ✓ ${q.status}
+              </div>
+            </div>
+          `).join('')}
         </div>
       </div>
     `;
@@ -1302,25 +1320,25 @@
     const cartons = store.packedCartonsList();
     return `
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Carton Packing & GS1 Barcodes</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">50 pcs/carton (Total 200 Cartons)</p>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Carton Packing & GS1 Barcodes (${cartons.length} Sealed Cartons)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">50 pcs/carton (Total 200 Cartons Required) • Real SQLite Ledger</p>
           </div>
-          <button onclick="packNextCarton()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-md shadow-brand-600/20 transition-all">
-            + Pack & Seal Next Carton
+          <button onclick="openPackCartonModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-md shadow-brand-600/20 transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <i class="ti ti-box text-xs"></i> Pack & Seal New Carton
           </button>
         </div>
-        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 max-h-[550px]">
           <table class="w-full text-left text-xs font-mono whitespace-nowrap">
-            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-bold text-[11px] font-sans tracking-wider border-b border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-bold text-[11px] font-sans tracking-wider border-b border-slate-200 dark:border-slate-700 sticky top-0">
               <tr>
                 <th class="p-3.5">Carton #</th>
                 <th class="p-3.5">GS1 Barcode</th>
                 <th class="p-3.5">Size & Colour</th>
                 <th class="p-3.5">Qty</th>
                 <th class="p-3.5">Gross Wt</th>
-                <th class="p-3.5">Bin</th>
+                <th class="p-3.5">Warehouse Bin</th>
                 <th class="p-3.5 text-center">Status</th>
               </tr>
             </thead>
@@ -1373,23 +1391,45 @@
 
   // Module 20: Dispatch & E-Way Bill
   function getDispatchModule() {
-    const o = store.salesOrder();
+    const invoices = store.dispatchInvoices();
     return `
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Commercial GST Invoice & E-Way Bill</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Invoice: <b class="text-slate-700 dark:text-slate-300 font-mono">INV-2026-904</b> | GSTIN: 33AAAAA0000A1Z5</p>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Commercial GST Invoices & E-Way Bills</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Electronic export GST invoicing & active logistics transport tracking</p>
           </div>
-          <button onclick="showToast('Commercial Invoicing', 'Generating GST Invoice INV-2026-904 PDF and E-Way Bill receipt...', 'success')" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-md shadow-brand-600/20 transition-all">
-            Print Invoice & E-Way Bill
+          <button onclick="openInvoiceModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-500 shadow-md shadow-brand-600/20 transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <i class="ti ti-file-invoice text-xs"></i> + Generate GST Invoice
           </button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 text-xs font-medium">
-          <div><span class="text-slate-500 dark:text-slate-400 block">Buyer Consignee</span><b class="text-slate-900 dark:text-white text-sm">${o.buyer}</b></div>
-          <div><span class="text-slate-500 dark:text-slate-400 block">E-Way Bill #</span><b class="font-mono text-brand-600 dark:text-brand-400 text-sm">4410-2948-1023</b></div>
-          <div><span class="text-slate-500 dark:text-slate-400 block">Vehicle #</span><b class="font-mono text-slate-900 dark:text-white text-sm">KA-01-E-9942</b></div>
-          <div><span class="text-slate-500 dark:text-slate-400 block">Total Invoice</span><b class="font-mono text-emerald-600 dark:text-emerald-400 font-extrabold text-base">₹34,12,500 (Incl 5% GST)</b></div>
+
+        <div class="space-y-4">
+          ${invoices.map(inv => `
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700/80">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 flex items-center justify-center font-bold">
+                    <i class="ti ti-receipt text-base"></i>
+                  </div>
+                  <div>
+                    <span class="text-base font-extrabold font-mono text-brand-600 dark:text-brand-400">${inv.invoiceNo}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-2">• SO-2026-1042</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 self-start sm:self-auto">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${inv.status}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                <div><span class="text-slate-500 dark:text-slate-400 block">Buyer Consignee</span><b class="text-slate-900 dark:text-white font-semibold">${inv.buyer}</b></div>
+                <div><span class="text-slate-500 dark:text-slate-400 block">E-Way Bill #</span><b class="font-mono text-brand-600 dark:text-brand-400">${inv.ewayBillNo}</b></div>
+                <div><span class="text-slate-500 dark:text-slate-400 block">Transport Vehicle</span><b class="font-mono text-slate-900 dark:text-white">${inv.vehicleNo}</b></div>
+                <div><span class="text-slate-500 dark:text-slate-400 block">Total Invoice Value</span><b class="font-mono text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">${store.formatMoney(inv.totalAmountINR)}</b></div>
+              </div>
+            </div>
+          `).join('')}
         </div>
       </div>
     `;
@@ -1479,13 +1519,11 @@
 
     container.appendChild(toast);
 
-    // Animate in
     requestAnimationFrame(() => {
       toast.classList.remove("translate-y-4", "opacity-0");
       toast.classList.add("translate-y-0", "opacity-100");
     });
 
-    // Auto dismiss after 4 seconds
     setTimeout(() => {
       if (toast.parentElement) {
         toast.classList.add("opacity-0", "translate-y-2");
@@ -1563,42 +1601,626 @@
     }
   }
 
-  window.executeCut = function () {
-    batch(() => {
-      store.plantTelemetry.update(t => ({
-        ...t,
-        cutPcs: Math.min(10000, t.cutPcs + 400),
-        wastageKg: +(t.wastageKg + 3.2).toFixed(1)
-      }));
-    });
-    window.showToast("Cutting Executed", "+400 garments cut on Table 01. 8 Bundle QR tickets generated!", "success");
+  // ════════════════════════════════════════════════════════
+  // 6. MODAL DIALOG CONTROLLERS & WORKFLOW FORMS
+  // ════════════════════════════════════════════════════════
+
+  window.closeModal = function () {
+    const container = document.getElementById("erp-modal-container");
+    if (!container) return;
+    container.classList.add("hidden");
+    container.innerHTML = "";
   };
 
-  window.setAndon = function (lineId, status) {
-    store.sewingLines.update(lines => lines.map(l => l.id === lineId ? { ...l, andon: status } : l));
-    window.showToast("Andon Status Changed", `Line ${lineId} status updated to ${status.toUpperCase()}`, status === 'green' ? 'success' : status === 'yellow' ? 'warning' : 'error');
+  window.openModal = function (htmlContent) {
+    const container = document.getElementById("erp-modal-container");
+    if (!container) return;
+    container.innerHTML = htmlContent;
+    container.classList.remove("hidden");
   };
 
-  window.packNextCarton = function () {
-    const list = store.packedCartonsList();
-    const nextNum = list.length + 1;
-    const newCtn = {
-      cartonNo: `CTN-SO1042-0${nextNum < 10 ? '0' + nextNum : nextNum}`,
-      size: nextNum % 3 === 0 ? "M" : nextNum % 3 === 1 ? "L" : "XL",
-      color: nextNum % 2 === 0 ? "Black" : "White",
-      qty: 50,
-      grossWeightKg: 12.9,
-      dimensions: "60 × 40 × 30 cm",
-      status: "Packed & Sealed",
-      barcode: `8901234001${nextNum < 10 ? '0' + nextNum : nextNum}`,
-      bin: `FG-W1-A0${(nextNum % 4) + 1}`
+  // Modal 1: Add New Style
+  window.openNewStyleModal = function () {
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-hanger"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Create Apparel Style Master</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Save new style specification to SQLite database</p>
+          </div>
+        </div>
+
+        <form id="style-form" onsubmit="submitNewStyle(event)" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Style Code *</label>
+              <input type="text" name="code" required value="HD-50${store.styleMaster().length + 1}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Category *</label>
+              <select name="category" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="T-Shirts">T-Shirts</option>
+                <option value="Track Pants">Track Pants</option>
+                <option value="Hoodies">Hoodies / Fleece</option>
+                <option value="Polo Shirts">Polo Shirts</option>
+                <option value="Innerwear">Innerwear / Boxers</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Style Description / Name *</label>
+            <input type="text" name="name" required placeholder="e.g. Heavyweight Fleece Pullover Hoodie" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+          </div>
+
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Fabric Composition *</label>
+            <input type="text" name="fabric" required value="100% Combed Cotton Single Jersey (24s)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">GSM *</label>
+              <input type="number" name="gsm" required value="200" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">SAM (mins) *</label>
+              <input type="number" step="0.1" name="sam" required value="16.5" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Lead Time *</label>
+              <input type="text" name="leadTime" required value="28 Days" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Save Style</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitNewStyle = async function (e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = {
+      code: form.code.value.trim(),
+      category: form.category.value,
+      name: form.name.value.trim(),
+      fabric: form.fabric.value.trim(),
+      gsm: Number(form.gsm.value),
+      sam: Number(form.sam.value),
+      leadTime: form.leadTime.value.trim(),
+      status: 'Active'
     };
 
-    batch(() => {
-      store.packedCartonsList.update(l => [newCtn, ...l]);
-      store.plantTelemetry.update(t => ({ ...t, packedCartons: t.packedCartons + 1 }));
-    });
-    window.showToast("Carton Packed & Sealed", `Carton ${newCtn.cartonNo} sealed with GS1 Barcode ${newCtn.barcode}`, "success");
+    try {
+      await store.addStyle(formData);
+      closeModal();
+      window.showToast("Style Created", `Style ${formData.code} added to persistent SQLite catalogue`, "success");
+    } catch (err) {
+      window.showToast("Save Error", err.message, "error");
+    }
+  };
+
+  // Modal 2: Inward Fabric Roll GRN
+  window.openInwardModal = function () {
+    const nextNum = store.fabricRolls().length + 1;
+    const pad = nextNum < 10 ? '0' + nextNum : '' + nextNum;
+    const rollId = `ROLL-FR-2026-40${pad}`;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-layers-intersect"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Fabric Roll Inward (GRN)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Mill Inward & 4-Point QC Tagging</p>
+          </div>
+        </div>
+
+        <form id="inward-form" onsubmit="submitInwardRoll(event)" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Roll Tag ID *</label>
+              <input type="text" name="id" required value="${rollId}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Lot / Shade *</label>
+              <input type="text" name="lot" required value="LOT-A4" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Fabric Quality *</label>
+              <input type="text" name="fabric" required value="100% Cotton Single Jersey" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Colour *</label>
+              <select name="color" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="Jet Black">Jet Black</option>
+                <option value="Optic White">Optic White</option>
+                <option value="Navy Blue">Navy Blue</option>
+                <option value="Maroon Red">Maroon Red</option>
+                <option value="Olive Green">Olive Green</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">GSM *</label>
+              <input type="number" name="gsm" required value="180" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Width (in) *</label>
+              <input type="number" name="width" required value="72" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Weight (kg) *</label>
+              <input type="number" step="0.1" name="weightKg" required value="25.5" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Length (m) *</label>
+              <input type="number" step="0.1" name="lengthM" required value="84.6" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Warehouse Bay *</label>
+              <input type="text" name="location" required value="Bay A-0${(nextNum % 8) + 1}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Submit Inward GRN</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitInwardRoll = async function (e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = {
+      id: form.id.value.trim(),
+      lot: form.lot.value.trim(),
+      fabric: form.fabric.value.trim(),
+      color: form.color.value,
+      gsm: Number(form.gsm.value),
+      width: Number(form.width.value),
+      weightKg: Number(form.weightKg.value),
+      lengthM: Number(form.lengthM.value),
+      location: form.location.value.trim(),
+      shrinkage: "-2.0% × -1.8%",
+      qcPoints: 10,
+      qcStatus: "Passed",
+      allocated: false
+    };
+
+    try {
+      await store.inwardFabricRoll(formData);
+      closeModal();
+      window.showToast("Roll Inwarded", `Roll ${formData.id} stored in ${formData.location}`, "success");
+    } catch (err) {
+      window.showToast("Inward Error", err.message, "error");
+    }
+  };
+
+  // Modal 3: Execute Cutting Lay
+  window.openExecuteCutModal = function () {
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-scissors"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Execute Spreader Lay Cutting</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">CNC Auto-Cutter Spreading & Bundle QR Generation</p>
+          </div>
+        </div>
+
+        <form id="cut-form" onsubmit="submitExecuteCut(event)" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">CAD Marker Code</label>
+            <input type="text" name="markerCode" readonly value="MK-TS-01 (86.4% Efficiency • 5.80m)" class="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Spreader Table *</label>
+              <select name="tableNo" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="Table 01 (30m Spreader)">Table 01 (30m Spreader)</option>
+                <option value="Table 02 (20m Spreader)">Table 02 (20m Spreader)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Plies per Lay *</label>
+              <input type="number" name="plies" required value="50" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-700 dark:text-brand-300 space-y-1">
+            <div class="font-bold flex items-center gap-1.5"><i class="ti ti-info-circle"></i> Production Yield:</div>
+            <div>50 Plies × 8 Garments / Ply = <b class="font-mono">400 Finished Cut Garments</b></div>
+            <div>8 Scannable Bundle Tickets (50 pcs each) will be saved to SQLite.</div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Execute Cut Lay</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitExecuteCut = async function (e) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.executeCuttingLay({
+        tableNo: form.tableNo.value,
+        plies: Number(form.plies.value)
+      });
+      closeModal();
+      window.showToast("Cutting Lay Executed", "+400 garments cut & 8 new QR bundle tickets created", "success");
+    } catch (err) {
+      window.showToast("Cut Error", err.message, "error");
+    }
+  };
+
+  window.executeCutQuick = async function () {
+    try {
+      await store.executeCuttingLay({ tableNo: 'Table 01 (30m Spreader)', plies: 50 });
+      window.showToast("Cutting Executed", "+400 garments cut & 8 bundle tickets created", "success");
+    } catch (err) {
+      window.showToast("Cut Error", err.message, "error");
+    }
+  };
+
+  // Modal 4: Advance Bundle Stage
+  window.openAdvanceBundleModal = function (bundleId) {
+    const bundle = store.bundleTickets().find(b => b.id === bundleId);
+    if (!bundle) return;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-xs">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-qrcode"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">${bundle.id}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">QR Bundle Shop-Floor Tracking</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2 mb-4 font-mono">
+          <div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Order No:</span><b class="text-slate-900 dark:text-white font-bold">${bundle.orderNo}</b></div>
+          <div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Size & Colour:</span><b class="text-slate-900 dark:text-white font-bold font-sans">${bundle.color} • Size ${bundle.size}</b></div>
+          <div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Quantity:</span><b class="text-brand-600 dark:text-brand-400 font-bold">${bundle.qty} Pcs</b></div>
+          <div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Current Stage:</span><b class="text-emerald-600 dark:text-emerald-400 font-bold font-sans">${bundle.stage}</b></div>
+          <div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Floor Status:</span><b class="text-amber-600 dark:text-amber-400 font-bold font-sans">${bundle.status}</b></div>
+        </div>
+
+        <div class="pt-2 flex gap-3">
+          <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Close</button>
+          <button type="button" onclick="submitAdvanceBundle('${bundle.id}')" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Advance Next Stage →</button>
+        </div>
+      </div>
+    `);
+  };
+
+  window.submitAdvanceBundle = async function (bundleId) {
+    try {
+      await store.advanceBundleStage(bundleId);
+      closeModal();
+      window.showToast("Bundle Stage Advanced", `Bundle ${bundleId} advanced to next manufacturing stage`, "success");
+    } catch (err) {
+      window.showToast("Bundle Error", err.message, "error");
+    }
+  };
+
+  // Modal 5: Pack & Seal Carton
+  window.openPackCartonModal = function () {
+  window.packNextCarton = window.openPackCartonModal;
+    const list = store.packedCartonsList();
+    const nextNum = list.length + 1;
+    const pad = nextNum < 10 ? '0' + nextNum : '' + nextNum;
+    const cartonNo = `CTN-SO1042-0${pad}`;
+    const barcode = `8901234001${pad}`;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative text-xs">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-box"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Pack & Seal Export Carton</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">GS1-128 Shipping Label & FG Pallet Allocation</p>
+          </div>
+        </div>
+
+        <form id="carton-form" onsubmit="submitPackCarton(event)" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Carton No *</label>
+              <input type="text" name="cartonNo" required value="${cartonNo}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">GS1 Barcode *</label>
+              <input type="text" name="barcode" required value="${barcode}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Size *</label>
+              <select name="size" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Colour *</label>
+              <select name="color" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="Jet Black" selected>Jet Black</option>
+                <option value="Optic White">Optic White</option>
+                <option value="Navy Blue">Navy Blue</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Qty (Pcs) *</label>
+              <input type="number" name="qty" required value="50" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Gross Wt (kg) *</label>
+              <input type="number" step="0.1" name="grossWeightKg" required value="12.9" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">FG Warehouse Bin *</label>
+              <input type="text" name="bin" required value="FG-W1-A0${(nextNum % 8) + 1}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Seal & Register Carton</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitPackCarton = async function (e) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.packCarton({
+        cartonNo: form.cartonNo.value.trim(),
+        barcode: form.barcode.value.trim(),
+        size: form.size.value,
+        color: form.color.value,
+        qty: Number(form.qty.value),
+        grossWeightKg: Number(form.grossWeightKg.value),
+        bin: form.bin.value.trim()
+      });
+      closeModal();
+      window.showToast("Carton Packed & Sealed", `Carton ${form.cartonNo.value} saved with GS1 Barcode ${form.barcode.value}`, "success");
+    } catch (err) {
+      window.showToast("Carton Error", err.message, "error");
+    }
+  };
+
+  // Modal 6: QC Inspection
+  window.openQCModal = function () {
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative text-xs">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-shield-check"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Record AQL 1.5 Quality Audit</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Multi-stage Defect Logging & Certificate Generation</p>
+          </div>
+        </div>
+
+        <form id="qc-form" onsubmit="submitQCInspection(event)" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Inspection Stage *</label>
+              <select name="stage" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                <option value="Final AQL 1.5 Audit" selected>Final AQL 1.5 Audit</option>
+                <option value="In-Line Sewing Audit">In-Line Sewing Audit</option>
+                <option value="Fabric 4-Point Check">Fabric 4-Point Check</option>
+                <option value="Finishing & Packing Check">Finishing & Packing Check</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Sampling Standard *</label>
+              <input type="text" name="standard" required value="ISO 2859-1 Level II" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Sample Size</label>
+              <input type="number" name="sampleSize" required value="315" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Critical</label>
+              <input type="number" name="defectsCritical" required value="0" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Major</label>
+              <input type="number" name="defectsMajor" required value="1" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Minor</label>
+              <input type="number" name="defectsMinor" required value="2" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md shadow-emerald-600/20 transition-all">Issue & Sign QC Certificate</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitQCInspection = async function (e) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.recordQCInspection({
+        stage: form.stage.value,
+        standard: form.standard.value.trim(),
+        sampleSize: Number(form.sampleSize.value),
+        defectsCritical: Number(form.defectsCritical.value),
+        defectsMajor: Number(form.defectsMajor.value),
+        defectsMinor: Number(form.defectsMinor.value),
+        passRate: '98.9%',
+        certIssued: true,
+        status: 'Passed & Certified'
+      });
+      closeModal();
+      window.showToast("QC Inspection Logged", "Audit results saved and AQL 1.5 certificate issued", "success");
+    } catch (err) {
+      window.showToast("QC Error", err.message, "error");
+    }
+  };
+
+  // Modal 7: Generate GST Commercial Invoice
+  window.openInvoiceModal = function () {
+    const count = store.dispatchInvoices().length;
+    const invNo = `INV-2026-${905 + count}`;
+    const ewayNo = `4410-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    openModal(`
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative text-xs">
+        <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="ti ti-x text-lg"></i>
+        </button>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-lg">
+            <i class="ti ti-file-invoice"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Commercial GST Invoice & E-Way Bill</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Generate Statutory Dispatch Documentation</p>
+          </div>
+        </div>
+
+        <form id="invoice-form" onsubmit="submitInvoice(event)" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Invoice No *</label>
+              <input type="text" name="invoiceNo" required value="${invNo}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">E-Way Bill # *</label>
+              <input type="text" name="ewayBill" required value="${ewayNo}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Buyer Consignee *</label>
+              <input type="text" name="buyer" required value="Apex Retail India Ltd" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Buyer GSTIN *</label>
+              <input type="text" name="gstin" required value="33AAAAA0000A1Z5" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Transport Vehicle *</label>
+              <input type="text" name="vehicle" required value="TN-39-AA-8841 (Driver: Murugesan)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-slate-600 dark:text-slate-300 font-bold mb-1">Invoice Value (INR) *</label>
+              <input type="number" name="amount" required value="3412500" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div class="pt-4 flex gap-3">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold shadow-md shadow-brand-600/20 transition-all">Create Invoice & E-Way Bill</button>
+          </div>
+        </form>
+      </div>
+    `);
+  };
+
+  window.submitInvoice = async function (e) {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      await store.generateInvoice({
+        invoiceNo: form.invoiceNo.value.trim(),
+        ewayBill: form.ewayBill.value.trim(),
+        buyer: form.buyer.value.trim(),
+        gstin: form.gstin.value.trim(),
+        vehicle: form.vehicle.value.trim(),
+        totalAmountINR: Number(form.amount.value)
+      });
+      closeModal();
+      window.showToast("Invoice Generated", `GST Invoice ${form.invoiceNo.value} & E-Way Bill generated`, "success");
+    } catch (err) {
+      window.showToast("Invoice Error", err.message, "error");
+    }
+  };
+
+  window.setAndon = async function (lineId, status) {
+    try {
+      await store.setAndonStatus(lineId, status);
+      window.showToast("Andon Status Changed", `Line ${lineId} status updated to ${status.toUpperCase()}`, status === 'green' ? 'success' : status === 'yellow' ? 'warning' : 'error');
+    } catch (err) {
+      window.showToast("Andon Error", err.message, "error");
+    }
   };
 
   window.showRollQr = function (rollId) {
@@ -1607,30 +2229,8 @@
     window.showToast(`Roll Tag: ${roll.id}`, `${roll.fabric} • Lot ${roll.lot} • ${roll.weightKg} kg / ${roll.lengthM}m • QC: ${roll.qcStatus} (${roll.location})`, "info");
   };
 
-  window.openInwardModal = function () {
-    const nextId = `ROLL-${4020 + store.fabricRolls().length}`;
-    const newRoll = {
-      id: nextId,
-      fabric: "100% Cotton Single Jersey",
-      color: "Black",
-      lot: "LOT-A3",
-      gsm: 180,
-      width: 72,
-      weightKg: 25.0,
-      lengthM: 83.0,
-      shrinkage: "-2.0% × -1.8%",
-      qcPoints: 12,
-      qcStatus: "Passed",
-      location: `Bay A-0${(store.fabricRolls().length % 8) + 1}`,
-      allocated: false
-    };
-
-    store.fabricRolls.update(list => [newRoll, ...list]);
-    window.showToast("Fabric Inward GRN Success", `Roll ${nextId} barcoded and stocked in ${newRoll.location}`, "success");
-  };
-
   // ════════════════════════════════════════════════════════
-  // 5. REACTIVE EFFECT SUBSCRIPTION & THEME INIT
+  // 7. REACTIVE EFFECT SUBSCRIPTION & THEME INIT
   // ════════════════════════════════════════════════════════
   applyTheme(store.themeMode(), false);
 
@@ -1641,6 +2241,64 @@
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme(store.themeMode(), false);
     renderApp();
+
+    // ════════════════════════════════════════════════════════
+    // VELORA INBUILT DEBUGGER & FLIGHT RECORDER TELEMETRY
+    // ════════════════════════════════════════════════════════
+    if (typeof Velora !== 'undefined') {
+      // 1. Turn on global signal telemetry, warnings, and timeline logging
+      if (typeof Velora.enableDebugger === 'function') {
+        Velora.enableDebugger();
+      }
+
+      // 2. Mount floating HUD badge in bottom-right corner
+      if (typeof Velora.mountDebugger === 'function') {
+        Velora.mountDebugger({
+          position: 'bottom-right',
+          hotkey: 'Alt+D'
+        });
+      }
+
+      // 3. Expose DevTools helpers on window for direct access
+      window.enableDebugger = () => {
+        Velora.enableDebugger();
+        window.showToast("Debugger", "Velora global telemetry and warnings enabled", "info");
+      };
+
+      window.unmountDebugger = () => {
+        if (typeof Velora.unmountDebugger === 'function') {
+          Velora.unmountDebugger();
+          window.showToast("Debugger", "Velora Debug HUD unmounted from DOM", "info");
+        }
+      };
+
+      window.dumpLogs = (limit = 25) => {
+        if (Velora.flightRecorder && typeof Velora.flightRecorder.dumpLog === 'function') {
+          const logs = Velora.flightRecorder.dumpLog({ limit });
+          console.group(`⚡ Velora Flight Recorder Logs (Last ${logs.length} entries)`);
+          console.table(logs);
+          console.groupEnd();
+          return logs;
+        }
+      };
+
+      window.getFlamegraph = () => {
+        if (Velora.flightRecorder && typeof Velora.flightRecorder.getFlamegraph === 'function') {
+          const graph = Velora.flightRecorder.getFlamegraph();
+          console.group("⚡ Velora Reactive Signal Flamegraph");
+          console.table(graph);
+          console.groupEnd();
+          return graph;
+        }
+      };
+
+      // Console shortcut banner
+      console.log(
+        "%c⚡ Velora DevTools & Flight Recorder Active%c\n• Alt+D or click bottom-right badge to open HUD\n• dumpLogs() -> console table of signal mutations\n• getFlamegraph() -> signal duration & change frequency\n• unmountDebugger() / enableDebugger()",
+        "color:#38bdf8;font-weight:bold;font-size:12px;",
+        "color:#94a3b8;font-size:11px;"
+      );
+    }
   });
 
 })(window);

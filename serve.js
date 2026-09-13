@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const db = require('./db/database');
 
 const PORT = 5432;
 const MIME_TYPES = {
@@ -17,8 +18,140 @@ const MIME_TYPES = {
   '.eot': 'application/vnd.ms-fontobject'
 };
 
-const server = http.createServer((req, res) => {
-  let reqPath = req.url.split('?')[0];
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', chunk => {
+      body += chunk.toString();
+      if (body.length > 2 * 1024 * 1024) { // 2MB limit
+        reject(new Error('Payload too large'));
+      }
+    });
+    req.on('end', () => {
+      try {
+        const json = body ? JSON.parse(body) : {};
+        resolve(json);
+      } catch (e) {
+        resolve({});
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const parsedUrl = new URL(req.url, `http://${req.headers.host || '127.0.0.1:5432'}`);
+  const pathname = parsedUrl.pathname;
+  const method = req.method.toUpperCase();
+
+  // CORS headers
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  if (method === 'OPTIONS') {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
+  // ── REST API ROUTES ──
+  if (pathname.startsWith('/api/')) {
+    res.setHeader('Content-Type', 'application/json');
+
+    try {
+      if (pathname === '/api/state' && method === 'GET') {
+        const state = db.getFullState();
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, state }));
+        return;
+      }
+
+      if (pathname === '/api/styles' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.addStyle(body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'Style created successfully', state }));
+        return;
+      }
+
+      if (pathname === '/api/fabric/inward' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.inwardFabricRoll(body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'Fabric roll inwarded successfully', state }));
+        return;
+      }
+
+      if (pathname === '/api/cutting/execute' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.executeCuttingLay(body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'Cutting lay executed and bundles generated', state }));
+        return;
+      }
+
+      if (pathname.startsWith('/api/bundles/') && pathname.endsWith('/stage') && method === 'POST') {
+        const parts = pathname.split('/');
+        const bundleId = decodeURIComponent(parts[3]);
+        const state = db.advanceBundleStage(bundleId);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: `Bundle ${bundleId} stage advanced`, state }));
+        return;
+      }
+
+      if (pathname === '/api/sewing/andon' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.setAndonStatus(body.lineId, body.andon);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'Andon status updated', state }));
+        return;
+      }
+
+      if (pathname === '/api/cartons/pack' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.packCarton(body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'Carton packed and GS1 barcode generated', state }));
+        return;
+      }
+
+      if (pathname === '/api/qc/inspect' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.recordQCInspection(body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'QC inspection report recorded', state }));
+        return;
+      }
+
+      if (pathname === '/api/dispatch/invoice' && method === 'POST') {
+        const body = await readJsonBody(req);
+        const state = db.generateInvoice(body);
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'GST Commercial Invoice and E-Way bill created', state }));
+        return;
+      }
+
+      if (pathname === '/api/reset-seed' && method === 'POST') {
+        const state = db.resetDatabase();
+        res.writeHead(200);
+        res.end(JSON.stringify({ success: true, message: 'Database reset to baseline dataset', state }));
+        return;
+      }
+
+      res.writeHead(404);
+      res.end(JSON.stringify({ error: 'Endpoint Not Found' }));
+      return;
+    } catch (err) {
+      console.error('[API Error]', err);
+      res.writeHead(500);
+      res.end(JSON.stringify({ error: err.message }));
+      return;
+    }
+  }
+
+  // ── STATIC ASSET SERVING ──
+  let reqPath = pathname;
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
   
   const filePath = path.join(__dirname, reqPath);
@@ -28,17 +161,18 @@ const server = http.createServer((req, res) => {
   fs.readFile(filePath, (err, content) => {
     if (err) {
       if (err.code === 'ENOENT') {
-        res.writeHead(404, { 'Content-Type': 'text/plain', 'Access-Control-Allow-Origin': '*' });
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
         res.end('404 Not Found');
       } else {
-        res.writeHead(500, { 'Content-Type': 'text/plain', 'Access-Control-Allow-Origin': '*' });
+        res.writeHead(500, { 'Content-Type': 'text/plain' });
         res.end('Server Error: ' + err.code);
       }
     } else {
       res.writeHead(200, { 
-        'Content-Type': contentType, 
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Headers': '*'
+        'Content-Type': contentType,
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0'
       });
       res.end(content);
     }
@@ -46,5 +180,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`ERP Dashboard Server live at http://127.0.0.1:${PORT}`);
+  console.log(`POOMEX Garment ERP Server live at http://127.0.0.1:${PORT}`);
 });
