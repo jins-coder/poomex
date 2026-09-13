@@ -811,26 +811,218 @@
     `;
   }
 
-  // Module 11: Planning
+  // Module 11: Production Planning & Scheduling
   function getPlanningModule() {
     return `
+      <!-- Top 4 Planning KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Daily Plant Target</span>
+            <span class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400"><i class="ti ti-target text-base"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white font-mono">2,600 <span class="text-sm font-normal text-slate-400">Pcs/day</span></div>
+          <div class="text-xs text-slate-500 mt-2 flex items-center justify-between">
+            <span>650 Pcs / Line (4 Lines)</span>
+            <span class="text-emerald-400 font-semibold font-mono">68% Met Today</span>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Takt Time & SAM</span>
+            <span class="p-1.5 rounded-lg bg-sky-500/10 text-sky-400"><i class="ti ti-clock-play text-base"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-sky-400 font-mono">42.5s <span class="text-sm font-normal text-slate-400">/ Garment</span></div>
+          <div class="text-xs text-slate-500 mt-2 flex items-center justify-between">
+            <span>Style SAM: 14.5 Mins</span>
+            <span class="text-slate-300 font-medium font-mono">Pitch: 18.2s</span>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Operators</span>
+            <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400"><i class="ti ti-users text-base"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-emerald-400 font-mono">64 <span class="text-sm font-normal text-slate-400">Operators</span></div>
+          <div class="text-xs text-slate-500 mt-2 flex items-center justify-between">
+            <span>4 Floor Supervisors</span>
+            <span class="text-emerald-400 font-semibold">97.2% Attendance</span>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Delivery Milestone</span>
+            <span class="p-1.5 rounded-lg bg-amber-500/10 text-amber-400"><i class="ti ti-calendar-event text-base"></i></span>
+          </div>
+          <div class="text-2xl font-extrabold text-amber-400 font-mono">15-Oct <span class="text-sm font-normal text-slate-400">2026</span></div>
+          <div class="text-xs text-slate-500 mt-2 flex items-center justify-between">
+            <span>SO-2026-1042 (10K Pcs)</span>
+            <span class="text-emerald-400 font-bold">On Track</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shift Schedule & Timeline Breakdown -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Shop Floor Shift Breakdown & Working Hours</h3>
+            <p class="text-xs text-slate-500 mt-0.5">2 Working Shifts • 8.5 Hours active production with automated changeover buffers</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Shift 1 Active (08:00 - 16:30)</span>
+          </div>
+        </div>
+
+        <!-- Visual Timeline Gantt Bar -->
+        <div class="space-y-3 mb-6">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>08:00 AM (Start)</span>
+            <span>10:30 AM (Tea)</span>
+            <span>01:00 PM (Lunch)</span>
+            <span>04:30 PM (Shift End)</span>
+          </div>
+          <div class="h-6 w-full rounded-xl bg-slate-800 overflow-hidden flex text-[10px] font-bold text-white text-center leading-6">
+            <div class="w-[8%] bg-slate-700 text-slate-300 border-r border-slate-900" title="08:00-08:30: Setup & Spreader Loading">Setup</div>
+            <div class="w-[28%] bg-brand-600 border-r border-slate-900" title="08:30-10:30: Batch 01 Assembly (700 Pcs)">Batch 01 (700 Pcs)</div>
+            <div class="w-[5%] bg-amber-500/80 text-slate-950 border-r border-slate-900" title="10:30-10:45: Tea Break">Tea</div>
+            <div class="w-[30%] bg-indigo-600 border-r border-slate-900" title="10:45-13:00: Batch 02 High-Speed Assembly (900 Pcs)">Batch 02 (900 Pcs)</div>
+            <div class="w-[7%] bg-amber-500/80 text-slate-950 border-r border-slate-900" title="13:00-13:30: Lunch Break">Lunch</div>
+            <div class="w-[22%] bg-emerald-600" title="13:30-16:30: Final Run & QC Audit (1,000 Pcs)">Batch 03 & QC (1,000 Pcs)</div>
+          </div>
+        </div>
+
+        <!-- 4 Line Allocation Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-400 font-mono">LINE 01</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">95.7% Eff</span>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Front & Back Body Assembly</div>
+              <div class="text-[11px] text-slate-400">Supervisor: Murugan M.</div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] space-y-1 text-slate-400">
+              <div class="flex justify-between"><span>Manpower:</span><b class="text-slate-200 font-mono">18 Operators</b></div>
+              <div class="flex justify-between"><span>Machines:</span><b class="text-slate-200 font-mono">14 Single Needle + 4 Overlock</b></div>
+              <div class="flex justify-between"><span>Target Run:</span><b class="text-slate-200 font-mono">140 pcs/hr (650/day)</b></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-400 font-mono">LINE 02</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">94.6% Eff</span>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Sleeve Attach & Flatlock</div>
+              <div class="text-[11px] text-slate-400">Supervisor: Rajesh K.</div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] space-y-1 text-slate-400">
+              <div class="flex justify-between"><span>Manpower:</span><b class="text-slate-200 font-mono">16 Operators</b></div>
+              <div class="flex justify-between"><span>Machines:</span><b class="text-slate-200 font-mono">10 Flatlock + 6 Overlock</b></div>
+              <div class="flex justify-between"><span>Target Run:</span><b class="text-slate-200 font-mono">150 pcs/hr (650/day)</b></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 font-mono">LINE 03</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">82.5% Eff</span>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Rib Collar Neck & Binding</div>
+              <div class="text-[11px] text-slate-400">Supervisor: Kavitha R.</div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] space-y-1 text-slate-400">
+              <div class="flex justify-between"><span>Manpower:</span><b class="text-slate-200 font-mono">16 Operators</b></div>
+              <div class="flex justify-between"><span>Machines:</span><b class="text-slate-200 font-mono">8 Kansai Flatlock + 8 Lockstitch</b></div>
+              <div class="flex justify-between"><span>Target Run:</span><b class="text-slate-200 font-mono">160 pcs/hr (650/day)</b></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400 font-mono">LINE 04</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">95.5% Eff</span>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Bottom Hemming & Overlock</div>
+              <div class="text-[11px] text-slate-400">Supervisor: Senthil P.</div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] space-y-1 text-slate-400">
+              <div class="flex justify-between"><span>Manpower:</span><b class="text-slate-200 font-mono">14 Operators</b></div>
+              <div class="flex justify-between"><span>Machines:</span><b class="text-slate-200 font-mono">8 Yamato 3-Needle + 6 Overlock</b></div>
+              <div class="flex justify-between"><span>Target Run:</span><b class="text-slate-200 font-mono">180 pcs/hr (650/day)</b></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Machine Fleet Status & Preventive Maintenance -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Production Planning & Line Scheduling</h3>
-        <p class="text-xs text-slate-500 mb-4">Shift 1 (08:00 - 16:30) & Shift 2 (16:30 - 01:00) allocation</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-            <h4 class="font-bold text-slate-900 dark:text-white mb-2">Shift 1 Schedule</h4>
-            <div>Line 1: Front & Back Assembly (18 Operators)</div>
-            <div>Line 2: Sleeve Attach & Flatlock (16 Operators)</div>
-            <div>Line 3: Rib Collar Neck (16 Operators)</div>
-            <div>Line 4: Hemming & Overlock (14 Operators)</div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Sewing Machine Fleet & Preventive Maintenance</h3>
+            <p class="text-xs text-slate-500 mt-0.5">56 Active Industrial Sewing Stations • IoT sensor telemetry</p>
           </div>
-          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-            <h4 class="font-bold text-slate-900 dark:text-white mb-2">Target Throughput</h4>
-            <div class="font-mono">Daily Target: 2,600 Pcs (650 pcs / line)</div>
-            <div class="font-mono">Takt Time: 42.5 seconds / garment</div>
-            <div class="text-emerald-600 font-bold mt-1">Status: On Track for 15-Oct Delivery</div>
-          </div>
+          <button onclick="showToast('Maintenance', 'Fleet diagnostics running: All 56 machines operational with 0 vibration faults.', 'success')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
+            Run Fleet Diagnostics
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[11px]">
+              <tr>
+                <th class="p-3 rounded-l-xl">Machine Model</th>
+                <th class="p-3">Type & Operation</th>
+                <th class="p-3">Assigned Units</th>
+                <th class="p-3">Lubrication Level</th>
+                <th class="p-3">Needle Check</th>
+                <th class="p-3 rounded-r-xl">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                <td class="p-3 font-bold text-indigo-400">JUKI DDL-9000C</td>
+                <td class="p-3 font-sans text-slate-300">Direct-Drive High Speed Lockstitch</td>
+                <td class="p-3 font-bold text-white">22 Units</td>
+                <td class="p-3 text-emerald-400 font-semibold font-sans">98% Normal</td>
+                <td class="p-3 text-emerald-400 font-sans">Organ DBx1 #11 (Passed)</td>
+                <td class="p-3 font-sans"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Running</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                <td class="p-3 font-bold text-sky-400">YAMATO VG-2700</td>
+                <td class="p-3 font-sans text-slate-300">3-Needle Cylinder-Bed Interlock / Flatlock</td>
+                <td class="p-3 font-bold text-white">16 Units</td>
+                <td class="p-3 text-emerald-400 font-semibold font-sans">95% Normal</td>
+                <td class="p-3 text-emerald-400 font-sans">Schmetz UY128GAS (Passed)</td>
+                <td class="p-3 font-sans"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Running</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                <td class="p-3 font-bold text-teal-400">PEGASUS EXT-5200</td>
+                <td class="p-3 font-sans text-slate-300">4-Thread High Speed Variable Top Feed Overedger</td>
+                <td class="p-3 font-bold text-white">12 Units</td>
+                <td class="p-3 text-emerald-400 font-semibold font-sans">92% Normal</td>
+                <td class="p-3 text-emerald-400 font-sans">Groz-Beckert DCx27 (Passed)</td>
+                <td class="p-3 font-sans"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Running</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
+                <td class="p-3 font-bold text-amber-400">KANSAI SPECIAL W-8103</td>
+                <td class="p-3 font-sans text-slate-300">Rib Collar Attaching & Tape Binding Machine</td>
+                <td class="p-3 font-bold text-white">6 Units</td>
+                <td class="p-3 text-amber-400 font-semibold font-sans">84% Due in 3d</td>
+                <td class="p-3 text-emerald-400 font-sans">Organ UY118GS (Passed)</td>
+                <td class="p-3 font-sans"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Running</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     `;
