@@ -236,55 +236,97 @@
     const packPct = Math.round(((t.packedCartons * 50) / t.targetPcs) * 100);
 
     return `
-      <!-- 4 Top KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Active Order</span>
-            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">Running</span>
+      <!-- 4 Compact & Catchy KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-6">
+        
+        <!-- KPI 1: Active Order -->
+        <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl p-4 shadow-sm hover:border-brand-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/25 flex items-center justify-center">
+                <i class="ti ti-receipt-2 text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">Active Buyer Order</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Running
+            </span>
           </div>
-          <div class="text-2xl font-extrabold text-slate-900 dark:text-white font-mono">${o.orderNo}</div>
-          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
-            <span>${o.buyer}</span>
-            <span class="font-bold text-slate-900 dark:text-white">${store.formatMoney(o.totalValueINR)}</span>
+          <div class="text-xl font-extrabold text-white font-mono tracking-wide mb-2">${o.orderNo}</div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span class="truncate max-w-[140px]">${o.buyer}</span>
+            <span class="font-bold text-white font-mono">${store.formatMoney(o.totalValueINR)}</span>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Fabric Stock</span>
-            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Passed QC</span>
+        <!-- KPI 2: Fabric Inventory -->
+        <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl p-4 shadow-sm hover:border-teal-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/25 flex items-center justify-center">
+                <i class="ti ti-layers-intersect text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">Fabric Inward Stock</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-teal-500/10 text-teal-400 border border-teal-500/20">
+              Passed QC
+            </span>
           </div>
-          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">${store.fabricRolls().length} Rolls</div>
-          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+          <div class="text-xl font-extrabold text-teal-400 font-mono tracking-wide mb-2">${store.fabricRolls().length} <span class="text-sm font-normal text-slate-400">Rolls</span></div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
             <span>Single Jersey 180 GSM</span>
-            <span class="font-bold text-slate-900 dark:text-white">2,640 kg</span>
+            <span class="font-bold text-white font-mono">2,640 kg</span>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sewing Production</span>
-            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400 border border-blue-200 dark:border-blue-800">${sewnPct}% Achieved</span>
+        <!-- KPI 3: Sewing Output & OEE -->
+        <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl p-4 shadow-sm hover:border-indigo-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/25 flex items-center justify-center">
+                <i class="ti ti-needle-thread text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">Sewing Floor Output</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              ${sewnPct}% Done
+            </span>
           </div>
-          <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">${t.sewnPcs.toLocaleString()} Pcs</div>
-          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
-            <span>4 Lines Active</span>
-            <span class="font-bold text-emerald-600">OEE: ${t.oeePercent}%</span>
+          <div class="text-xl font-extrabold text-indigo-400 font-mono tracking-wide mb-2">${t.sewnPcs.toLocaleString()} <span class="text-sm font-normal text-slate-400">/ 10K Pcs</span></div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span>4 Conveyor Lines</span>
+            <span class="font-bold text-emerald-400 font-mono">OEE: ${t.oeePercent}%</span>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Carton Packing</span>
-            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-400 border border-amber-200 dark:border-amber-800">${t.packedCartons}/200 Ctns</span>
+        <!-- KPI 4: Carton Packing -->
+        <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl p-4 shadow-sm hover:border-amber-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/25 flex items-center justify-center">
+                <i class="ti ti-box-seam text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">Cartons Sealed (FG)</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              ${t.packedCartons}/200 Ctns
+            </span>
           </div>
-          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">${(t.packedCartons * 50).toLocaleString()} Pcs</div>
-          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+          <div class="text-xl font-extrabold text-amber-400 font-mono tracking-wide mb-2">${(t.packedCartons * 50).toLocaleString()} <span class="text-sm font-normal text-slate-400">Pcs</span></div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
             <span>50 pcs/carton</span>
-            <span class="font-bold text-slate-900 dark:text-white">Bay FG-W1</span>
+            <span class="font-bold text-white font-mono">Bay FG-W1</span>
           </div>
         </div>
+
       </div>
 
       <!-- 8-Stage Garment Manufacturing Pipeline -->
