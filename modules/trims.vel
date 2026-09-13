@@ -1,0 +1,74 @@
+<template>
+  <div class="module-trims-container space-y-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Trims & Accessories Bin Stock Ledger</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sewing threads, satin wash labels, brand tags, polybags & master cartons</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="p-3.5">Trim Code</th>
+                <th class="p-3.5">Item Description</th>
+                <th class="p-3.5">Bin Location</th>
+                <th class="p-3.5 text-right">Required</th>
+                <th class="p-3.5 text-right">In Stock</th>
+                <th class="p-3.5 text-right">Allocated</th>
+                <th class="p-3.5 text-right">Available</th>
+                <th class="p-3.5 text-center">Status</th>
+                <th class="p-3.5 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              ${trims.map(t => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="p-3.5 font-bold text-brand-600 dark:text-brand-400">${t.code}</td>
+                  <td class="p-3.5 font-sans font-bold text-slate-900 dark:text-white">${t.item}</td>
+                  <td class="p-3.5 font-sans text-slate-700 dark:text-slate-300">${t.bin}</td>
+                  <td class="p-3.5 text-right text-slate-700 dark:text-slate-300">${t.reqQty}</td>
+                  <td class="p-3.5 text-right font-bold text-slate-900 dark:text-white">${t.inStock}</td>
+                  <td class="p-3.5 text-right text-slate-600 dark:text-slate-400">${t.allocated}</td>
+                  <td class="p-3.5 text-right font-bold text-emerald-600 dark:text-emerald-400">${t.avail}</td>
+                  <td class="p-3.5 text-center font-sans">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                      ${t.status}
+                    </span>
+                  </td>
+                  <td class="p-3.5 text-center font-sans">
+                    <div class="flex items-center justify-center gap-1.5">
+                      <button onclick="openEditTrimModal('${t.code}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-edit"></i> Edit</button>
+                      <button onclick="deleteTrimItem('${t.code}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 font-semibold text-xs transition-all flex items-center gap-1"><i class="ti ti-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </div>
+</template>
+
+<script>
+  // Velora Single File Component: trims.vel
+  // Scoped reactive bindings and helper methods
+  function setup(props, context) {
+    return {
+      moduleName: 'trims',
+      store: window.ERPStore
+    };
+  }
+</script>
+
+<style scoped>
+  .module-trims-container {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

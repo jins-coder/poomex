@@ -1,0 +1,62 @@
+<template>
+  <div class="module-matrix-container space-y-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Cutting Matrix Ratio (1 : 2 : 2 : 2 : 1)</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Total Order Qty: 10,000 Pcs across Jet Black (4,000), Optic White (3,000), Navy Blue (3,000)</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-center text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Size</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">CAD Ratio</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Jet Black (4,000)</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Optic White (3,000)</th>
+                <th class="p-3.5 border-r border-slate-200 dark:border-slate-800">Navy Blue (3,000)</th>
+                <th class="p-3.5">Total Required</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              ${matrix.map(m => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="p-3.5 font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40 border-r border-slate-200 dark:border-slate-800">${m.size}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 font-bold text-slate-800 dark:text-slate-200">${m.ratio}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.black.toLocaleString()}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.white.toLocaleString()}</td>
+                  <td class="p-3.5 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold">${m.navy.toLocaleString()}</td>
+                  <td class="p-3.5 font-extrabold text-brand-600 dark:text-brand-400 bg-brand-500/5 dark:bg-brand-950/20">${m.total.toLocaleString()} Pcs</td>
+                </tr>
+              `).join('')}
+              <tr class="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700">
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700 font-sans" colspan="2">TOTAL ORDER RUN</td>
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700">4,000</td>
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700">3,000</td>
+                <td class="p-3.5 border-r border-slate-200 dark:border-slate-700">3,000</td>
+                <td class="p-3.5 text-brand-600 dark:text-brand-400 font-extrabold text-sm">10,000 Pcs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </div>
+</template>
+
+<script>
+  // Velora Single File Component: matrix.vel
+  // Scoped reactive bindings and helper methods
+  function setup(props, context) {
+    return {
+      moduleName: 'matrix',
+      store: window.ERPStore
+    };
+  }
+</script>
+
+<style scoped>
+  .module-matrix-container {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

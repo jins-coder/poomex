@@ -1,0 +1,58 @@
+<template>
+  <div class="module-costing-container space-y-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Pre-Costing & Profitability Sheet</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Per garment breakdown vs buyer FOB price</p>
+          </div>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+            Net Margin: ${c.marginPercent} (${store.formatMoney(c.netMarginINR)}/pc)
+          </span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="p-3">Cost Component</th>
+                <th class="p-3">Details</th>
+                <th class="p-3 font-mono">Cost / Pc</th>
+                <th class="p-3">% of Total</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"><td class="p-3 font-bold text-slate-900 dark:text-white">Raw Material (Fabric + Rib)</td><td class="p-3 text-slate-600 dark:text-slate-400">Single Jersey 180 GSM + 1x1 Rib</td><td class="p-3 font-mono font-bold text-slate-900 dark:text-white">${store.formatMoney(c.rawMaterialsINR)}</td><td class="p-3 font-mono text-slate-600 dark:text-slate-400">45.8%</td></tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"><td class="p-3 font-bold text-slate-900 dark:text-white">Dyeing & Biowash</td><td class="p-3 text-slate-600 dark:text-slate-400">Reactive Soft Flow</td><td class="p-3 font-mono font-bold text-slate-900 dark:text-white">${store.formatMoney(c.dyeingBiowashINR)}</td><td class="p-3 font-mono text-slate-600 dark:text-slate-400">11.5%</td></tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"><td class="p-3 font-bold text-slate-900 dark:text-white">Cut & Make (CM Labor)</td><td class="p-3 text-slate-600 dark:text-slate-400">Lines 1 to 4 (SAM 14.5 min)</td><td class="p-3 font-mono font-bold text-slate-900 dark:text-white">${store.formatMoney(c.cutAndMakeINR)}</td><td class="p-3 font-mono text-slate-600 dark:text-slate-400">23.0%</td></tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"><td class="p-3 font-bold text-slate-900 dark:text-white">Screen Printing</td><td class="p-3 text-slate-600 dark:text-slate-400">Chest Print (Plastisol 3-Color)</td><td class="p-3 font-mono font-bold text-slate-900 dark:text-white">${store.formatMoney(c.screenPrintingINR)}</td><td class="p-3 font-mono text-slate-600 dark:text-slate-400">6.4%</td></tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"><td class="p-3 font-bold text-slate-900 dark:text-white">Washing & Finishing</td><td class="p-3 text-slate-600 dark:text-slate-400">Steam Ironing + Polybag Tagging</td><td class="p-3 font-mono font-bold text-slate-900 dark:text-white">${store.formatMoney(c.washingIroningINR)}</td><td class="p-3 font-mono text-slate-600 dark:text-slate-400">5.1%</td></tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"><td class="p-3 font-bold text-slate-900 dark:text-white">Plant Overheads & Testing</td><td class="p-3 text-slate-600 dark:text-slate-400">AQL Lab + Electricity + Admin</td><td class="p-3 font-mono font-bold text-slate-900 dark:text-white">${store.formatMoney(c.plantOverheadsINR + c.testingComplianceINR)}</td><td class="p-3 font-mono text-slate-600 dark:text-slate-400">8.2%</td></tr>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 font-bold border-t border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"><td class="p-3" colspan="2">TOTAL MANUFACTURING COST</td><td class="p-3 font-mono text-rose-600 dark:text-rose-400">${store.formatMoney(c.totalCostINR)}</td><td class="p-3 font-mono text-slate-600 dark:text-slate-400">100.0%</td></tr>
+              <tr class="bg-emerald-500/10 font-extrabold text-emerald-800 dark:text-emerald-300 border-t border-emerald-500/30"><td class="p-3" colspan="2">BUYER SELLING PRICE (FOB)</td><td class="p-3 font-mono text-slate-900 dark:text-white">${store.formatMoney(c.sellingPriceINR)}</td><td class="p-3 font-mono text-emerald-600 dark:text-emerald-400">NET MARGIN: +${store.formatMoney(c.netMarginINR)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </div>
+</template>
+
+<script>
+  // Velora Single File Component: costing.vel
+  // Scoped reactive bindings and helper methods
+  function setup(props, context) {
+    return {
+      moduleName: 'costing',
+      store: window.ERPStore
+    };
+  }
+</script>
+
+<style scoped>
+  .module-costing-container {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

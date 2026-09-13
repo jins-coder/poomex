@@ -1,0 +1,43 @@
+<template>
+  <div class="module-purchase-container space-y-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Purchase Order PO-2026-881 (Loyal Textile Mills Ltd)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Knitted Fabric Supply & Electronic Goods Receipt Note</p>
+          </div>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> GRN Approved
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 mb-4 text-xs font-medium">
+          <div><span class="text-slate-500 dark:text-slate-400 block">Invoice #</span><b class="text-slate-900 dark:text-white font-mono text-sm">LTM-INV-9942</b></div>
+          <div><span class="text-slate-500 dark:text-slate-400 block">Mill Weight</span><b class="text-slate-900 dark:text-white font-mono text-sm">2,510.5 kg</b></div>
+          <div><span class="text-slate-500 dark:text-slate-400 block">Actual Inward Weight</span><b class="text-emerald-600 dark:text-emerald-400 font-mono text-sm">2,504.8 kg (-0.2%)</b></div>
+          <div><span class="text-slate-500 dark:text-slate-400 block">Payment Terms</span><b class="text-slate-900 dark:text-white text-sm">LC 60 Days</b></div>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-400">40 individual rolls received, barcoded, inspected, and allocated to warehouse bays A, B, and C.</p>
+      </div>
+  </div>
+</template>
+
+<script>
+  // Velora Single File Component: purchase.vel
+  // Scoped reactive bindings and helper methods
+  function setup(props, context) {
+    return {
+      moduleName: 'purchase',
+      store: window.ERPStore
+    };
+  }
+</script>
+
+<style scoped>
+  .module-purchase-container {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

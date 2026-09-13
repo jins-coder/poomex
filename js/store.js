@@ -331,5 +331,8 @@
     resetDatabase
   };
 
+  // Automatically fetch state from SQLite API on startup
+  fetchState();
+
 })(window);
 

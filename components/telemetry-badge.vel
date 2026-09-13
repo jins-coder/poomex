@@ -1,0 +1,21 @@
+<template>
+  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs shadow-sm">
+    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+    <span class="font-mono text-slate-500 dark:text-slate-400">Order:</span>
+    <strong class="text-slate-900 dark:text-white font-mono">{{ store.salesOrder().orderNo }}</strong>
+    <span class="text-slate-400 dark:text-slate-500">•</span>
+    <span class="text-slate-600 dark:text-slate-300 font-medium">{{ (store.salesOrder().orderQty || 0).toLocaleString() }} pcs</span>
+    <span class="px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-400 font-mono text-[11px] font-bold">OEE: {{ store.plantTelemetry().oeePercent }}%</span>
+  </div>
+</template>
+
+<script>
+  // .vel SFC Reactive Component Script
+  console.log('[Component] telemetry-badge.vel mounted successfully');
+</script>
+
+<style scoped>
+  .telemetry-badge {
+    transition: all 0.2s ease-in-out;
+  }
+</style>

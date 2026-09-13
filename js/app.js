@@ -49,6 +49,33 @@
     if (dropRoleEl) dropRoleEl.textContent = user.role;
     if (dropAvatarEl) dropAvatarEl.textContent = user.avatar;
 
+    // Dynamically update Active Order & Telemetry in Top Nav
+    const so = store.salesOrder();
+    const orderNoEl = document.getElementById("header-order-no");
+    const orderDescEl = document.getElementById("header-order-desc");
+    if (orderNoEl) orderNoEl.textContent = so.orderNo || "SO-2026-1042";
+    if (orderDescEl) orderDescEl.textContent = `• ${(so.orderQty || 10000).toLocaleString()} ${so.styleName ? so.styleName.split(' ')[0] : "T-Shirts"}`;
+
+    const telem = store.plantTelemetry();
+    const oeeEl = document.getElementById("header-oee-val");
+    const aqlEl = document.getElementById("header-aql-val");
+    if (oeeEl) oeeEl.textContent = `${telem.oeePercent || 88.4}%`;
+    if (aqlEl) {
+      const qcs = store.qcInspections() || [];
+      const passCount = qcs.filter(q => q.result === 'Pass' || q.result === 'PASS').length;
+      aqlEl.textContent = qcs.length > 0 ? `AQL 1.5 (${passCount}/${qcs.length} Pass)` : "AQL 1.5 Pass";
+    }
+
+    const liveDateEl = document.getElementById("header-live-date");
+    if (liveDateEl) {
+      const now = new Date();
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      liveDateEl.textContent = `${String(now.getDate()).padStart(2, '0')}-${months[now.getMonth()]}-${now.getFullYear()}`;
+    }
+
+    // Render Dynamic Live Notifications
+    renderDynamicNotifications();
+
     // Update active state in sidebar nav items
     const mod = store.currentModule();
     document.querySelectorAll(".sidebar-link").forEach(btn => {
@@ -62,110 +89,39 @@
 
     if (!container) return;
 
-    // Route to module
-    switch (mod) {
-      case "dashboard":
-        if (pageTitle) pageTitle.textContent = "Executive MIS & Production Dashboard";
-        if (pageSubtitle) pageSubtitle.textContent = "Real-time plant throughput, OEE, active orders & telemetry";
-        container.innerHTML = getDashboardModule();
-        break;
-      case "styles":
-        if (pageTitle) pageTitle.textContent = "Product / Style Master";
-        if (pageSubtitle) pageSubtitle.textContent = "Apparel styles catalogue, yarn count, fabric composition & SAM";
-        container.innerHTML = getStylesModule();
-        break;
-      case "matrix":
-        if (pageTitle) pageTitle.textContent = "Size & Colour Matrix Breakdown";
-        if (pageSubtitle) pageSubtitle.textContent = "CAD ratio 1:2:2:2:1 (S, M, L, XL, XXL) across colourways";
-        container.innerHTML = getMatrixModule();
-        break;
-      case "fabric":
-        if (pageTitle) pageTitle.textContent = "Roll-wise Fabric Master & Stock Ledger";
-        if (pageSubtitle) pageSubtitle.textContent = "40 Barcoded fabric rolls with lot/shade, GSM, shrinkage % & 4-Point QC";
-        container.innerHTML = getFabricModule();
-        break;
-      case "trims":
-        if (pageTitle) pageTitle.textContent = "Trims & Accessories Inventory";
-        if (pageSubtitle) pageSubtitle.textContent = "Sewing threads, satin wash labels, brand tags, polybags & master cartons";
-        container.innerHTML = getTrimsModule();
-        break;
-      case "purchase":
-        if (pageTitle) pageTitle.textContent = "Purchase Orders & Mill Inward (GRN)";
-        if (pageSubtitle) pageSubtitle.textContent = "PO-2026-881 to Loyal Textile Mills with electronic weight validation";
-        container.innerHTML = getPurchaseModule();
-        break;
-      case "bom":
-        if (pageTitle) pageTitle.textContent = "BOM — Bill of Materials";
-        if (pageSubtitle) pageSubtitle.textContent = "Consumption sheet per unit for single jersey, neck rib, threads & labels";
-        container.innerHTML = getBOMModule();
-        break;
-      case "costing":
-        if (pageTitle) pageTitle.textContent = "Pre-Costing & Profitability Sheet";
-        if (pageSubtitle) pageSubtitle.textContent = "FOB Cost breakdown per garment & 13.23% net margin analysis";
-        container.innerHTML = getCostingModule();
-        break;
-      case "orders":
-        if (pageTitle) pageTitle.textContent = "Sales / Buyer Order (SO-2026-1042)";
-        if (pageSubtitle) pageSubtitle.textContent = "Apex Retail India • 10,000 Pcs Crew-Neck T-Shirts @ ₹325/pc";
-        container.innerHTML = getOrdersModule();
-        break;
-      case "mrp":
-        if (pageTitle) pageTitle.textContent = "MRP — Material Requirement Planning";
-        if (pageSubtitle) pageSubtitle.textContent = "Calculated raw materials demand vs on-hand stock and shortage detection";
-        container.innerHTML = getMRPModule();
-        break;
-      case "planning":
-        if (pageTitle) pageTitle.textContent = "Production Planning & Scheduling";
-        if (pageSubtitle) pageSubtitle.textContent = "Machine allocation, shift scheduling & line assignment for SO-1042";
-        container.innerHTML = getPlanningModule();
-        break;
-      case "cutting":
-        if (pageTitle) pageTitle.textContent = "Cutting Department & CAD Lay Planning";
-        if (pageSubtitle) pageSubtitle.textContent = "Marker MK-TS-01 (86.4% Eff), Table 01 Spreader & Plies simulation";
-        container.innerHTML = getCuttingModule();
-        break;
-      case "bundles":
-        if (pageTitle) pageTitle.textContent = "Bundle Management & QR Tracking";
-        if (pageSubtitle) pageSubtitle.textContent = "50 pcs/bundle tickets with scannable QR codes for sewing floor feeding";
-        container.innerHTML = getBundlesModule();
-        break;
-      case "sewing":
-        if (pageTitle) pageTitle.textContent = "Stitching / Sewing Floor Live Monitor";
-        if (pageSubtitle) pageSubtitle.textContent = "4 active assembly lines, hourly throughput, operator efficiency & Andon alerts";
-        container.innerHTML = getSewingModule();
-        break;
-      case "jobwork":
-        if (pageTitle) pageTitle.textContent = "Job Work & External Subcontracting";
-        if (pageSubtitle) pageSubtitle.textContent = "Screen printing DC-804 to Sri Balaji Prints (Sent/Received verification)";
-        container.innerHTML = getJobWorkModule();
-        break;
-      case "finishing":
-        if (pageTitle) pageTitle.textContent = "Finishing, Steam Ironing & Tagging";
-        if (pageSubtitle) pageSubtitle.textContent = "Thread suction trimming, steam pressing, hangtag attachment & folding";
-        container.innerHTML = getFinishingModule();
-        break;
-      case "qc":
-        if (pageTitle) pageTitle.textContent = "Multi-Stage Quality Control & AQL 1.5";
-        if (pageSubtitle) pageSubtitle.textContent = "4-Point Fabric inspection, In-line roving audit & Final AQL 1.5 inspection";
-        container.innerHTML = getQCModule();
-        break;
-      case "packing":
-        if (pageTitle) pageTitle.textContent = "Packing Management & Barcodes";
-        if (pageSubtitle) pageSubtitle.textContent = "50 garments/carton with GS1-128 compliant shipping marks";
-        container.innerHTML = getPackingModule();
-        break;
-      case "warehouse":
-        if (pageTitle) pageTitle.textContent = "Finished Goods (FG) Warehouse Stock";
-        if (pageSubtitle) pageSubtitle.textContent = "Pallet rack occupancy in Bay FG-W1 (Racks A01 to C04)";
-        container.innerHTML = getWarehouseModule();
-        break;
-      case "dispatch":
-        if (pageTitle) pageTitle.textContent = "Dispatch, Invoicing & E-Way Bill";
-        if (pageSubtitle) pageSubtitle.textContent = "Commercial GST Invoice INV-2026-904 & E-Way Bill 4410-2948-1023";
-        container.innerHTML = getDispatchModule();
-        break;
-      default:
-        container.innerHTML = getDashboardModule();
+    // ════════════════════════════════════════════════════════
+    // DYNAMIC .VEL SINGLE FILE COMPONENT (SFC) MODULE ROUTER
+    // ════════════════════════════════════════════════════════
+    const MODULE_META = {
+      dashboard: { title: "Executive MIS & Production Dashboard", subtitle: "Real-time plant throughput, OEE, active orders & telemetry" },
+      styles: { title: "Product / Style Master", subtitle: "Apparel styles catalogue, yarn count, fabric composition & SAM" },
+      matrix: { title: "Size & Colour Matrix Breakdown", subtitle: "CAD ratio 1:2:2:2:1 (S, M, L, XL, XXL) across colourways" },
+      fabric: { title: "Roll-wise Fabric Master & Stock Ledger", subtitle: "40 Barcoded fabric rolls with lot/shade, GSM, shrinkage % & 4-Point QC" },
+      trims: { title: "Trims & Accessories Inventory", subtitle: "Sewing threads, satin wash labels, brand tags, polybags & master cartons" },
+      purchase: { title: "Purchase Orders & Mill Inward (GRN)", subtitle: "PO-2026-881 to Loyal Textile Mills with electronic weight validation" },
+      bom: { title: "BOM — Bill of Materials", subtitle: "Consumption sheet per unit for single jersey, neck rib, threads & labels" },
+      costing: { title: "Pre-Costing & Profitability Sheet", subtitle: "FOB Cost breakdown per garment & 13.23% net margin analysis" },
+      orders: { title: "Sales / Buyer Order (SO-2026-1042)", subtitle: "Apex Retail India • 10,000 Pcs Crew-Neck T-Shirts @ ₹325/pc" },
+      mrp: { title: "MRP — Material Requirement Planning", subtitle: "Calculated raw materials demand vs on-hand stock and shortage detection" },
+      planning: { title: "Production Planning & Scheduling", subtitle: "Machine allocation, shift scheduling & line assignment for SO-1042" },
+      cutting: { title: "Cutting Department & CAD Lay Planning", subtitle: "Marker MK-TS-01 (86.4% Eff), Table 01 Spreader & Plies simulation" },
+      bundles: { title: "Bundle Management & QR Tracking", subtitle: "50 pcs/bundle tickets with scannable QR codes for sewing floor feeding" },
+      sewing: { title: "Stitching / Sewing Floor Live Monitor", subtitle: "4 active assembly lines, hourly throughput, operator efficiency & Andon alerts" },
+      jobwork: { title: "Job Work & External Subcontracting", subtitle: "Screen printing DC-804 to Sri Balaji Prints (Sent/Received verification)" },
+      finishing: { title: "Finishing, Steam Ironing & Tagging", subtitle: "Thread suction trimming, steam pressing, hangtag attachment & folding" },
+      qc: { title: "Multi-Stage Quality Control & AQL 1.5", subtitle: "4-Point Fabric inspection, In-line roving audit & Final AQL 1.5 inspection" },
+      packing: { title: "Packing Management & Barcodes", subtitle: "50 garments/carton with GS1-128 compliant shipping marks" },
+      warehouse: { title: "Finished Goods (FG) Warehouse Stock", subtitle: "Pallet rack occupancy in Bay FG-W1 (Racks A01 to C04)" },
+      dispatch: { title: "Dispatch, Invoicing & E-Way Bill", subtitle: "Commercial GST Invoice INV-2026-904 & E-Way Bill 4410-2948-1023" }
+    };
+
+    const meta = MODULE_META[mod] || MODULE_META.dashboard;
+    if (pageTitle) pageTitle.textContent = meta.title;
+    if (pageSubtitle) pageSubtitle.textContent = meta.subtitle;
+
+    // Load and mount .vel Single File Component from /modules/ folder
+    if (window.Velora && typeof window.Velora.mountVel === 'function') {
+      window.Velora.mountVel(`/modules/${mod}.vel`, container);
     }
   }
 
@@ -2618,6 +2574,93 @@
       window.showToast("Delete Error", err.message, "error");
     }
   };
+
+  // ════════════════════════════════════════════════════════
+  // 7.5 DYNAMIC TELEMETRY NOTIFICATIONS
+  // ════════════════════════════════════════════════════════
+  function renderDynamicNotifications() {
+    const notifContainer = document.getElementById("notif-events-container");
+    const badge = document.getElementById("notif-count-badge");
+    if (!notifContainer) return;
+
+    const rolls = store.fabricRolls() || [];
+    const lines = store.sewingLines() || [];
+    const jobs = store.jobWorkDC() || [];
+    const qcs = store.qcInspections() || [];
+    const cartons = store.packedCartonsList() || [];
+
+    const events = [];
+
+    if (rolls.length > 0) {
+      events.push({
+        title: "Fabric Batch Inwarded",
+        desc: `${rolls.length} Fabric Rolls in Mill Ledger with 4-Point QC verification.`,
+        meta: "Live • Warehouse Rack Bay",
+        icon: "ti-layers-intersect",
+        color: "emerald"
+      });
+    }
+
+    if (lines.length > 0) {
+      const bestLine = [...lines].sort((a, b) => (b.efficiency || 0) - (a.efficiency || 0))[0];
+      events.push({
+        title: `Sewing Line ${bestLine.line || '01'} Active`,
+        desc: `Line ${bestLine.line} operating at ${bestLine.efficiency || 85}% target efficiency (${bestLine.outputPcs || 140} pcs/hr).`,
+        meta: "Shopfloor Supervisor",
+        icon: "ti-needle-thread",
+        color: "indigo"
+      });
+    }
+
+    if (jobs.length > 0) {
+      const latestJob = jobs[jobs.length - 1];
+      events.push({
+        title: `Subcontract DC: ${latestJob.dcNo || 'DC-804'}`,
+        desc: `${latestJob.vendor || 'Job Worker'} handling ${latestJob.process || 'Processing'} (${latestJob.sentPcs || 600} pcs).`,
+        meta: "Subcontract Gate",
+        icon: "ti-truck",
+        color: "amber"
+      });
+    }
+
+    if (qcs.length > 0) {
+      const latestQc = qcs[qcs.length - 1];
+      events.push({
+        title: `QC Stage: ${latestQc.stage || 'Final AQL'}`,
+        desc: `${latestQc.samplePcs || 315} pcs sampled. Status: ${latestQc.result || 'Pass'} (${latestQc.criticalDefects || 0} critical defects).`,
+        meta: "QA Lead",
+        icon: "ti-shield-check",
+        color: "teal"
+      });
+    }
+
+    if (cartons.length > 0) {
+      events.push({
+        title: `FG Packing: ${cartons.length} Cartons Ready`,
+        desc: `Carton barcodes generated for dispatch shipment SO-2026-1042.`,
+        meta: "Packing & FG Store",
+        icon: "ti-box-seam",
+        color: "sky"
+      });
+    }
+
+    if (badge) {
+      badge.textContent = `${events.length} Live Events`;
+    }
+
+    notifContainer.innerHTML = events.map(ev => `
+      <div class="py-2.5 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition-colors">
+        <div class="w-7 h-7 rounded-lg bg-${ev.color}-500/10 text-${ev.color}-600 dark:text-${ev.color}-400 border border-${ev.color}-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i class="ti ${ev.icon} text-sm"></i>
+        </div>
+        <div class="flex-1">
+          <div class="font-semibold text-slate-900 dark:text-slate-200">${ev.title}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${ev.desc}</div>
+          <div class="text-[10px] text-slate-400 dark:text-slate-500 font-mono mt-1">${ev.meta}</div>
+        </div>
+      </div>
+    `).join('');
+  }
 
   // ════════════════════════════════════════════════════════
   // 8. REACTIVE EFFECT SUBSCRIPTION & THEME INIT

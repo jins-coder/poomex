@@ -1,0 +1,57 @@
+<template>
+  <div class="module-mrp-container space-y-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">MRP — Material Requirement Planning Engine</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Automatic shortage identification based on TS-101 BOM and production orders</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="p-3">Material</th>
+                <th class="p-3 text-right">Required</th>
+                <th class="p-3 text-right">Stock in Hand</th>
+                <th class="p-3 text-right">Shortage</th>
+                <th class="p-3 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium font-mono">
+              ${mrp.map(m => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="p-3 font-sans font-bold text-slate-900 dark:text-white">${m.material}</td>
+                  <td class="p-3 text-right text-slate-700 dark:text-slate-300">${m.needed}</td>
+                  <td class="p-3 text-right font-bold text-emerald-600 dark:text-emerald-400">${m.inStock}</td>
+                  <td class="p-3 text-right text-slate-600 dark:text-slate-400">${m.shortage}</td>
+                  <td class="p-3 text-center font-sans">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                      ${m.status}
+                    </span>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </div>
+</template>
+
+<script>
+  // Velora Single File Component: mrp.vel
+  // Scoped reactive bindings and helper methods
+  function setup(props, context) {
+    return {
+      moduleName: 'mrp',
+      store: window.ERPStore
+    };
+  }
+</script>
+
+<style scoped>
+  .module-mrp-container {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

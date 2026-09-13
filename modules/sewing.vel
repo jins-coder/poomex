@@ -1,0 +1,65 @@
+<template>
+  <div class="module-sewing-container space-y-6">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Sewing Lines Live Monitor & Andon Alerts</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Click an Andon status button to trigger persistent SQLite andon status updates</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left text-xs whitespace-nowrap">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="p-3.5">Line</th>
+                <th class="p-3.5">Assembly Operation</th>
+                <th class="p-3.5">Supervisor</th>
+                <th class="p-3.5">SAM</th>
+                <th class="p-3.5">Target</th>
+                <th class="p-3.5">Actual Output</th>
+                <th class="p-3.5">Efficiency</th>
+                <th class="p-3.5 text-center">Andon Control</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+              ${lines.map(l => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="p-3.5 font-bold text-slate-900 dark:text-white font-mono">${l.id}</td>
+                  <td class="p-3.5 font-bold text-slate-900 dark:text-white">${l.name}</td>
+                  <td class="p-3.5 text-slate-700 dark:text-slate-300">${l.supervisor}</td>
+                  <td class="p-3.5 font-mono text-slate-700 dark:text-slate-300">${l.sam} min</td>
+                  <td class="p-3.5 font-mono text-slate-700 dark:text-slate-300">${l.targetPerHour} pcs</td>
+                  <td class="p-3.5 font-mono font-bold text-slate-900 dark:text-white">${l.currentPerHour} pcs</td>
+                  <td class="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">${l.efficiency}</td>
+                  <td class="p-3.5 text-center">
+                    <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-[11px] shadow-sm">
+                      <button onclick="setAndon('${l.id}', 'green')" class="px-2.5 py-1 transition-colors ${l.andon==='green' ? 'bg-emerald-600 text-white font-bold' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}">Normal</button>
+                      <button onclick="setAndon('${l.id}', 'yellow')" class="px-2.5 py-1 transition-colors ${l.andon==='yellow' ? 'bg-amber-500 text-white font-bold' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}">Delay</button>
+                      <button onclick="setAndon('${l.id}', 'red')" class="px-2.5 py-1 transition-colors ${l.andon==='red' ? 'bg-rose-600 text-white font-bold' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}">Halt</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </div>
+</template>
+
+<script>
+  // Velora Single File Component: sewing.vel
+  // Scoped reactive bindings and helper methods
+  function setup(props, context) {
+    return {
+      moduleName: 'sewing',
+      store: window.ERPStore
+    };
+  }
+</script>
+
+<style scoped>
+  .module-sewing-container {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

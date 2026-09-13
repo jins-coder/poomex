@@ -1,0 +1,256 @@
+<template>
+  <div class="module-dashboard-container space-y-6">
+    <!-- 4 Compact & Catchy KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-6">
+        
+        <!-- KPI 1: Active Order -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:border-brand-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/25 flex items-center justify-center">
+                <i class="ti ti-receipt-2 text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Active Buyer Order</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Running
+            </span>
+          </div>
+          <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono tracking-wide mb-2">${o.orderNo}</div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+            <span class="truncate max-w-[140px] font-medium text-slate-700 dark:text-slate-300">${o.buyer}</span>
+            <span class="font-bold text-slate-900 dark:text-white font-mono">${store.formatMoney(o.totalValueINR)}</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Fabric Inventory -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:border-teal-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/25 flex items-center justify-center">
+                <i class="ti ti-layers-intersect text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Fabric Inward Stock</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 whitespace-nowrap">
+              Passed QC
+            </span>
+          </div>
+          <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400 font-mono tracking-wide mb-2">${store.fabricRolls().length} <span class="text-sm font-normal text-slate-500 dark:text-slate-400">Rolls</span></div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+            <span class="text-slate-700 dark:text-slate-300">Single Jersey 180 GSM</span>
+            <span class="font-bold text-slate-900 dark:text-white font-mono">2,640 kg</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Sewing Output & OEE -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:border-indigo-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 flex items-center justify-center">
+                <i class="ti ti-needle-thread text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Sewing Floor Output</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 whitespace-nowrap">
+              ${sewnPct}% Done
+            </span>
+          </div>
+          <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 font-mono tracking-wide mb-2">${t.sewnPcs.toLocaleString()} <span class="text-sm font-normal text-slate-500 dark:text-slate-400">/ 10K Pcs</span></div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+            <span class="text-slate-700 dark:text-slate-300">4 Conveyor Lines</span>
+            <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono">OEE: ${t.oeePercent}%</span>
+          </div>
+        </div>
+
+        <!-- KPI 4: Carton Packing -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm hover:border-amber-500/40 transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center">
+                <i class="ti ti-box-seam text-base"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Cartons Sealed (FG)</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 whitespace-nowrap">
+              ${t.packedCartons}/200 Ctns
+            </span>
+          </div>
+          <div class="text-xl font-extrabold text-amber-600 dark:text-amber-400 font-mono tracking-wide mb-2">${(t.packedCartons * 50).toLocaleString()} <span class="text-sm font-normal text-slate-500 dark:text-slate-400">Pcs</span></div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+            <span class="text-slate-700 dark:text-slate-300">50 pcs/carton</span>
+            <span class="font-bold text-slate-900 dark:text-white font-mono">Bay FG-W1</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 8-Stage Garment Manufacturing Pipeline -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Garment Manufacturing Flow Pipeline</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">End-to-end tracking for 10,000 Crew Neck T-Shirts (SO-2026-1042)</p>
+          </div>
+          <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-brand-600 text-white shadow-sm">Delivery: 15-Oct-2026</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2.5">
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">✓</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">1. Fabric Inward</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold font-mono mt-0.5">40 Rolls (Pass)</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">✓</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">2. CAD Lay</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold font-mono mt-0.5">86.4% Efficiency</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-brand-500/10 border border-brand-500/30 text-center shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">3</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">3. Cutting</div>
+            <div class="text-[11px] text-brand-600 dark:text-brand-400 font-semibold font-mono mt-0.5">${t.cutPcs} Pcs (64%)</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-brand-500/10 border border-brand-500/30 text-center shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">4</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">4. Job Work</div>
+            <div class="text-[11px] text-brand-600 dark:text-brand-400 font-semibold font-mono mt-0.5">${t.printedPcs} Pcs</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-brand-500/10 border border-brand-500/30 text-center shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-brand-600 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2">5</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">5. Sewing</div>
+            <div class="text-[11px] text-brand-600 dark:text-brand-400 font-semibold font-mono mt-0.5">${t.sewnPcs} Pcs (56%)</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-center">
+            <div class="w-6 h-6 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center mx-auto mb-2">6</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">6. Finishing</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">${t.finishedPcs} Pcs</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-center">
+            <div class="w-6 h-6 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center mx-auto mb-2">7</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">7. Packing</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">${t.packedCartons} Ctns</div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-center">
+            <div class="w-6 h-6 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center mx-auto mb-2">8</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">8. Dispatch</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">FG Gate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Sewing Floor Summary & Actions -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Live Sewing Lines Status</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">4 conveyor lines real-time output & andon alerts</p>
+            </div>
+            <button onclick="navigateTo('sewing')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">Open Sewing Floor →</button>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase font-mono font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="p-3.5">Line</th>
+                  <th class="p-3.5">Supervisor</th>
+                  <th class="p-3.5">Target</th>
+                  <th class="p-3.5">Actual</th>
+                  <th class="p-3.5">Efficiency</th>
+                  <th class="p-3.5 text-center">Andon Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+                ${store.sewingLines().map(l => `
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="p-3.5 font-bold text-slate-900 dark:text-white">${l.id}: ${l.name}</td>
+                    <td class="p-3.5 text-slate-700 dark:text-slate-300">${l.supervisor}</td>
+                    <td class="p-3.5 font-mono text-slate-700 dark:text-slate-300">${l.targetPerHour} /hr</td>
+                    <td class="p-3.5 font-bold font-mono text-slate-900 dark:text-white">${l.currentPerHour} /hr</td>
+                    <td class="p-3.5 text-emerald-600 dark:text-emerald-400 font-bold font-mono">${l.efficiency}</td>
+                    <td class="p-3.5 text-center">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold whitespace-nowrap ${l.andon === 'green' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : l.andon === 'yellow' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'}">
+                        <span class="w-1.5 h-1.5 rounded-full ${l.andon === 'green' ? 'bg-emerald-500' : l.andon === 'yellow' ? 'bg-amber-500 animate-pulse' : 'bg-rose-500 animate-ping'}"></span>
+                        ${l.andon === 'green' ? 'Running' : l.andon === 'yellow' ? 'Slow' : 'Halted'}
+                      </span>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">Quick Factory Actions</h3>
+          <div class="space-y-2.5">
+            <button onclick="navigateTo('cutting')" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Execute Lay Cutting</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Marker MK-TS-01 • Table 01</div>
+              </div>
+              <span class="text-brand-600 dark:text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <button onclick="openInwardModal()" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Inward Fabric Roll GRN</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Loyal Mills • 4-Point QC Check</div>
+              </div>
+              <span class="text-brand-600 dark:text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <button onclick="openPackCartonModal()" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Pack & Barcode Next Carton</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">GS1 Shipping Label (50 pcs)</div>
+              </div>
+              <span class="text-brand-600 dark:text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+            <button onclick="navigateTo('dispatch')" class="w-full p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-left flex items-center justify-between group transition-all">
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Commercial Invoice & E-Way Bill</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">INV-2026-904 • Dispatch Truck</div>
+              </div>
+              <span class="text-brand-600 dark:text-brand-400 font-bold text-sm group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+  </div>
+</template>
+
+<script>
+  // Velora Single File Component: dashboard.vel
+  // Scoped reactive bindings and helper methods
+  function setup(props, context) {
+    return {
+      moduleName: 'dashboard',
+      store: window.ERPStore
+    };
+  }
+</script>
+
+<style scoped>
+  .module-dashboard-container {
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
