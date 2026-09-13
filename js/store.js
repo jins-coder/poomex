@@ -35,7 +35,8 @@
   const isAuthenticated = signal(true);
   const currentUser = signal(PERSONAS[0]); // Default to Plant GM
   const currentModule = signal("dashboard");
-  const darkMode = signal(false);
+  const themeMode = signal(typeof localStorage !== 'undefined' ? (localStorage.getItem('poomex_theme') || 'dark') : 'dark');
+  const darkMode = computed(() => themeMode() !== 'light');
   const currency = signal("INR"); // 'INR', 'USD', 'EUR', 'GBP'
 
   const CURRENCY_RATES = {
@@ -211,6 +212,7 @@
     isAuthenticated,
     currentUser,
     currentModule,
+    themeMode,
     darkMode,
     currency,
     salesOrder,
