@@ -1,7 +1,7 @@
 /**
  * Velora Client-Side Single File Component (.vel) Loader & Compiler
- * Enables native runtime loading of .vel components (Template + Script + Style) directly in the browser!
- * Poomex Garment Manufacturing ERP Architecture
+ * Optimized for High-Performance, Flicker-Free, Silent Smooth Transitions
+ * Poomex Garment Manufacturing ERP
  */
 
 (function (window) {
@@ -11,6 +11,8 @@
   const Velora = window.Velora;
 
   const componentCache = new Map();
+  const compiledCache = new Map();
+  let currentMountedUrl = null;
 
   /**
    * Parse a .vel Single File Component string into Template, Script, and Style parts
@@ -33,7 +35,7 @@
   }
 
   /**
-   * Injects component CSS styles into document.head
+   * Injects component CSS styles into document.head once
    */
   function injectComponentStyles(componentId, cssContent) {
     if (!cssContent || typeof document === 'undefined') return;
@@ -53,7 +55,7 @@
   Velora.compileVelSFC = function (sfcContent, props = {}, name = 'AnonymousVelComponent') {
     const parsed = parseVelSFC(sfcContent, name.toLowerCase().replace(/[^a-z0-9_-]/g, '-'));
 
-    // Inject CSS
+    // Inject CSS once
     if (parsed.style) {
       injectComponentStyles(parsed.id, parsed.style);
     }
@@ -188,26 +190,30 @@
       id: parsed.id,
       context,
       renderHtml,
-      mount(target) {
+      mount(target, isSmooth = true) {
         const container = typeof target === 'string' ? document.querySelector(target) : target;
         if (!container) return;
 
-        const updateView = () => {
-          container.innerHTML = renderHtml();
-          bindDynamicEvents(container, context);
-        };
-
-        if (typeof Velora.effect === 'function') {
-          Velora.effect(updateView);
-        } else {
-          updateView();
+        const newHtml = renderHtml();
+        if (container.innerHTML !== newHtml) {
+          if (isSmooth) {
+            container.style.opacity = '0.92';
+            requestAnimationFrame(() => {
+              container.innerHTML = newHtml;
+              bindDynamicEvents(container, context);
+              container.style.opacity = '1';
+            });
+          } else {
+            container.innerHTML = newHtml;
+            bindDynamicEvents(container, context);
+          }
         }
       }
     };
   };
 
   /**
-   * Attach event listeners
+   * Attach dynamic event listeners
    */
   function bindDynamicEvents(container, context) {
     if (!container) return;
@@ -221,22 +227,29 @@
   }
 
   /**
-   * Fetches and compiles a .vel Single File Component
+   * Fetches and compiles a .vel Single File Component with persistent in-memory caching
    */
   Velora.loadComponent = async function (url, props = {}) {
+    if (compiledCache.has(url)) {
+      return compiledCache.get(url);
+    }
     if (componentCache.has(url)) {
       const cachedContent = componentCache.get(url);
       const name = url.split('/').pop().replace(/\.vel$/i, '');
-      return Velora.compileVelSFC(cachedContent, props, name);
+      const comp = Velora.compileVelSFC(cachedContent, props, name);
+      compiledCache.set(url, comp);
+      return comp;
     }
 
     try {
-      const res = await fetch(url + (url.includes('?') ? '' : `?t=${Date.now()}`));
+      const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       const sfcText = await res.text();
       componentCache.set(url, sfcText);
       const name = url.split('/').pop().replace(/\.vel$/i, '');
-      return Velora.compileVelSFC(sfcText, props, name);
+      const comp = Velora.compileVelSFC(sfcText, props, name);
+      compiledCache.set(url, comp);
+      return comp;
     } catch (err) {
       console.error(`[Velora] Failed to fetch .vel component from "${url}":`, err);
       throw err;
@@ -244,20 +257,58 @@
   };
 
   /**
-   * Convenience helper to load and mount a .vel file in one step
+   * Synchronous check if component is cached
    */
-  Velora.mountVel = async function (url, target, props = {}) {
-    try {
-      const comp = await Velora.loadComponent(url, props);
-      comp.mount(target);
+  Velora.hasCached = function (url) {
+    return compiledCache.has(url) || componentCache.has(url);
+  };
+
+  /**
+   * Mounts a .vel file instantly with silent, smooth transition
+   */
+  Velora.mountVel = function (url, target, props = {}) {
+    const container = typeof target === 'string' ? document.querySelector(target) : target;
+    if (!container) return;
+
+    // Fast synchronous path if already in memory
+    if (compiledCache.has(url)) {
+      const comp = compiledCache.get(url);
+      currentMountedUrl = url;
+      comp.mount(container, true);
       return comp;
-    } catch (err) {
+    }
+
+    if (componentCache.has(url)) {
+      const cachedContent = componentCache.get(url);
+      const name = url.split('/').pop().replace(/\.vel$/i, '');
+      const comp = Velora.compileVelSFC(cachedContent, props, name);
+      compiledCache.set(url, comp);
+      currentMountedUrl = url;
+      comp.mount(container, true);
+      return comp;
+    }
+
+    // Asynchronous initial fetch
+    Velora.loadComponent(url, props).then(comp => {
+      currentMountedUrl = url;
+      comp.mount(container, true);
+    }).catch(err => {
       console.error(`[Velora] mountVel error for "${url}":`, err);
-      const container = typeof target === 'string' ? document.querySelector(target) : target;
       if (container) {
         container.innerHTML = `<div class="p-6 bg-rose-500/10 border border-rose-500/30 rounded-2xl text-rose-500 text-xs font-mono">Failed to load module: ${url} (${err.message})</div>`;
       }
-    }
+    });
+  };
+
+  /**
+   * Preloads all modules into memory in background for zero-latency, flicker-free navigation
+   */
+  Velora.preloadModules = async function (moduleNames = []) {
+    const promises = moduleNames.map(name => {
+      const url = `/modules/${name}.vel`;
+      return Velora.loadComponent(url).catch(() => null);
+    });
+    return Promise.all(promises);
   };
 
   // Register Custom Web Component: <vel-component src="..."></vel-component>
@@ -268,7 +319,7 @@
         if (!src) return;
         try {
           const comp = await Velora.loadComponent(src, {});
-          comp.mount(this);
+          comp.mount(this, false);
         } catch (e) {
           this.innerHTML = `<div class="p-2 text-xs text-rose-500 font-mono">Error loading ${src}: ${e.message}</div>`;
         }
@@ -277,6 +328,6 @@
     customElements.define('vel-component', VelComponentElement);
   }
 
-  console.log('[Velora] Native Client-Side .vel SFC Component Loader & Dynamic Module System Ready.');
+  console.log('[Velora] High-Performance Flicker-Free .vel Module System Initialized.');
 
 })(window);

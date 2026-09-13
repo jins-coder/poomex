@@ -88,6 +88,12 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Seamless, flicker-free viewport transition */
+    #erp-viewport {
+      transition: opacity 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: opacity;
+    }
+
     /* ── Multi-Theme Custom Palette Overrides ── */
     /* Light Theme (Studio Clean) */
     html:not(.dark) {

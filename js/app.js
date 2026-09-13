@@ -2678,6 +2678,16 @@
     if (typeof Velora !== 'undefined') {
       if (typeof Velora.unmountDebugger === 'function') Velora.unmountDebugger();
       if (typeof Velora.disableDebugger === 'function') Velora.disableDebugger();
+
+      // Preload all 20 modules into memory for zero-latency, flicker-free navigation
+      if (typeof Velora.preloadModules === 'function') {
+        Velora.preloadModules([
+          'dashboard', 'styles', 'matrix', 'fabric', 'trims', 'purchase',
+          'bom', 'costing', 'orders', 'mrp', 'planning', 'cutting',
+          'bundles', 'sewing', 'jobwork', 'finishing', 'qc', 'packing',
+          'warehouse', 'dispatch'
+        ]);
+      }
     }
   });
 
