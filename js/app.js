@@ -418,9 +418,9 @@
                     <td class="p-3 font-bold font-mono text-slate-900 dark:text-white">${l.currentPerHour} /hr</td>
                     <td class="p-3 text-emerald-600 font-bold font-mono">${l.efficiency}</td>
                     <td class="p-3">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${l.andon === 'green' ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/60' : l.andon === 'yellow' ? 'bg-amber-950/60 text-amber-400 border border-amber-800/60' : 'bg-rose-950/60 text-rose-400 border border-rose-800/60'}">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${l.andon === 'green' ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/60' : l.andon === 'yellow' ? 'bg-amber-950/60 text-amber-400 border border-amber-800/60' : 'bg-rose-950/60 text-rose-400 border border-rose-800/60'}" title="${l.andon === 'green' ? 'Line Normal: Operating at target pace' : l.andon === 'yellow' ? 'Warning: Pacing below 85% target' : 'Critical: Line stopped'}">
                         <span class="w-2 h-2 rounded-full ${l.andon === 'green' ? 'bg-emerald-400' : l.andon === 'yellow' ? 'bg-amber-400 animate-pulse' : 'bg-rose-400 animate-ping'}"></span>
-                        ${l.andon.toUpperCase()}
+                        ${l.andon === 'green' ? 'Normal Running' : l.andon === 'yellow' ? 'Attention Needed' : 'Line Halted'}
                       </span>
                     </td>
                   </tr>
